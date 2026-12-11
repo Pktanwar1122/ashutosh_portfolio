@@ -1,32 +1,33 @@
 {
   "name": "ashutosh-portfolio",
-  "type": "module",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "Portfolio website for Ashutosh Kumar, Creative Director.",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro check && astro build",
-    "preview": "astro preview",
-    "check": "astro check",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "npx serve out",
+    "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
   "engines": {
-    "node": ">=20.3.0"
+    "node": ">=20.9.0"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.7",
     "@fontsource-variable/inter-tight": "^5.3.1",
     "@fontsource/instrument-serif": "^5.3.1",
-    "astro": "^7.5.0"
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
-    "@tailwindcss/vite": "^4.3.5",
+    "@tailwindcss/postcss": "^4.3.5",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.1",
+    "postcss": "^8.5.34",
     "prettier": "^3.10.2",
-    "prettier-plugin-astro": "^1.1.2",
-    "tailwindcss": "^4.3.5",
-    "typescript": "^6.0.3"
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "tailwindcss": "^4.3.5"
   }
 }

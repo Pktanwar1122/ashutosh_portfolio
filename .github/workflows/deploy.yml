@@ -1,6 +1,6 @@
-# Deploys to GitHub Pages on every push to main.
-# One-time setup: repo Settings → Pages → Source: "GitHub Actions".
-# Free Pages needs a public repo (or GitHub Pro for private).
+# deploys the static export to github pages on every push to main.
+# one-time setup: repo settings → pages → source: "github actions".
+# free pages needs a public repo (or github pro for private).
 name: Deploy to GitHub Pages
 
 on:
@@ -29,12 +29,14 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          # for a custom domain: SITE_URL=https://yourdomain.com and BASE_PATH=/
-          SITE_URL: https://${{ github.repository_owner }}.github.io
+          # for a custom domain: NEXT_PUBLIC_SITE_URL=https://yourdomain.com and BASE_PATH empty
+          NEXT_PUBLIC_SITE_URL: https://${{ github.repository_owner }}.github.io
           BASE_PATH: /${{ github.event.repository.name }}
+      # stop github pages from ignoring the _next folder
+      - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: out
 
   deploy:
     needs: build
