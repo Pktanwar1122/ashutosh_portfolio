@@ -1,0 +1,25 @@
+---
+import { site } from '@/config/site';
+
+const names = site.clients.slice(0, -1);
+const last = site.clients.at(-1);
+---
+
+<section class="shell pb-32 md:pb-44">
+  <div class="grid-12 gap-y-6 border-t border-line pt-4">
+    <h2 class="label col-span-12 md:col-span-3">(Clients & collaborators)</h2>
+    <p
+      class="col-span-12 text-[clamp(30px,4.2vw,68px)] leading-[1.04] tracking-[-0.04em] text-mute md:col-span-9"
+      data-reveal
+    >
+      {names.map((name) => {
+        return (
+          <>
+            <span class="whitespace-nowrap text-ink">{name}</span>,{' '}
+          </>
+        );
+      })}
+      <em class="font-serif">&amp;</em> <span class="whitespace-nowrap text-ink">{last}</span>.
+    </p>
+  </div>
+</section>

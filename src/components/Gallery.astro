@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '@/lib/projects';
+import { formatIndex } from '@/lib/projects';
+
+interface Props {
+  items: Project['data']['gallery'];
+}
+
+const { items } = Astro.props;
+
+const layouts = {
+  full: { cell: 'col-span-12', ratio: 'aspect-[16/9]', sizes: '100vw' },
+  half: {
+    cell: 'col-span-12 md:col-span-6',
+    ratio: 'aspect-[4/5]',
+    sizes: '(min-width: 768px) 50vw, 100vw',
+  },
+  inset: {
+    cell: 'col-span-12 md:col-span-8 md:col-start-3',
+    ratio: 'aspect-[4/3]',
+    sizes: '(min-width: 768px) 66vw, 100vw',
+  },
+} as const;
+
+let captionCount = 0;
+---
+
+{items.length > 0 && (
+  <section class="shell pb-32" aria-label="Project gallery">
+    <div class="grid-12 gap-y-4 md:gap-y-6">
+      {items.map((item) => {
+        const layout = layouts[item.layout];
+        const captionIndex = item.caption ? formatIndex(++captionCount) : null;
+        return (
+          <figure class={`${layout.cell} ${item.caption ? 'mb-10' : ''}`}>
+            <div class={`relative overflow-hidden bg-line ${layout.ratio}`} data-reveal="image">
+              <Image
+                src={item.image}
+                alt={item.alt}
+                widths={[640, 960, 1440, 1920]}
+                sizes={layout.sizes}
+                class="h-full w-full object-cover"
+              />
+              {item.isVideo && (
+                <span class="absolute bottom-5 left-5 flex size-14 items-center justify-center rounded-full bg-paper/90 text-ink backdrop-blur">
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="ml-0.5 size-4"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 4.5v15l12-7.5z" />
+                  </svg>
+                  <span class="sr-only">Video</span>
+                </span>
+              )}
+            </div>
+            {item.caption && (
+              <figcaption class="label mt-3 flex gap-3">
+                <span class="tabular-nums">({captionIndex})</span>
+                <span class="text-ink">{item.caption}</span>
+              </figcaption>
+            )}
+          </figure>
+        );
+      })}
+    </div>
+  </section>
+)}

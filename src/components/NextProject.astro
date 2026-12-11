@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '@/lib/projects';
+import { withBase } from '@/lib/paths';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<section class="shell pb-24">
+  <a href={withBase(`/work/${project.id}/`)} class="group block border-t border-line pt-4">
+    <p class="label">(Next project)</p>
+    <div class="mt-8 flex items-end justify-between gap-6">
+      <h2 class="text-[clamp(40px,7vw,120px)] leading-[0.9] tracking-[-0.055em] text-balance">
+        {project.data.title}
+      </h2>
+      <span
+        aria-hidden="true"
+        class="text-[clamp(32px,4vw,64px)] leading-none transition-transform duration-700 ease-(--ease-out-expo) group-hover:translate-x-2 group-hover:-translate-y-2"
+      >
+        ↗
+      </span>
+    </div>
+    <div class="mt-10 aspect-[21/9] overflow-hidden bg-line">
+      <Image
+        src={project.data.cover}
+        alt={project.data.coverAlt}
+        widths={[960, 1440, 1920]}
+        sizes="100vw"
+        class="h-full w-full object-cover transition-transform duration-[1.6s] ease-(--ease-out-expo) group-hover:scale-[1.04]"
+      />
+    </div>
+  </a>
+</section>

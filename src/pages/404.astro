@@ -1,0 +1,16 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { withBase } from '@/lib/paths';
+---
+
+<BaseLayout title="Page not found">
+  <section class="shell flex min-h-[80svh] flex-col justify-end pt-36 pb-24">
+    <p class="label">(404)</p>
+    <h1 class="mt-8 text-[clamp(48px,8vw,140px)] leading-[0.9] font-normal tracking-[-0.055em]">
+      This page <em class="font-serif tracking-[-0.02em]">doesn’t exist.</em>
+    </h1>
+    <a href={withBase('/')} class="link-line mt-12 self-start text-[18px]">
+      Back to the work ↗
+    </a>
+  </section>
+</BaseLayout>

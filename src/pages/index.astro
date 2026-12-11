@@ -1,0 +1,17 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/Hero.astro';
+import WorkGrid from '@/components/WorkGrid.astro';
+import ProjectIndex from '@/components/ProjectIndex.astro';
+import Clients from '@/components/Clients.astro';
+import { getProjects } from '@/lib/projects';
+
+const projects = await getProjects();
+---
+
+<BaseLayout>
+  <Hero />
+  <WorkGrid projects={projects} />
+  <ProjectIndex projects={projects} />
+  <Clients />
+</BaseLayout>
