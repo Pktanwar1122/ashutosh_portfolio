@@ -11,7 +11,8 @@ const { project } = Astro.props;
 ---
 
 <section class="shell pb-24">
-  <a href={withBase(`/work/${project.id}/`)} class="group block border-t border-line pt-4">
+  <a href={withBase(`/work/${project.id}/`)} class="group relative block pt-4">
+    <span class="absolute inset-x-0 top-0 h-px origin-left bg-line" data-reveal="line"></span>
     <p class="label">(Next project)</p>
     <div class="mt-8 flex items-end justify-between gap-6">
       <h2 class="text-[clamp(40px,7vw,120px)] leading-[0.9] tracking-[-0.055em] text-balance">
@@ -24,7 +25,7 @@ const { project } = Astro.props;
         ↗
       </span>
     </div>
-    <div class="mt-10 aspect-[21/9] overflow-hidden bg-line">
+    <div class="mt-10 aspect-[21/9] overflow-hidden bg-line" data-reveal="image">
       <Image
         src={project.data.cover}
         alt={project.data.coverAlt}

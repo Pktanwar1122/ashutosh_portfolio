@@ -17,9 +17,9 @@ const layouts = {
     sizes: '(min-width: 768px) 50vw, 100vw',
   },
   inset: {
-    cell: 'col-span-12 md:col-span-8 md:col-start-3',
-    ratio: 'aspect-[4/3]',
-    sizes: '(min-width: 768px) 66vw, 100vw',
+    cell: 'col-span-12 md:col-span-9 md:col-start-4',
+    ratio: 'aspect-[16/10]',
+    sizes: '(min-width: 768px) 75vw, 100vw',
   },
 } as const;
 
@@ -57,7 +57,7 @@ let captionCount = 0;
               )}
             </div>
             {item.caption && (
-              <figcaption class="label mt-3 flex gap-3">
+              <figcaption class="label mt-3 flex gap-3" data-reveal style="--delay: 150ms">
                 <span class="tabular-nums">({captionIndex})</span>
                 <span class="text-ink">{item.caption}</span>
               </figcaption>

@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import type { Project } from '@/lib/projects';
 import { formatIndex } from '@/lib/projects';
 import { withBase } from '@/lib/paths';
+import SectionHead from './SectionHead.astro';
 
 interface Props {
   projects: Project[];
@@ -11,39 +12,35 @@ interface Props {
 const { projects } = Astro.props;
 
 // editorial rhythm: column placement + image ratio per slot, repeats every 6 projects
+// every image starts on column 1, 4, 7 or 10 so edges line up with text above and below
 const slots = [
   { cell: 'col-span-12', ratio: 'aspect-[16/9]', sizes: '100vw' },
   {
-    cell: 'col-span-12 md:col-span-7',
+    cell: 'col-span-12 md:col-span-6',
     ratio: 'aspect-[4/5]',
-    sizes: '(min-width: 768px) 58vw, 100vw',
+    sizes: '(min-width: 768px) 50vw, 100vw',
   },
   {
-    cell: 'col-span-12 md:col-span-4 md:col-start-9 md:mt-48',
-    ratio: 'aspect-[3/4]',
-    sizes: '(min-width: 768px) 33vw, 100vw',
+    cell: 'col-span-12 md:col-span-6 md:col-start-7 md:mt-40',
+    ratio: 'aspect-[4/5]',
+    sizes: '(min-width: 768px) 50vw, 100vw',
   },
   { cell: 'col-span-12', ratio: 'aspect-[21/9]', sizes: '100vw' },
   {
-    cell: 'col-span-12 md:col-span-5 md:col-start-2',
-    ratio: 'aspect-[4/5]',
-    sizes: '(min-width: 768px) 42vw, 100vw',
+    cell: 'col-span-12 md:col-span-6',
+    ratio: 'aspect-[4/3]',
+    sizes: '(min-width: 768px) 50vw, 100vw',
   },
   {
-    cell: 'col-span-12 md:col-span-5 md:col-start-8 md:mt-64',
-    ratio: 'aspect-square',
-    sizes: '(min-width: 768px) 42vw, 100vw',
+    cell: 'col-span-12 md:col-span-3 md:col-start-10 md:mt-56',
+    ratio: 'aspect-[3/4]',
+    sizes: '(min-width: 768px) 25vw, 100vw',
   },
 ] as const;
 ---
 
 <section id="work" class="shell scroll-mt-20 pt-16 pb-32 md:pt-24">
-  <div class="grid-12 label mb-8 border-t border-line pt-4">
-    <h2 class="col-span-6 md:col-span-3">(Selected work)</h2>
-    <p class="col-span-6 text-right md:col-span-3 md:col-start-10">
-      {formatIndex(projects.length)} projects
-    </p>
-  </div>
+  <SectionHead title="(Selected work)" aside={`${formatIndex(projects.length)} projects`} />
 
   <div class="grid-12 gap-y-20 md:gap-y-32">
     {projects.map((project, i) => {
@@ -60,8 +57,12 @@ const slots = [
               class="h-full w-full object-cover transition-transform duration-[1.4s] ease-(--ease-out-expo) group-hover:scale-[1.035]"
             />
           </div>
-          <div class="mt-4 flex items-baseline gap-4 text-[15px]" data-reveal>
-            <span class="label tabular-nums">{formatIndex(i + 1)}</span>
+          <div
+            class="mt-4 flex items-baseline gap-4 text-[15px]"
+            data-reveal
+            style="--delay: 120ms"
+          >
+            <span class="label w-6 shrink-0 tabular-nums">{formatIndex(i + 1)}</span>
             <div class="min-w-0 flex-1">
               <h3 class="text-[clamp(20px,1.7vw,26px)] leading-tight tracking-[-0.02em]">
                 <span class="link-line">{project.data.title}</span>

@@ -5,7 +5,12 @@ import LocalTime from './LocalTime.astro';
 ---
 
 <!-- mix-blend-difference keeps the header readable over light and dark imagery -->
-<header class="shell fixed inset-x-0 top-0 z-40 text-white mix-blend-difference">
+<header
+  class="shell fixed inset-x-0 top-0 z-40 text-white mix-blend-difference"
+  transition:persist
+  data-intro
+  style="--delay: 0ms"
+>
   <div class="grid-12 items-baseline py-5 text-[14px]">
     <a
       href={withBase('/')}

@@ -13,6 +13,38 @@ interface Props {
 }
 
 const { title, description, image } = Astro.props;
+
+// page swap: old page drifts up and fades, new page rises in
+const pageTransition = {
+  forwards: {
+    old: {
+      name: 'page-out',
+      duration: '0.45s',
+      easing: 'cubic-bezier(0.7, 0, 0.84, 0)',
+      fillMode: 'both',
+    },
+    new: {
+      name: 'page-in',
+      duration: '0.9s',
+      easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+      fillMode: 'both',
+    },
+  },
+  backwards: {
+    old: {
+      name: 'page-out',
+      duration: '0.45s',
+      easing: 'cubic-bezier(0.7, 0, 0.84, 0)',
+      fillMode: 'both',
+    },
+    new: {
+      name: 'page-in',
+      duration: '0.9s',
+      easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+      fillMode: 'both',
+    },
+  },
+};
 ---
 
 <!doctype html>
@@ -37,7 +69,7 @@ const { title, description, image } = Astro.props;
       Skip to content
     </a>
     <Header />
-    <main id="main">
+    <main id="main" transition:animate={pageTransition}>
       <slot />
     </main>
     <Footer />

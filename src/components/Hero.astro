@@ -2,39 +2,86 @@
 import { Image } from 'astro:assets';
 import { site } from '@/config/site';
 import portrait from '@/assets/site/portrait.jpg';
+
+// headline split into words so each can rise in on load; serif marks the italic words
+type Word = { text: string; serif?: boolean; portrait?: boolean };
+const words: Word[] = [
+  { text: 'Ashutosh' },
+  { text: 'Kumar' },
+  { text: '', portrait: true },
+  { text: 'is' },
+  { text: 'a' },
+  { text: 'creative' },
+  { text: 'director' },
+  { text: 'shaping' },
+  { text: 'brands,', serif: true },
+  { text: 'campaigns', serif: true },
+  { text: 'and' },
+  { text: 'culture', serif: true },
+  { text: 'from' },
+  { text: 'New' },
+  { text: 'Delhi.' },
+];
 ---
 
 <section class="shell flex min-h-svh flex-col justify-between pt-28 pb-8 md:pt-36">
-  <div class="grid-12 label">
+  <div class="grid-12 label" data-intro style="--delay: 0ms">
     <p class="col-span-6 md:col-span-3">(Est. {site.established})</p>
     <p class="col-span-6 text-right md:col-span-3 md:col-start-10">Portfolio {site.workYears}</p>
   </div>
 
-  <h1 class="my-16 max-w-[16ch] text-[clamp(44px,6.6vw,112px)] leading-[0.98] font-normal tracking-[-0.05em] text-balance">
-    {site.name}
-    <span class="relative mx-[0.06em] inline-block h-[0.78em] w-[1.5em] translate-y-[0.06em] overflow-hidden rounded-full align-baseline">
-      <Image
-        src={portrait}
-        alt={`Portrait of ${site.name}`}
-        widths={[160, 320]}
-        sizes="12vw"
-        loading="eager"
-        class="absolute inset-0 h-full w-full object-cover object-[50%_25%] grayscale"
-      />
-    </span>
-    is a creative director shaping <em class="font-serif tracking-[-0.02em]">brands, campaigns</em>{' '}
-    and <em class="font-serif tracking-[-0.02em]">culture</em> from New Delhi.
+  <h1
+    class="my-16 max-w-[16ch] text-[clamp(44px,6.6vw,112px)] leading-[1.02] font-normal tracking-[-0.05em]"
+    aria-label={`${site.name} is a creative director shaping brands, campaigns and culture from New Delhi.`}
+  >
+    {words.map((word, i) => {
+      const delay = `--delay: ${150 + i * 55}ms`;
+      if (word.portrait) {
+        return (
+          <span
+            aria-hidden="true"
+            data-intro="pill"
+            style={delay}
+            class="relative mr-[0.22em] inline-block h-[0.78em] w-[1.5em] translate-y-[0.08em] overflow-hidden rounded-full align-baseline"
+          >
+            <Image
+              src={portrait}
+              alt=""
+              widths={[160, 320]}
+              sizes="12vw"
+              loading="eager"
+              class="absolute inset-0 h-full w-full object-cover object-[50%_25%] grayscale"
+            />
+          </span>
+        );
+      }
+      return (
+        <span aria-hidden="true" class="inline-block overflow-hidden pb-[0.08em] align-top">
+          <span
+            data-intro="word"
+            style={delay}
+            class={`inline-block ${word.serif ? 'font-serif tracking-[-0.02em] italic' : ''}`}
+          >
+            {word.text}
+          </span>
+          {'\u00a0'}
+        </span>
+      );
+    })}
   </h1>
 
-  <div class="grid-12 items-end gap-y-6">
-    <p class="col-span-12 max-w-[42ch] text-[15px] leading-relaxed text-ink/75 md:col-span-4 md:col-start-7">
+  <div class="grid-12 items-end gap-y-6" data-intro style="--delay: 900ms">
+    <p class="col-span-12 max-w-[40ch] text-[15px] leading-relaxed text-ink/75 md:col-span-3 md:col-start-7">
       {site.intro}
     </p>
     <a
       href="#work"
-      class="label col-span-12 flex items-center gap-2 md:col-span-2 md:col-start-11 md:justify-end"
+      class="label col-span-12 flex items-center gap-2 md:col-span-3 md:col-start-10 md:justify-end"
     >
-      Selected work <span aria-hidden="true">↓</span>
+      <span class="link-line">Selected work</span>
+      <span aria-hidden="true" class="animate-[nudge_2.4s_ease-in-out_infinite]">
+        ↓
+      </span>
     </a>
   </div>
 </section>

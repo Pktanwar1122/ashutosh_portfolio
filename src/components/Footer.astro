@@ -8,7 +8,7 @@ const year = new Date().getFullYear();
 <footer id="contact" class="shell bg-ink pt-24 pb-6 text-paper md:pt-36">
   <div class="grid-12 gap-y-10">
     <p class="col-span-12 text-[13px] text-paper/50 md:col-span-3">(Contact)</p>
-    <div class="col-span-12 md:col-span-9">
+    <div class="col-span-12 md:col-span-9 md:col-start-4" data-reveal>
       <p class="max-w-[18ch] text-[clamp(32px,4.4vw,64px)] leading-[1.02] tracking-[-0.035em] text-balance">
         Have a brand, campaign or idea that deserves <em class="font-serif">a stronger story?</em>
       </p>
@@ -61,8 +61,15 @@ const year = new Date().getFullYear();
 
   <p
     aria-hidden="true"
-    class="mt-16 text-center text-[13.2vw] leading-[0.78] font-medium tracking-[-0.06em] whitespace-nowrap select-none"
+    data-reveal="letters"
+    class="mt-16 flex justify-between overflow-hidden pb-[0.04em] text-[13.2vw] leading-[0.8] font-medium tracking-[-0.06em] whitespace-nowrap select-none"
   >
-    {site.name}
+    {[...site.name].map((char, i) => {
+      return (
+        <span class="inline-block" style={`--delay: ${i * 35}ms`}>
+          {char === ' ' ? '\u00a0' : char}
+        </span>
+      );
+    })}
   </p>
 </footer>
