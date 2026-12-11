@@ -1,94 +1,81 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import site from '@/content/site';
 import portrait from '@/assets/site/portrait.jpg';
 
-// headline split into words so each can rise in on load; serif marks the italic words
-const words = [
-  { text: 'Ashutosh' },
-  { text: 'Kumar' },
-  { portrait: true },
-  { text: 'is' },
-  { text: 'a' },
-  { text: 'creative' },
-  { text: 'director' },
-  { text: 'shaping' },
-  { text: 'brands,', serif: true },
-  { text: 'campaigns', serif: true },
-  { text: 'and' },
-  { text: 'culture', serif: true },
-  { text: 'from' },
-  { text: 'New' },
-  { text: 'Delhi.' },
-];
-
 function Hero() {
   return (
-    <section className="shell flex min-h-svh flex-col justify-between pt-28 pb-8 md:pt-36">
-      <div className="grid-12 label" data-intro>
-        <p className="col-span-6 md:col-span-3">(Est. {site.established})</p>
-        <p className="col-span-6 text-right md:col-span-3 md:col-start-10">
-          Portfolio {site.workYears}
-        </p>
-      </div>
+    <section className="shell">
+      <div className="grid-12 gap-y-14 pt-16 pb-20 md:pt-28 md:pb-24">
+        {/* left: location, title, intro */}
+        <div className="col-span-12 flex flex-col md:col-span-8">
+          <p
+            className="text-[14px] tracking-[0.04em] text-mute uppercase md:text-[17px]"
+            data-intro
+          >
+            Based in {site.location}
+          </p>
 
-      <h1
-        className="my-16 max-w-[16ch] text-[clamp(44px,6.6vw,112px)] leading-[1.02] font-normal tracking-[-0.05em]"
-        aria-label={`${site.name} is a creative director shaping brands, campaigns and culture from New Delhi.`}
-      >
-        {words.map((word, i) => {
-          const delay = { '--delay': `${150 + i * 55}ms` };
-          if (word.portrait) {
-            return (
-              <span
-                key="portrait"
-                aria-hidden="true"
-                data-intro="pill"
-                style={delay}
-                className="relative mr-[0.22em] inline-block h-[0.78em] w-[1.5em] translate-y-[0.08em] overflow-hidden rounded-full align-baseline"
-              >
-                <Image
-                  src={portrait}
-                  alt=""
-                  fill
-                  priority
-                  sizes="12vw"
-                  className="object-cover object-[50%_25%] grayscale"
-                />
-              </span>
-            );
-          }
-          return (
-            <span
-              key={`${word.text}-${i}`}
-              aria-hidden="true"
-              className="inline-block overflow-hidden pb-[0.08em] align-top"
+          <h1
+            className="mt-8 font-display text-[clamp(72px,12.8vw,204px)] leading-[0.94] font-medium tracking-[-0.045em] md:mt-12"
+            style={{ fontVariationSettings: "'opsz' 72" }}
+            aria-label={site.role}
+          >
+            {['Creative', 'Director.'].map((line, i) => {
+              return (
+                <span key={line} aria-hidden="true" className="block overflow-hidden pb-[0.06em]">
+                  <span
+                    data-intro="word"
+                    style={{ '--delay': `${150 + i * 120}ms` }}
+                    className="block"
+                  >
+                    {line}
+                  </span>
+                </span>
+              );
+            })}
+          </h1>
+
+          <div className="mt-14 md:mt-auto md:pt-24" data-intro style={{ '--delay': '550ms' }}>
+            <p className="max-w-[48ch] text-[17px] leading-[1.6] text-ink/80 md:text-[20px]">
+              I’m Ashutosh, a {site.role} working across brands, campaigns and culture, with
+              experience leading creative teams and developing work for Indian and international
+              markets.
+            </p>
+            <Link
+              href="/about/"
+              className="mt-6 inline-block border-b-[1.5px] border-current pb-0.5 text-[15px] tracking-[0.04em] uppercase hover:opacity-60 md:text-[18px]"
             >
-              <span
-                data-intro="word"
-                style={delay}
-                className={`inline-block ${word.serif ? 'font-serif tracking-[-0.02em] italic' : ''}`}
-              >
-                {word.text}
-              </span>
-              {' '}
-            </span>
-          );
-        })}
-      </h1>
+              More about me ↗
+            </Link>
+          </div>
+        </div>
 
-      <div className="grid-12 items-end gap-y-6" data-intro style={{ '--delay': '900ms' }}>
-        <p className="col-span-12 max-w-[40ch] text-[15px] leading-relaxed text-ink/75 md:col-span-3 md:col-start-7">
-          {site.intro}
-        </p>
-        <a
-          href="#work"
-          className="label col-span-12 flex items-center gap-2 md:col-span-3 md:col-start-10 md:justify-end"
-        >
-          <span className="link-line">Selected work</span>
-          <span aria-hidden="true" className="animate-[nudge_2.4s_ease-in-out_infinite]">
-            ↓
-          </span>
-        </a>
+        {/* right: portrait */}
+        <div className="col-span-8 sm:col-span-5 md:col-span-3 md:col-start-10">
+          <div
+            className="relative aspect-[3/4] overflow-hidden bg-line"
+            data-intro="clip"
+            style={{ '--delay': '300ms' }}
+          >
+            <Image
+              src={portrait}
+              alt={`Portrait of ${site.name}`}
+              fill
+              priority
+              placeholder="blur"
+              sizes="(min-width: 768px) 25vw, 66vw"
+              className="object-cover grayscale"
+            />
+          </div>
+          <p
+            className="mt-5 text-[14px] tracking-[0.04em] text-mute uppercase md:text-[17px]"
+            data-intro
+            style={{ '--delay': '700ms' }}
+          >
+            Est. {site.established}
+          </p>
+        </div>
       </div>
     </section>
   );

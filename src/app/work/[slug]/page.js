@@ -45,7 +45,7 @@ async function ProjectPage({ params }) {
   return (
     <>
       <article>
-        <header className="shell pt-28 md:pt-36">
+        <header className="shell pt-16 md:pt-24">
           <div className="grid-12 label" data-intro>
             <p className="col-span-6 md:col-span-3">(Case study {formatIndex(number)})</p>
             <p className="col-span-6 text-right md:col-span-3 md:col-start-10">

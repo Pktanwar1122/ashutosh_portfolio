@@ -1,33 +1,33 @@
 import Link from 'next/link';
 import site from '@/content/site';
-import LocalTime from './LocalTime';
 
-// mix-blend-difference keeps the header readable over light and dark imagery
+// static header: wordmark left, nav right, hairline rule below
 function Header() {
   return (
-    <header data-intro className="shell fixed inset-x-0 top-0 z-40 text-white mix-blend-difference">
-      <div className="grid-12 items-baseline py-5 text-[14px]">
+    <header data-intro className="shell">
+      <div className="flex items-center justify-between border-b border-line py-6 md:py-8">
         <Link
           href="/"
-          className="col-span-6 font-medium md:col-span-3"
+          className="text-[13px] font-medium tracking-[0.04em] uppercase sm:text-[15px] md:text-[18px]"
           aria-label={`${site.name}, home`}
         >
-          {site.name}
+          {site.name}®
         </Link>
-        <p className="hidden md:col-span-3 md:block">{site.role}</p>
-        <p className="hidden md:col-span-3 md:block">
-          {site.location.split(',')[0]}, <LocalTime />
-        </p>
-        <nav className="col-span-6 flex justify-end gap-5 md:col-span-3" aria-label="Main">
-          {site.nav.map((item) => {
-            return (
-              <Link key={item.label} href={item.href} className="link-line">
-                {item.label}
-              </Link>
-            );
-          })}
-          <a href={`mailto:${site.email}`} className="link-line">
-            Contact
+        <nav
+          className="flex items-center gap-4 text-[13px] sm:gap-5 sm:text-[15px] md:gap-9 md:text-[18px]"
+          aria-label="Main"
+        >
+          <Link href="/about/" className="link-line">
+            About
+          </Link>
+          <a href={site.resumeUrl} className="link-line">
+            Résumé
+          </a>
+          <a
+            href={`mailto:${site.email}`}
+            className="underline decoration-[1.5px] underline-offset-[7px] hover:opacity-60"
+          >
+            Contact ↗
           </a>
         </nav>
       </div>

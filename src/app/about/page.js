@@ -16,7 +16,7 @@ function AboutPage() {
 
   return (
     <>
-      <section className="shell pt-28 pb-24 md:pt-36 md:pb-36">
+      <section className="shell pt-16 pb-24 md:pt-24 md:pb-36">
         <p className="label" data-intro>
           (About)
         </p>

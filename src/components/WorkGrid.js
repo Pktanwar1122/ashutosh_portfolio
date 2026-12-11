@@ -32,7 +32,7 @@ const slots = [
 
 function WorkGrid({ projects }) {
   return (
-    <section id="work" className="shell scroll-mt-20 pt-16 pb-32 md:pt-24">
+    <section id="work" className="shell scroll-mt-8 pb-32">
       <SectionHead title="(Selected work)" aside={`${formatIndex(projects.length)} projects`} />
 
       <div className="grid-12 gap-y-20 md:gap-y-32">

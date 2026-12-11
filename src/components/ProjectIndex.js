@@ -8,7 +8,7 @@ function ProjectIndex({ projects }) {
   const { frameRef, preview, showHandler, hideHandler } = useCursorPreview();
 
   return (
-    <section id="index" className="shell scroll-mt-20 pb-32">
+    <section id="index" className="shell scroll-mt-8 pb-32">
       <div className="relative mb-2">
         <span className="absolute inset-x-0 top-0 h-px origin-left bg-line" data-reveal="line" />
         <div className="grid-12 label pt-4">
