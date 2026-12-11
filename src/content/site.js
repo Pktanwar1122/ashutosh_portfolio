@@ -11,8 +11,15 @@ const site = {
   established: 2019,
   workYears: '2019 — 2026',
 
+  // production url for canonical links, og tags and sitemap.
+  // set NEXT_PUBLIC_SITE_URL for a custom domain; on vercel it falls back to the project's domain
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : 'http://localhost:3000'),
+
   // todo: replace with real details before launch
-  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://example.com',
   email: 'hello@ashutoshkumar.com',
   socials: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
