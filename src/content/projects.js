@@ -1,14 +1,14 @@
 /**
  * case studies, in display order.
  * add a project: put images in src/assets/projects/<slug>/, import them below, add an entry.
- * videos live in public/media/<slug>/ (mp4 + jpg poster) and are referenced by path.
+ * videos live in public/media/<slug>/ as <name>.webm + <name>.mp4 (fallback) + <name>.webp (poster),
+ * and are referenced by their path without an extension.
  * the slug becomes the url: /work/<slug>/
  *
  * @typedef {import('next/image').StaticImageData} Img
  * @typedef {{
  *   image?: Img,
  *   video?: string,
- *   poster?: string,
  *   alt: string,
  *   caption?: string,
  *   layout?: 'full' | 'half' | 'third' | 'inset',
@@ -23,47 +23,46 @@
  */
 
 // mumbai half marathon
-import mhmRunnersRain from '@/assets/projects/mumbai-half-marathon/runners-rain.jpg';
-import mhmFinisher from '@/assets/projects/mumbai-half-marathon/finisher.jpg';
-import mhmTwoDays from '@/assets/projects/mumbai-half-marathon/two-days-to-go.jpg';
-import mhmAttention from '@/assets/projects/mumbai-half-marathon/attention-runners.jpg';
-import mhmThankYou from '@/assets/projects/mumbai-half-marathon/thank-you-mumbai.jpg';
+import mhmRunnersRain from '@/assets/projects/mumbai-half-marathon/runners-rain.webp';
+import mhmFinisher from '@/assets/projects/mumbai-half-marathon/finisher.webp';
+import mhmTwoDays from '@/assets/projects/mumbai-half-marathon/two-days-to-go.webp';
+import mhmAttention from '@/assets/projects/mumbai-half-marathon/attention-runners.webp';
+import mhmThankYou from '@/assets/projects/mumbai-half-marathon/thank-you-mumbai.webp';
 // weave the future
-import wtfCover from '@/assets/projects/weave-the-future/cover-event.jpg';
-import wtfMadeOf from '@/assets/projects/weave-the-future/what-is-it-made-of.jpg';
-import wtfUpcycling from '@/assets/projects/weave-the-future/upcycling-edition.jpg';
-import wtfScreening from '@/assets/projects/weave-the-future/movie-screening.jpg';
-import wtfMuseum from '@/assets/projects/weave-the-future/museum-illustration.jpg';
-import wtfBaithak from '@/assets/projects/weave-the-future/musical-baithak.jpg';
-import wtfConversation from '@/assets/projects/weave-the-future/event-conversation.jpg';
-import wtfTextiles from '@/assets/projects/weave-the-future/event-textiles.jpg';
+import wtfCover from '@/assets/projects/weave-the-future/cover-event.webp';
+import wtfMadeOf from '@/assets/projects/weave-the-future/what-is-it-made-of.webp';
+import wtfUpcycling from '@/assets/projects/weave-the-future/upcycling-edition.webp';
+import wtfScreening from '@/assets/projects/weave-the-future/movie-screening.webp';
+import wtfMuseum from '@/assets/projects/weave-the-future/museum-illustration.webp';
+import wtfBaithak from '@/assets/projects/weave-the-future/musical-baithak.webp';
+import wtfConversation from '@/assets/projects/weave-the-future/event-conversation.webp';
+import wtfTextiles from '@/assets/projects/weave-the-future/event-textiles.webp';
 // seven burgers
-import sbStorefront from '@/assets/projects/seven-burgers/storefront-wide.jpg';
-import sbLogo from '@/assets/projects/seven-burgers/logo-lockup.jpg';
-import sbStacked from '@/assets/projects/seven-burgers/storefront-stacked.jpg';
-import sbInterior from '@/assets/projects/seven-burgers/interior.jpg';
-import sbReception from '@/assets/projects/seven-burgers/reception-burger.jpg';
-import sbMenusFlat from '@/assets/projects/seven-burgers/menus-flat.jpg';
-import sbMenusAngled from '@/assets/projects/seven-burgers/menus-angled.jpg';
-import sbPatternsFolded from '@/assets/projects/seven-burgers/patterns-folded.jpg';
-import sbPatternsSheets from '@/assets/projects/seven-burgers/patterns-sheets.jpg';
-import sbCups from '@/assets/projects/seven-burgers/cups.jpg';
+import sbStorefront from '@/assets/projects/seven-burgers/storefront-wide.webp';
+import sbLogo from '@/assets/projects/seven-burgers/logo-lockup.webp';
+import sbStacked from '@/assets/projects/seven-burgers/storefront-stacked.webp';
+import sbInterior from '@/assets/projects/seven-burgers/interior.webp';
+import sbReception from '@/assets/projects/seven-burgers/reception-burger.webp';
+import sbMenusFlat from '@/assets/projects/seven-burgers/menus-flat.webp';
+import sbMenusAngled from '@/assets/projects/seven-burgers/menus-angled.webp';
+import sbPatternsFolded from '@/assets/projects/seven-burgers/patterns-folded.webp';
+import sbPatternsSheets from '@/assets/projects/seven-burgers/patterns-sheets.webp';
+import sbCups from '@/assets/projects/seven-burgers/cups.webp';
 // currynama
-import cnKebab from '@/assets/projects/currynama/kebab-platter.jpg';
-import cnPackaging from '@/assets/projects/currynama/packaging-boxes.jpg';
-import cnDiwaliSpread from '@/assets/projects/currynama/diwali-spread.jpg';
-import cnDiwaliRed from '@/assets/projects/currynama/diwali-red.jpg';
-import cnKarvachauth from '@/assets/projects/currynama/karvachauth.jpg';
-import cnThali from '@/assets/projects/currynama/vrat-thali.jpg';
-import cnDahi from '@/assets/projects/currynama/dahi-bowl.jpg';
-import cnPaneer from '@/assets/projects/currynama/paneer-festive.jpg';
-import cnVada from '@/assets/projects/currynama/sabudana-vada.jpg';
+import cnKebab from '@/assets/projects/currynama/kebab-platter.webp';
+import cnPackaging from '@/assets/projects/currynama/packaging-boxes.webp';
+import cnDiwaliSpread from '@/assets/projects/currynama/diwali-spread.webp';
+import cnDiwaliRed from '@/assets/projects/currynama/diwali-red.webp';
+import cnKarvachauth from '@/assets/projects/currynama/karvachauth.webp';
+import cnThali from '@/assets/projects/currynama/vrat-thali.webp';
+import cnDahi from '@/assets/projects/currynama/dahi-bowl.webp';
+import cnPaneer from '@/assets/projects/currynama/paneer-festive.webp';
+import cnVada from '@/assets/projects/currynama/sabudana-vada.webp';
 
 // short helper for the weave the future reels
 function reel(name, alt) {
   return {
-    video: `/media/weave-the-future/${name}.mp4`,
-    poster: `/media/weave-the-future/${name}.jpg`,
+    video: `/media/weave-the-future/${name}`,
     alt,
     layout: 'third',
     ratio: 'aspect-[9/16]',

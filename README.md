@@ -32,6 +32,14 @@ You never need to touch components to change content.
 | Colours, fonts, easing                      | `@theme` block in `src/app/globals.css` |
 | Portrait                                    | `src/assets/site/portrait.jpg`          |
 
+### Media formats
+
+- **Images:** WebP, max 2400px on the long edge, quality ~80.
+  `cwebp -q 80 -resize 2400 0 in.jpg -o out.webp` (or any exporter).
+- **Video:** WebM (VP9) with an MP4 (H.264) fallback, 720px wide, muted, 10–15s loops.
+  `ffmpeg -i in.mp4 -t 12 -an -vf scale=720:-2 -c:v libvpx-vp9 -crf 48 -b:v 0 out.webm`
+  `ffmpeg -i in.mp4 -t 12 -an -vf scale=720:-2 -c:v libx264 -crf 28 -movflags +faststart out.mp4`
+
 ### Add a project
 
 1. Put images in `src/assets/projects/<slug>/`.
@@ -57,7 +65,8 @@ src/
 ├── hooks/                  useReveal, useLocalTime, useCursorPreview
 ├── content/                site.js + projects.js — all editable content
 ├── lib/                    small helpers
-└── assets/                 images (imported, so sizes + blur placeholders are automatic)
+└── assets/                 images as .webp (imported, so sizes + blur placeholders are automatic)
+public/media/<slug>/        video loops: <name>.webm, <name>.mp4 fallback, <name>.webp poster
 ```
 
 **Server vs client:** everything is a Server Component except `LocalTime`, `ProjectIndex` and `RevealObserver`, which need the browser (`'use client'`). Logic for those lives in `src/hooks/`.

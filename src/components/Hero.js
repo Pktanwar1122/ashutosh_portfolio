@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import site from '@/content/site';
-import portrait from '@/assets/site/portrait.jpg';
+import portrait from '@/assets/site/portrait.webp';
 
 function Hero() {
   return (

@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Clients from '@/components/Clients';
 import site from '@/content/site';
-import portrait from '@/assets/site/portrait.jpg';
+import portrait from '@/assets/site/portrait.webp';
 
 export const metadata = {
   title: 'About',

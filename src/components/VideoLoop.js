@@ -3,8 +3,9 @@
 import { useEffect, useRef } from 'react';
 import { withBase } from '@/lib/paths';
 
-// muted looping clip that only plays while on screen; shows the poster with controls under reduced motion
-function VideoLoop({ src, poster, label }) {
+// muted looping clip that only plays while on screen; shows the poster with controls under reduced motion.
+// `src` is the path without extension: webm first (smaller), mp4 as a fallback for older safari
+function VideoLoop({ src, label }) {
   const videoRef = useRef(null);
 
   useEffect(() => {
@@ -34,15 +35,17 @@ function VideoLoop({ src, poster, label }) {
   return (
     <video
       ref={videoRef}
-      src={withBase(src)}
-      poster={withBase(poster)}
+      poster={withBase(`${src}.webp`)}
       aria-label={label}
       muted
       loop
       playsInline
       preload="none"
       className="absolute inset-0 h-full w-full object-cover"
-    />
+    >
+      <source src={withBase(`${src}.webm`)} type="video/webm" />
+      <source src={withBase(`${src}.mp4`)} type="video/mp4" />
+    </video>
   );
 }
 

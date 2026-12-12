@@ -24,7 +24,7 @@ const layouts = {
 
 function GalleryMedia({ item, sizes }) {
   if (item.video) {
-    return <VideoLoop src={item.video} poster={item.poster} label={item.alt} />;
+    return <VideoLoop src={item.video} label={item.alt} />;
   }
   return (
     <Image
