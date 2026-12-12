@@ -23,6 +23,8 @@ function countUp(el) {
 // adds .is-in to [data-reveal] elements as they scroll into view; re-runs when `key` changes
 function useReveal(key) {
   useEffect(() => {
+    // flag js only after hydration: if scripts fail to load, content simply stays visible
+    document.documentElement.classList.add('js');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const items = document.querySelectorAll('[data-reveal]:not(.is-in)');
 

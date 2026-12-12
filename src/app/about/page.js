@@ -76,9 +76,18 @@ function AboutPage() {
                   <div className="flex justify-between gap-4">
                     <dt className="text-mute">Résumé</dt>
                     <dd>
-                      <a href={site.resumeUrl} className="link-line">
-                        Download PDF
-                      </a>
+                      {site.resumeUrl ? (
+                        <a
+                          href={site.resumeUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="link-line"
+                        >
+                          Download PDF
+                        </a>
+                      ) : (
+                        'On request'
+                      )}
                     </dd>
                   </div>
                 </dl>

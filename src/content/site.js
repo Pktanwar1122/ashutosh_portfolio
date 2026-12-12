@@ -25,7 +25,8 @@ const site = {
     { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
     { label: 'Instagram', href: 'https://www.instagram.com/' },
   ],
-  resumeUrl: '#',
+  // todo: put the pdf in public/ and set e.g. '/ashutosh-kumar-resume.pdf'
+  resumeUrl: '',
 
   seo: {
     title: 'Ashutosh Kumar — Creative Director',
@@ -68,10 +69,12 @@ const site = {
     'Placeholder — replace with the full bio: background, teams led, notable work, and what he’s focused on now.',
   ],
 
+  // header links; résumé is added automatically once resumeUrl is set
   nav: [
     { label: 'Work', href: '/#work' },
     { label: 'Index', href: '/#index' },
     { label: 'About', href: '/about/' },
+    { label: 'Contact', href: '/#contact' },
   ],
 };
 

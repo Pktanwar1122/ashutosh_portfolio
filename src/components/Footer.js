@@ -55,9 +55,18 @@ function Footer() {
         </div>
         <div className="col-span-6 md:col-span-3">
           <p className="text-paper/50">Résumé</p>
-          <a href={site.resumeUrl} className="link-line mt-2 inline-block">
-            Download PDF
-          </a>
+          {site.resumeUrl ? (
+            <a
+              href={site.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-line mt-2 inline-block"
+            >
+              Download PDF
+            </a>
+          ) : (
+            <p className="mt-2">On request</p>
+          )}
         </div>
         <div className="col-span-6 md:col-span-3 md:text-right">
           <p className="text-paper/50">Since {site.established}</p>

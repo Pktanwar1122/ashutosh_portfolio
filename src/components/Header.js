@@ -14,21 +14,26 @@ function Header() {
           {site.name}®
         </Link>
         <nav
-          className="flex items-center gap-4 text-[13px] sm:gap-5 sm:text-[15px] md:gap-9 md:text-[18px]"
+          className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1 text-[13px] sm:gap-x-6 sm:text-[15px] md:gap-x-9 md:text-[18px]"
           aria-label="Main"
         >
-          <Link href="/about/" className="link-line">
-            About
-          </Link>
-          <a href={site.resumeUrl} className="link-line">
-            Résumé
-          </a>
-          <a
-            href={`mailto:${site.email}`}
-            className="underline decoration-[1.5px] underline-offset-[7px] hover:opacity-60"
-          >
-            Contact ↗
-          </a>
+          {site.nav.map((item) => {
+            return (
+              <Link key={item.label} href={item.href} className="link-line">
+                {item.label}
+              </Link>
+            );
+          })}
+          {site.resumeUrl && (
+            <a
+              href={site.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-line"
+            >
+              Résumé
+            </a>
+          )}
         </nav>
       </div>
     </header>
