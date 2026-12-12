@@ -1,14 +1,21 @@
-// static export so the site can be hosted anywhere (github pages, vercel, netlify)
-// BASE_PATH is set in ci when the site lives under a sub-path, e.g. /ashutosh_portfolio
-const basePath = process.env.BASE_PATH || '';
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'export',
   trailingSlash: true,
-  basePath,
-  images: { unoptimized: true },
-  env: { NEXT_PUBLIC_BASE_PATH: basePath },
+  images: {
+    // serve modern formats at the size each screen needs (vercel image optimization)
+    formats: ['image/avif', 'image/webp'],
+    deviceSizes: [640, 828, 1080, 1440, 1920, 2400],
+    minimumCacheTTL: 60 * 60 * 24 * 30,
+  },
+  async headers() {
+    return [
+      {
+        // video loops and posters never change name without changing content
+        source: '/media/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

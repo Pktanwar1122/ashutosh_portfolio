@@ -1,5 +1,8 @@
 import projects from '@/content/projects';
 
+// below this many projects the work grid alone is enough; the index list would repeat it
+export const SHOW_INDEX_FROM = 6;
+
 // find a project by its url slug
 export function getProject(slug) {
   return projects.find((project) => project.slug === slug);

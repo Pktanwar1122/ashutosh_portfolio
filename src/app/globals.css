@@ -1,18 +1,19 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/newsreader/opsz.css';
-@import '@fontsource/instrument-serif/400.css';
-@import '@fontsource/instrument-serif/400-italic.css';
+@import '@fontsource-variable/newsreader/opsz-italic.css';
 
 /* design tokens — change colours and type here */
 @theme {
   --color-paper: #f4f3ef;
   --color-ink: #141414;
-  --color-mute: #85827b;
+  /* mute passes wcag aa (5.0:1) on paper */
+  --color-mute: #6b6862;
   --color-line: #d9d6cf;
 
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+  /* one serif across the site: newsreader for the display title and italic accents */
+  --font-serif: 'Newsreader Variable', ui-serif, Georgia, serif;
   --font-display: 'Newsreader Variable', ui-serif, Georgia, serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);

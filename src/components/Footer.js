@@ -78,7 +78,7 @@ function Footer() {
       <p
         aria-hidden="true"
         data-reveal="letters"
-        className="mt-16 flex justify-between overflow-hidden pb-[0.04em] text-[13.2vw] leading-[0.8] font-medium tracking-[-0.06em] whitespace-nowrap select-none"
+        className="mt-16 flex justify-between overflow-hidden pb-[0.04em] text-[13.2vw] leading-[0.8] font-medium tracking-[-0.06em] whitespace-nowrap text-paper/15 select-none"
       >
         {[...site.name].map((char, i) => {
           return (

@@ -2,7 +2,7 @@
 
 Portfolio website for Ashutosh Kumar, Creative Director (New Delhi).
 
-**Stack:** Next.js 16 (App Router, static export) · React 19 · JavaScript · Tailwind CSS v4
+**Stack:** Next.js 16 (App Router, hosted on Vercel) · React 19 · JavaScript · Tailwind CSS v4 · Vitest + Testing Library
 
 ## Getting started
 
@@ -12,14 +12,15 @@ npm install
 npm run dev      # http://localhost:3000
 ```
 
-| Script                 | What it does                           |
-| ---------------------- | -------------------------------------- |
-| `npm run dev`          | Dev server with hot reload             |
-| `npm run build`        | Static export to `out/`                |
-| `npm run start`        | Serve `out/` locally                   |
-| `npm run lint`         | ESLint (Next.js core-web-vitals rules) |
-| `npm run format`       | Format everything with Prettier        |
-| `npm run format:check` | Check formatting (runs in CI)          |
+| Script                 | What it does                                |
+| ---------------------- | ------------------------------------------- |
+| `npm run dev`          | Dev server with hot reload                  |
+| `npm run build`        | Production build                            |
+| `npm run start`        | Serve the production build locally          |
+| `npm test`             | Unit, component and content-integrity tests |
+| `npm run lint`         | ESLint (Next.js core-web-vitals rules)      |
+| `npm run format`       | Format everything with Prettier             |
+| `npm run format:check` | Check formatting (runs in CI)               |
 
 ## Editing content
 
@@ -80,18 +81,22 @@ public/media/<slug>/        video loops: <name>.webm, <name>.mp4 fallback, <name
 
 ## Deployment
 
-The site builds to static files in `out/` (`output: 'export'`), so it runs on any host.
+Hosted on **Vercel**: every push to `main` deploys; pull requests get preview URLs.
 
-- **Vercel:** import the repo. Nothing to configure. (You can remove `output: 'export'` on Vercel to enable Next.js image optimisation.)
-- **GitHub Pages:** `.github/workflows/deploy.yml` deploys on push to `main`. Enable once under Settings → Pages → Source: GitHub Actions.
-- **Netlify:** build `npm run build`, publish `out`.
+- Images are served through Vercel Image Optimization (AVIF/WebP, sized per screen).
+- Video loops in `public/media` are cached for a year (see `headers()` in `next.config.mjs`).
+- **Analytics + Speed Insights** are wired in (`@vercel/analytics`, `@vercel/speed-insights`). Turn them on once in the Vercel dashboard → Analytics / Speed Insights.
 
-Environment variables:
+| Variable               | Purpose                                                                                         |
+| ---------------------- | ----------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL` | Custom domain, used for canonical/OG URLs and sitemap. Falls back to the Vercel production URL. |
 
-| Variable               | Purpose                                                       |
-| ---------------------- | ------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL` | Production URL, used for canonical/OG URLs and sitemap        |
-| `BASE_PATH`            | Only when hosted under a sub-path, e.g. `/ashutosh_portfolio` |
+## Quality checks
+
+CI (`.github/workflows/ci.yml`) runs lint, format check, tests and a build on every push and PR.
+
+- `tests/content.test.js` fails the build if a project is missing a field, an alt text, or a video file.
+- Baseline Lighthouse (mobile, local): Performance 90 · Accessibility 100 · Best practices 96 · SEO 100.
 
 ## Before launch
 

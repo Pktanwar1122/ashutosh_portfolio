@@ -6,7 +6,7 @@ import portrait from '@/assets/site/portrait.webp';
 function Hero() {
   return (
     <section className="shell">
-      <div className="grid-12 gap-y-14 pt-16 pb-20 md:pt-28 md:pb-24">
+      <div className="grid-12 gap-y-14 pt-12 pb-16 md:pt-20 md:pb-20">
         {/* left: location, title, intro */}
         <div className="col-span-12 flex flex-col md:col-span-8">
           <p
@@ -36,7 +36,7 @@ function Hero() {
             })}
           </h1>
 
-          <div className="mt-14 md:mt-auto md:pt-24" data-intro style={{ '--delay': '550ms' }}>
+          <div className="mt-12 md:mt-auto md:pt-16" data-intro style={{ '--delay': '550ms' }}>
             <p className="max-w-[48ch] text-[17px] leading-[1.6] text-ink/80 md:text-[20px]">
               I’m Ashutosh, a {site.role} working across brands, campaigns and culture, with
               experience leading creative teams and developing work for Indian and international

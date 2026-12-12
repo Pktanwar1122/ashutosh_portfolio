@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import Gallery from '@/components/Gallery';
 import NextProject from '@/components/NextProject';
 import SectionHead from '@/components/SectionHead';
+import JsonLd from '@/components/JsonLd';
+import site from '@/content/site';
 import projects from '@/content/projects';
 import { getProject, getNextProject, formatIndex } from '@/lib/projects';
 
@@ -22,7 +24,8 @@ export async function generateMetadata({ params }) {
   return {
     title: project.title,
     description: `${project.title} — ${project.discipline}.`,
-    openGraph: { images: [project.hero?.src ?? project.cover.src] },
+    alternates: { canonical: `/work/${project.slug}/` },
+    openGraph: { images: [{ url: (project.hero ?? project.cover).src, alt: project.coverAlt }] },
   };
 }
 
@@ -143,6 +146,17 @@ async function ProjectPage({ params }) {
       </article>
 
       <NextProject project={next} />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'CreativeWork',
+          name: project.title,
+          about: project.discipline,
+          dateCreated: project.year,
+          creator: { '@type': 'Person', name: site.name },
+          image: `${site.url}${(project.hero ?? project.cover).src}`,
+        }}
+      />
     </>
   );
 }

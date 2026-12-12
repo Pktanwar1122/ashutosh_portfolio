@@ -6,6 +6,7 @@ import portrait from '@/assets/site/portrait.webp';
 export const metadata = {
   title: 'About',
   description: site.bio[0],
+  alternates: { canonical: '/about/' },
 };
 
 function AboutPage() {
