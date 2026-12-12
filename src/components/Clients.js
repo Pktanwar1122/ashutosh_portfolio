@@ -1,38 +1,36 @@
-import { Fragment } from 'react';
 import site from '@/content/site';
+import { formatIndex } from '@/lib/projects';
+import SectionHead from './SectionHead';
 
+// even grid of client names: every cell is the same size, names centred, hairline dividers
 function Clients() {
-  const names = site.clients.slice(0, -1);
-  const last = site.clients.at(-1);
-
   return (
     <section className="shell pb-32 md:pb-44">
-      <div className="relative">
-        <span className="absolute inset-x-0 top-0 h-px origin-left bg-line" data-reveal="line" />
-        <div className="grid-12 gap-y-6 pt-4">
-          <h2 className="label col-span-12 md:col-span-3">(Clients & collaborators)</h2>
-          <p
-            className="col-span-12 text-[clamp(30px,4.2vw,68px)] leading-[1.06] tracking-[-0.04em] text-mute md:col-span-9 md:col-start-4"
-            data-reveal
-          >
-            {names.map((name) => {
-              return (
-                <Fragment key={name}>
-                  <span className="whitespace-nowrap text-ink transition-colors duration-300 hover:text-mute">
-                    {name}
-                  </span>
-                  ,{' '}
-                </Fragment>
-              );
-            })}
-            <em className="font-serif">&amp;</em>{' '}
-            <span className="whitespace-nowrap text-ink transition-colors duration-300 hover:text-mute">
-              {last}
-            </span>
-            .
-          </p>
-        </div>
-      </div>
+      <SectionHead
+        title="(Clients & collaborators)"
+        aside={`${formatIndex(site.clients.length)} names`}
+        className="mb-10 md:mb-14"
+      />
+
+      {/* gap-px over a line-coloured background draws the dividers between cells */}
+      <ul className="grid grid-cols-2 gap-px border-y border-line bg-line sm:grid-cols-3 lg:grid-cols-4">
+        {site.clients.map((name, i) => {
+          return (
+            <li
+              key={name}
+              className="group flex aspect-[2/1] items-center justify-center bg-paper px-4 text-center sm:aspect-[5/2]"
+            >
+              <span
+                data-reveal
+                style={{ '--delay': `${(i % 4) * 60}ms` }}
+                className="text-[14px] font-medium tracking-[0.06em] uppercase transition-opacity duration-300 group-hover:opacity-50 md:text-[17px]"
+              >
+                {name}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }
