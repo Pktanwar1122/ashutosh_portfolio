@@ -48,7 +48,7 @@ const site = {
     'We The Future',
     'L’Étape',
     'EarthCruiser',
-    'App U G',
+    'Appu G',
     'IRC',
   ],
 
