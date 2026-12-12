@@ -1,10 +1,19 @@
 /**
  * case studies, in display order.
  * add a project: put images in src/assets/projects/<slug>/, import them below, add an entry.
+ * videos live in public/media/<slug>/ (mp4 + jpg poster) and are referenced by path.
  * the slug becomes the url: /work/<slug>/
  *
  * @typedef {import('next/image').StaticImageData} Img
- * @typedef {{ image: Img, alt: string, caption?: string, layout?: 'full' | 'half' | 'inset', isVideo?: boolean }} GalleryItem
+ * @typedef {{
+ *   image?: Img,
+ *   video?: string,
+ *   poster?: string,
+ *   alt: string,
+ *   caption?: string,
+ *   layout?: 'full' | 'half' | 'third' | 'inset',
+ *   ratio?: string,
+ * }} GalleryItem
  * @typedef {{
  *   slug: string, title: string, discipline: string, client: string, role: string,
  *   scope: string, year: string, cover: Img, coverAlt: string, hero?: Img, heroAlt?: string,
@@ -13,132 +22,284 @@
  * }} Project
  */
 
-// cognizant new delhi marathon
-import marathonHero from '@/assets/projects/cognizant-new-delhi-marathon/marathon-hero.jpg';
-import chuncheon from '@/assets/projects/cognizant-new-delhi-marathon/chuncheon.jpg';
-import startPossible from '@/assets/projects/cognizant-new-delhi-marathon/start-possible.jpg';
-import startLine from '@/assets/projects/cognizant-new-delhi-marathon/start-line.jpg';
-import rioOutdoor from '@/assets/projects/cognizant-new-delhi-marathon/rio-outdoor.jpg';
-import trackShoe from '@/assets/projects/cognizant-new-delhi-marathon/track-shoe.jpg';
-// other projects
-import pehchaan from '@/assets/projects/we-the-future/pehchaan.jpg';
-import structura from '@/assets/projects/selected-brand-project/structura.jpg';
-import music from '@/assets/projects/music-and-entertainment/music.jpg';
-import smpw from '@/assets/projects/smpw-usa/smpw.jpg';
-import photography from '@/assets/projects/selected-photography/photography.jpg';
+// mumbai half marathon
+import mhmRunnersRain from '@/assets/projects/mumbai-half-marathon/runners-rain.jpg';
+import mhmFinisher from '@/assets/projects/mumbai-half-marathon/finisher.jpg';
+import mhmTwoDays from '@/assets/projects/mumbai-half-marathon/two-days-to-go.jpg';
+import mhmAttention from '@/assets/projects/mumbai-half-marathon/attention-runners.jpg';
+import mhmThankYou from '@/assets/projects/mumbai-half-marathon/thank-you-mumbai.jpg';
+// weave the future
+import wtfCover from '@/assets/projects/weave-the-future/cover-event.jpg';
+import wtfMadeOf from '@/assets/projects/weave-the-future/what-is-it-made-of.jpg';
+import wtfUpcycling from '@/assets/projects/weave-the-future/upcycling-edition.jpg';
+import wtfScreening from '@/assets/projects/weave-the-future/movie-screening.jpg';
+import wtfMuseum from '@/assets/projects/weave-the-future/museum-illustration.jpg';
+import wtfBaithak from '@/assets/projects/weave-the-future/musical-baithak.jpg';
+import wtfConversation from '@/assets/projects/weave-the-future/event-conversation.jpg';
+import wtfTextiles from '@/assets/projects/weave-the-future/event-textiles.jpg';
+// seven burgers
+import sbStorefront from '@/assets/projects/seven-burgers/storefront-wide.jpg';
+import sbLogo from '@/assets/projects/seven-burgers/logo-lockup.jpg';
+import sbStacked from '@/assets/projects/seven-burgers/storefront-stacked.jpg';
+import sbInterior from '@/assets/projects/seven-burgers/interior.jpg';
+import sbReception from '@/assets/projects/seven-burgers/reception-burger.jpg';
+import sbMenusFlat from '@/assets/projects/seven-burgers/menus-flat.jpg';
+import sbMenusAngled from '@/assets/projects/seven-burgers/menus-angled.jpg';
+import sbPatternsFolded from '@/assets/projects/seven-burgers/patterns-folded.jpg';
+import sbPatternsSheets from '@/assets/projects/seven-burgers/patterns-sheets.jpg';
+import sbCups from '@/assets/projects/seven-burgers/cups.jpg';
+// currynama
+import cnKebab from '@/assets/projects/currynama/kebab-platter.jpg';
+import cnPackaging from '@/assets/projects/currynama/packaging-boxes.jpg';
+import cnDiwaliSpread from '@/assets/projects/currynama/diwali-spread.jpg';
+import cnDiwaliRed from '@/assets/projects/currynama/diwali-red.jpg';
+import cnKarvachauth from '@/assets/projects/currynama/karvachauth.jpg';
+import cnThali from '@/assets/projects/currynama/vrat-thali.jpg';
+import cnDahi from '@/assets/projects/currynama/dahi-bowl.jpg';
+import cnPaneer from '@/assets/projects/currynama/paneer-festive.jpg';
+import cnVada from '@/assets/projects/currynama/sabudana-vada.jpg';
+
+// short helper for the weave the future reels
+function reel(name, alt) {
+  return {
+    video: `/media/weave-the-future/${name}.mp4`,
+    poster: `/media/weave-the-future/${name}.jpg`,
+    alt,
+    layout: 'third',
+    ratio: 'aspect-[9/16]',
+  };
+}
 
 /** @type {Project[]} */
 const projects = [
   {
-    slug: 'cognizant-new-delhi-marathon',
-    title: 'Cognizant New Delhi Marathon',
-    discipline: 'Creative direction, campaign strategy & communication',
+    slug: 'mumbai-half-marathon',
+    title: 'Mumbai Half Marathon',
+    discipline: 'Campaign creatives, social & race-day content',
     client: 'NEB Sports',
     role: 'Creative Director',
-    scope: 'Campaigns, strategy, digital & outdoor',
+    scope: 'Campaign, social, event communication',
     year: '2025–2026',
-    cover: marathonHero,
-    coverAlt: 'Marathon runners passing large outdoor campaign billboards',
+    cover: mhmRunnersRain,
+    coverAlt: 'Runners in yellow race tees running through monsoon rain in Mumbai',
     body: [
-      'Led the creative direction and digital communication for the Cognizant New Delhi Marathon, developing campaign narratives and overseeing a consistent visual language across social media, event communication and outdoor advertising.',
-      'My responsibilities included campaign conceptualisation, content strategy, creative team direction and quality oversight across the campaign’s visual deliverables.',
+      'Creative direction for the Mumbai Half Marathon by NEB Sports — a campaign built around the city itself, from countdown and registration creatives to race-day coverage in the monsoon.',
+      'Placeholder — add the brief, the idea, what was made and the results.',
     ],
-    stat: { from: '7K', to: '23K', label: 'Instagram community growth' },
     gallery: [
-      { image: chuncheon, alt: 'Halftone runner poster in red and blue', layout: 'half' },
-      { image: startPossible, alt: 'Runner in a red campaign key visual', layout: 'half' },
       {
-        image: startLine,
-        alt: 'Runners leaving the start line',
-        caption: 'Campaign film',
-        isVideo: true,
+        image: mhmFinisher,
+        alt: 'Finisher celebrating with arms outstretched and medal',
+        caption: 'Race day',
       },
       {
-        image: rioOutdoor,
-        alt: 'Outdoor screens and bus-shelter posters along the race route',
-        caption: 'Outdoor',
+        image: mhmTwoDays,
+        alt: 'Two days to go countdown creative at the Gateway of India',
+        layout: 'third',
+        ratio: 'aspect-[4/5]',
+      },
+      {
+        image: mhmAttention,
+        alt: 'Attention runners registration creative',
+        layout: 'third',
+        ratio: 'aspect-[4/5]',
+      },
+      {
+        image: mhmThankYou,
+        alt: 'Thank you Mumbai creative with a kaali-peeli taxi',
+        layout: 'third',
+        ratio: 'aspect-[4/5]',
+      },
+    ],
+    draft: true,
+  },
+  {
+    slug: 'weave-the-future',
+    title: 'Weave the Future',
+    discipline: 'Campaign identity, social & event communication',
+    client: 'Ministry of Textiles, Govt. of India',
+    role: 'Creative Director',
+    scope: 'Identity, social content, reels, event communication',
+    year: '2025–2026',
+    cover: wtfCover,
+    coverAlt: 'Upcycled textile installation at Weave the Future',
+    body: [
+      'Weave the Future is a Ministry of Textiles initiative on sustainable and upcycled textiles. The work spans the campaign identity, social content, reels and communication for the events at the National Crafts Museum, New Delhi.',
+      'Placeholder — add the brief, the idea, what was made and the results.',
+    ],
+    gallery: [
+      reel('key-visual', 'Weave the Future key visual animation'),
+      reel('reimagining', 'Upcycling — typographic reel'),
+      reel('textile-waste', 'Reel on textile waste'),
+      {
+        image: wtfMadeOf,
+        alt: 'What is it made of? garment tag creative',
+        layout: 'third',
+        ratio: 'aspect-[4/5]',
+      },
+      {
+        image: wtfUpcycling,
+        alt: 'Call for brands — Upcycling Edition poster',
+        layout: 'third',
+        ratio: 'aspect-[4/5]',
+      },
+      {
+        image: wtfScreening,
+        alt: 'Independence Day movie screening poster',
+        layout: 'third',
+        ratio: 'aspect-[4/5]',
+      },
+      reel('banana-labs', 'Featured brands reel'),
+      reel('tie-dye', 'Workshop and materials reel'),
+      reel('installation', 'Installations and material library reel'),
+      {
+        image: wtfMuseum,
+        alt: 'Illustrated National Crafts Museum entrance',
+        layout: 'half',
+        ratio: 'aspect-[4/5]',
+      },
+      {
+        image: wtfBaithak,
+        alt: 'A Musical Baithak invitation',
+        layout: 'half',
+        ratio: 'aspect-[4/5]',
+      },
+      {
+        image: wtfConversation,
+        alt: 'Designer in conversation with visitors at the event',
+        layout: 'half',
+        ratio: 'aspect-square',
+        caption: 'On ground',
+      },
+      {
+        image: wtfTextiles,
+        alt: 'Handloom textiles displayed at a brand stall',
+        layout: 'half',
+        ratio: 'aspect-square',
+      },
+    ],
+    draft: true,
+  },
+  {
+    slug: 'seven-burgers',
+    title: 'Seven Burgers',
+    discipline: 'Brand identity',
+    client: 'Seven Burgers',
+    role: 'Creative Director',
+    scope: 'Logo, identity system, menus, signage, packaging',
+    year: '2024',
+    cover: sbStorefront,
+    coverAlt: 'Backlit Seven Burgers logo above a restaurant storefront',
+    body: [
+      'A brand identity for Seven Burgers — a stencil-cut wordmark with a burger mark, a blue, cream and yellow palette, line patterns, and the system carried across signage, interiors, menus and packaging.',
+      'Placeholder — add the brief, the idea and the outcome.',
+    ],
+    gallery: [
+      {
+        image: sbLogo,
+        alt: 'Seven Burgers wordmark over a burger being handed across a counter',
+        caption: 'Identity',
+      },
+      {
+        image: sbStacked,
+        alt: 'Stacked Seven Burgers logo on a storefront',
+        layout: 'half',
+        ratio: 'aspect-[4/3]',
+      },
+      {
+        image: sbCups,
+        alt: 'Branded paper cups in blue, white and yellow',
+        layout: 'half',
+        ratio: 'aspect-[4/3]',
+      },
+      { image: sbInterior, alt: 'Restaurant interior with Seven Burgers sign', caption: 'Space' },
+      {
+        image: sbReception,
+        alt: 'Reception sign and a cheeseburger',
         layout: 'inset',
+        ratio: 'aspect-[16/9]',
+      },
+      { image: sbMenusFlat, alt: 'Desserts, drinks and food menus', caption: 'Menus' },
+      { image: sbMenusAngled, alt: 'Angled view of menu cards' },
+      {
+        image: sbPatternsFolded,
+        alt: 'Folded sheets with blue line patterns',
+        layout: 'half',
+        ratio: 'aspect-[4/3]',
+        caption: 'Pattern system',
       },
       {
-        image: trackShoe,
-        alt: 'Close-up of a runner’s shoe striking the track',
-        caption: 'Digital campaign',
-        isVideo: true,
+        image: sbPatternsSheets,
+        alt: 'Sheets of blue line patterns',
+        layout: 'half',
+        ratio: 'aspect-[4/3]',
       },
     ],
-  },
-  {
-    slug: 'we-the-future',
-    title: 'We the Future',
-    discipline: 'Culture & communication',
-    client: 'We The Future',
-    role: 'Creative Director',
-    scope: 'Culture & communication',
-    year: '2025',
-    cover: pehchaan,
-    coverAlt: 'Exhibition poster with a red textile pattern',
-    body: [
-      'Placeholder — replace with the We the Future write-up: the brief, the idea, what was made and the result.',
-    ],
     draft: true,
   },
   {
-    slug: 'selected-brand-project',
-    title: 'Selected Brand Project',
-    discipline: 'Brand development',
-    client: 'Confidential',
+    slug: 'currynama',
+    title: 'CurryNama',
+    discipline: 'Social content & food campaigns',
+    client: 'CurryNama by Seven Seas',
     role: 'Creative Director',
-    scope: 'Brand development',
-    year: '2024',
-    cover: structura,
-    coverAlt: 'Grey branded tote, boxes and stationery',
+    scope: 'Social content, festive campaigns, food styling & photography direction',
+    year: '2024–2026',
+    cover: cnKebab,
+    coverAlt: 'Veg kebab platter with CurryNama packaging on a green tiled table',
     body: [
-      'Placeholder — replace with the brand project write-up: the brief, the idea, what was made and the result.',
+      'Social and festive campaign content for CurryNama by Seven Seas — art-directed food photography that puts the packaging and the dishes on the same table.',
+      'Placeholder — add the brief, the idea and the results.',
     ],
-    draft: true,
-  },
-  {
-    slug: 'music-and-entertainment',
-    title: 'Music & Entertainment',
-    discipline: 'Campaigns & art direction',
-    client: 'TBD',
-    role: 'Creative Director',
-    scope: 'Campaigns & art direction',
-    year: '2024',
-    cover: music,
-    coverAlt: 'Performer in a cap lit in orange light',
-    body: [
-      'Placeholder — replace with the music & entertainment write-up: the brief, the idea, what was made and the result.',
-    ],
-    draft: true,
-  },
-  {
-    slug: 'smpw-usa',
-    title: 'SMPW, USA',
-    discipline: 'Marketing & digital',
-    client: 'SMPW',
-    role: 'Creative Director',
-    scope: 'Marketing & digital',
-    year: '2023',
-    cover: smpw,
-    coverAlt: 'Website layouts for an industrial steel brand',
-    body: [
-      'Placeholder — replace with the SMPW write-up: the brief, the idea, what was made and the result.',
-    ],
-    draft: true,
-  },
-  {
-    slug: 'selected-photography',
-    title: 'Selected Photography',
-    discipline: 'Image making & production',
-    client: 'Various',
-    role: 'Director & Photographer',
-    scope: 'Image making & production',
-    year: '2019–2026',
-    cover: photography,
-    coverAlt: 'Sports car in a tunnel of striped light',
-    body: [
-      'Placeholder — replace with the photography write-up: the brief, the idea, what was made and the result.',
+    gallery: [
+      {
+        image: cnPackaging,
+        alt: 'CurryNama boxes and tubs with food',
+        layout: 'half',
+        ratio: 'aspect-square',
+      },
+      {
+        image: cnDiwaliSpread,
+        alt: 'Diwali spread with CurryNama boxes and jars',
+        layout: 'half',
+        ratio: 'aspect-square',
+      },
+      {
+        image: cnKarvachauth,
+        alt: 'Karvachauth campaign creative',
+        layout: 'third',
+        ratio: 'aspect-square',
+      },
+      {
+        image: cnThali,
+        alt: 'Vrat thali on a yellow background',
+        layout: 'third',
+        ratio: 'aspect-square',
+      },
+      {
+        image: cnDahi,
+        alt: 'Dahi bowl in a green ceramic plate',
+        layout: 'third',
+        ratio: 'aspect-square',
+      },
+      {
+        image: cnDiwaliRed,
+        alt: 'Festive table with CurryNama boxes on red',
+        layout: 'third',
+        ratio: 'aspect-square',
+      },
+      {
+        image: cnPaneer,
+        alt: 'Paneer curry in a copper bowl',
+        layout: 'third',
+        ratio: 'aspect-square',
+      },
+      {
+        image: cnVada,
+        alt: 'Sabudana vada on branded paper',
+        layout: 'third',
+        ratio: 'aspect-square',
+      },
     ],
     draft: true,
   },

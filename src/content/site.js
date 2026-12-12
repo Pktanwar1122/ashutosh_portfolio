@@ -38,6 +38,9 @@ const site = {
 
   clients: [
     'NEB Sports',
+    'Ministry of Textiles',
+    'Seven Burgers',
+    'CurryNama',
     'Cognizant',
     '21 Savage',
     'SMPW',
