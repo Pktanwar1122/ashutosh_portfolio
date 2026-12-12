@@ -45,7 +45,7 @@ const site = {
     'Cognizant',
     '21 Savage',
     'SMPW',
-    'We The Future',
+    'Weave the Future',
     'L’Étape',
     'EarthCruiser',
     'Appu G',
