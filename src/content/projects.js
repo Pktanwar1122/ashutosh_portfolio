@@ -191,8 +191,9 @@ const projects = [
     role: 'Creative Director',
     scope: 'Logo, identity system, menus, signage, packaging',
     year: '2024',
-    cover: sbStorefront,
-    coverAlt: 'Backlit Seven Burgers logo above a restaurant storefront',
+    // centred logo crops well to the portrait cards on /works
+    cover: sbStacked,
+    coverAlt: 'Stacked Seven Burgers logo above a restaurant storefront',
     body: [
       'A brand identity for Seven Burgers — a stencil-cut wordmark with a burger mark, a blue, cream and yellow palette, line patterns, and the system carried across signage, interiors, menus and packaging.',
       'Placeholder — add the brief, the idea and the outcome.',
@@ -204,8 +205,8 @@ const projects = [
         caption: 'Identity',
       },
       {
-        image: sbStacked,
-        alt: 'Stacked Seven Burgers logo on a storefront',
+        image: sbStorefront,
+        alt: 'Backlit Seven Burgers wordmark above a storefront',
         layout: 'half',
         ratio: 'aspect-[4/3]',
       },
