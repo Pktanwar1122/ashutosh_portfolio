@@ -45,8 +45,8 @@ function Gallery({ items = [], title }) {
   let captionCount = 0;
 
   return (
-    <section className="shell pb-32" aria-label={`${title} gallery`}>
-      <div className="grid-12 gap-y-4 md:gap-y-6">
+    <section className="shell pb-20" aria-label={`${title} gallery`}>
+      <div className="grid grid-cols-12 gap-x-2 gap-y-2 md:gap-x-3 md:gap-y-3">
         {items.map((item) => {
           const layout = layouts[item.layout || 'full'];
           const captionIndex = item.caption ? formatIndex(++captionCount) : null;
@@ -54,9 +54,9 @@ function Gallery({ items = [], title }) {
           return (
             <figure key={key} className={layout.cell}>
               {item.caption && (
-                <figcaption className="label mb-3 flex gap-3" data-reveal>
-                  <span className="tabular-nums">({captionIndex})</span>
-                  <span className="text-ink">{item.caption}</span>
+                <figcaption className="mt-8 mb-2 flex gap-3 text-[12px]" data-reveal>
+                  <span className="text-mute tabular-nums">({captionIndex})</span>
+                  <span>{item.caption}</span>
                 </figcaption>
               )}
               <div

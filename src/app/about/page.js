@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import Clients from '@/components/Clients';
+import projects from '@/content/projects';
 import site from '@/content/site';
 import portrait from '@/assets/site/portrait.webp';
 
@@ -9,97 +9,95 @@ export const metadata = {
   alternates: { canonical: '/about/' },
 };
 
+// one cv-style section: label on top, rows of "left | right" below
+function AboutSection({ title, rows }) {
+  return (
+    <section className="py-6" data-reveal>
+      <h2 className="mb-4 text-[16px]">{title}</h2>
+      <ul className="space-y-2.5 text-[13px]">
+        {rows.map((row) => {
+          return (
+            <li
+              key={`${row.left}-${row.right}`}
+              className="grid grid-cols-[6.5rem_1fr] gap-3 sm:grid-cols-[8rem_1fr]"
+            >
+              <span className="text-mute">{row.left}</span>
+              <span>{row.right}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
 function AboutPage() {
-  const details = [
-    { label: 'Based in', value: site.location },
-    { label: 'Practising since', value: site.established },
-  ];
+  const work = projects.map((project) => {
+    return { left: project.year, right: `${project.title}  |  ${project.client}` };
+  });
+  const capabilities = site.capabilities.map((item, i) => {
+    return { left: String(i + 1).padStart(2, '0'), right: item };
+  });
+  const clients = site.clients.map((name, i) => {
+    return { left: String(i + 1).padStart(2, '0'), right: name };
+  });
 
   return (
-    <>
-      <section className="shell pt-16 pb-24 md:pt-24 md:pb-36">
-        <p className="label" data-intro>
-          (About)
-        </p>
-        <h1
-          className="mt-14 max-w-[15ch] text-[clamp(44px,6.6vw,112px)] leading-[0.98] font-normal tracking-[-0.05em] text-balance md:mt-20"
-          data-intro
-          style={{ '--delay': '120ms' }}
-        >
-          Ideas with <em className="font-serif tracking-[-0.02em]">conviction,</em> made with craft.
-        </h1>
+    <div className="shell pt-10 pb-16 md:pt-16">
+      <h1 className="title">About</h1>
 
-        <div className="grid-12 mt-20 gap-y-12 md:mt-32">
-          <div className="col-span-12 md:col-span-5">
-            <div className="relative aspect-[3/4] overflow-hidden bg-line" data-reveal="image">
-              <Image
-                src={portrait}
-                alt={`Portrait of ${site.name}`}
-                fill
-                priority
-                sizes="(min-width: 768px) 40vw, 100vw"
-                placeholder="blur"
-                className="object-cover grayscale"
-              />
-            </div>
+      <div className="mt-14 grid gap-10 md:mt-20 md:grid-cols-[1fr_2fr]">
+        <div className="relative aspect-[3/4] w-[200px] overflow-hidden bg-line md:w-[240px]">
+          <Image
+            src={portrait}
+            alt={`Portrait of ${site.name}`}
+            fill
+            priority
+            placeholder="blur"
+            sizes="240px"
+            className="object-cover grayscale"
+          />
+        </div>
+
+        <div className="max-w-[60ch] space-y-8 text-[14px]">
+          <div>
+            <p>Contact</p>
+            <a href={`mailto:${site.email}`} className="link-hover mt-1 inline-block text-accent">
+              {site.email}
+            </a>
           </div>
-
-          <div className="col-span-12 md:col-span-6 md:col-start-7">
-            <div
-              className="space-y-6 text-[clamp(20px,1.9vw,28px)] leading-[1.32] tracking-[-0.02em]"
-              data-reveal
-            >
-              {site.bio.map((paragraph) => {
-                return <p key={paragraph.slice(0, 32)}>{paragraph}</p>;
-              })}
-            </div>
-
-            <div className="mt-20 grid grid-cols-1 gap-12 sm:grid-cols-2">
-              <div data-reveal>
-                <h2 className="label border-b border-line pb-3">(Capabilities)</h2>
-                <ul className="mt-3 space-y-1.5 text-[15px]">
-                  {site.capabilities.map((item) => {
-                    return <li key={item}>{item}</li>;
-                  })}
-                </ul>
-              </div>
-              <div data-reveal style={{ '--delay': '100ms' }}>
-                <h2 className="label border-b border-line pb-3">(Details)</h2>
-                <dl className="mt-3 space-y-1.5 text-[15px]">
-                  {details.map((item) => {
-                    return (
-                      <div key={item.label} className="flex justify-between gap-4">
-                        <dt className="text-mute">{item.label}</dt>
-                        <dd>{item.value}</dd>
-                      </div>
-                    );
-                  })}
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-mute">Résumé</dt>
-                    <dd>
-                      {site.resumeUrl ? (
-                        <a
-                          href={site.resumeUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="link-line"
-                        >
-                          Download PDF
-                        </a>
-                      ) : (
-                        'On request'
-                      )}
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-            </div>
+          <p>
+            Based in {site.location}. Practising since {site.established}.
+          </p>
+          <div className="space-y-4 leading-relaxed">
+            {site.bio.map((paragraph) => {
+              return <p key={paragraph.slice(0, 32)}>{paragraph}</p>;
+            })}
           </div>
         </div>
-      </section>
+      </div>
 
-      <Clients />
-    </>
+      <hr className="my-12 border-line md:my-16" />
+
+      <div className="grid gap-x-10 md:grid-cols-2">
+        <div>
+          <AboutSection title="Selected work" rows={work} />
+          <AboutSection title="Capabilities" rows={capabilities} />
+        </div>
+        <AboutSection title="Clients & collaborators" rows={clients} />
+      </div>
+
+      {site.resumeUrl && (
+        <a
+          href={site.resumeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="link-hover mt-10 inline-block text-[13px]"
+        >
+          Download résumé ↗
+        </a>
+      )}
+    </div>
   );
 }
 

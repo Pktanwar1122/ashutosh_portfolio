@@ -5,6 +5,8 @@
 
 const site = {
   name: 'Ashutosh Kumar',
+  // short wordmark in the header, in the style of 'serin. l'
+  shortName: 'Ashutosh. K',
   role: 'Creative Director',
   location: 'New Delhi, India',
   timeZone: 'Asia/Kolkata',
@@ -36,6 +38,18 @@ const site = {
 
   intro:
     'Working across brands, campaigns and culture, with experience leading creative teams and developing work for Indian and international markets.',
+
+  // home page statement; `lead` is set in the accent colour
+  statement: {
+    lead: 'Ashutosh',
+    rest: 'is a creative director working across brands, campaigns and culture, leading creative teams and developing work for Indian and international markets.',
+  },
+
+  // contact page
+  contact: {
+    note: 'Open to brand, campaign and creative direction projects in India and abroad.',
+    services: ['Creative direction', 'Campaigns', 'Brand identity', 'Social & content'],
+  },
 
   clients: [
     'NEB Sports',
@@ -69,12 +83,11 @@ const site = {
     'Placeholder — replace with the full bio: background, teams led, notable work, and what he’s focused on now.',
   ],
 
-  // header links; résumé is added automatically once resumeUrl is set
+  // header links
   nav: [
-    { label: 'Work', href: '/#work' },
-    { label: 'Index', href: '/#index' },
+    { label: 'Works', href: '/works/' },
     { label: 'About', href: '/about/' },
-    { label: 'Contact', href: '/#contact' },
+    { label: 'Contact', href: '/contact/' },
   ],
 };
 

@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 import site from '@/content/site';
 
-// branded share card for whatsapp / linkedin / x previews of the home page
+// branded share card for whatsapp / linkedin / x previews
 export const alt = `${site.name} — ${site.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
@@ -15,32 +15,31 @@ function OpengraphImage() {
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        padding: '64px 72px',
-        background: '#f4f3ef',
-        color: '#141414',
-        fontFamily: 'serif',
+        padding: '56px 64px',
+        background: '#111111',
+        color: '#ecebe8',
+        fontFamily: 'sans-serif',
+        textTransform: 'uppercase',
       }}
     >
-      <div
-        style={{ display: 'flex', justifyContent: 'space-between', fontSize: 26, letterSpacing: 2 }}
-      >
-        <span>{site.name.toUpperCase()}®</span>
-        <span style={{ color: '#6b6862' }}>{site.location.toUpperCase()}</span>
+      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 24 }}>
+        <span>{site.shortName}</span>
+        <span>Works · About · Contact</span>
       </div>
       <div
         style={{
           display: 'flex',
-          flexDirection: 'column',
-          fontSize: 150,
-          lineHeight: 0.95,
-          letterSpacing: -6,
+          flexWrap: 'wrap',
+          fontSize: 54,
+          lineHeight: 1.15,
+          letterSpacing: -2,
         }}
       >
-        <span>Creative</span>
-        <span>Director.</span>
+        <span style={{ color: '#9e9eff', marginRight: 16 }}>{site.statement.lead}</span>
+        <span>is a creative director working across brands, campaigns and culture.</span>
       </div>
-      <div style={{ display: 'flex', fontSize: 26, color: '#6b6862' }}>
-        Brands · Campaigns · Culture — Est. {site.established}
+      <div style={{ display: 'flex', fontSize: 22, color: '#9a9893' }}>
+        ©{new Date().getFullYear()} {site.name} — {site.location}
       </div>
     </div>,
     size,

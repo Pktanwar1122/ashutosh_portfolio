@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import projects from '@/content/projects';
-import { formatIndex, getNextProject, getProject } from '@/lib/projects';
+import { formatIndex, getCategories, getNextProject, getProject } from '@/lib/projects';
 
 describe('project helpers', () => {
   it('pads indexes to two digits', () => {
@@ -16,5 +16,10 @@ describe('project helpers', () => {
   it('wraps from the last project back to the first', () => {
     const last = projects[projects.length - 1];
     expect(getNextProject(last.slug)).toBe(projects[0]);
+  });
+
+  it('lists each category once', () => {
+    const categories = getCategories();
+    expect(new Set(categories).size).toBe(categories.length);
   });
 });

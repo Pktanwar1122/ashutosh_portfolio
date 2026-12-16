@@ -15,7 +15,7 @@
  *   ratio?: string,
  * }} GalleryItem
  * @typedef {{
- *   slug: string, title: string, discipline: string, client: string, role: string,
+ *   slug: string, title: string, category: string, discipline: string, client: string, role: string,
  *   scope: string, year: string, cover: Img, coverAlt: string, hero?: Img, heroAlt?: string,
  *   body: string[], stat?: { from: string, to: string, label: string },
  *   gallery?: GalleryItem[], draft?: boolean
@@ -73,6 +73,8 @@ function reel(name, alt) {
 const projects = [
   {
     slug: 'mumbai-half-marathon',
+    // used by the category filter on /works
+    category: 'Campaign',
     title: 'Mumbai Half Marathon',
     discipline: 'Campaign creatives, social & race-day content',
     client: 'NEB Sports',
@@ -114,6 +116,7 @@ const projects = [
   },
   {
     slug: 'weave-the-future',
+    category: 'Campaign',
     title: 'Weave the Future',
     discipline: 'Campaign identity, social & event communication',
     client: 'Ministry of Textiles, Govt. of India',
@@ -181,6 +184,7 @@ const projects = [
   },
   {
     slug: 'seven-burgers',
+    category: 'Branding',
     title: 'Seven Burgers',
     discipline: 'Brand identity',
     client: 'Seven Burgers',
@@ -238,6 +242,7 @@ const projects = [
   },
   {
     slug: 'currynama',
+    category: 'Social',
     title: 'CurryNama',
     discipline: 'Social content & food campaigns',
     client: 'CurryNama by Seven Seas',

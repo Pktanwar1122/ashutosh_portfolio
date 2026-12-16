@@ -1,8 +1,5 @@
 import projects from '@/content/projects';
 
-// below this many projects the work grid alone is enough; the index list would repeat it
-export const SHOW_INDEX_FROM = 6;
-
 // find a project by its url slug
 export function getProject(slug) {
   return projects.find((project) => project.slug === slug);
@@ -17,4 +14,29 @@ export function getNextProject(slug) {
 // 1 -> "01"
 export function formatIndex(n) {
   return String(n).padStart(2, '0');
+}
+
+// unique categories in display order, for the works filter
+export function getCategories() {
+  return [...new Set(projects.map((project) => project.category))];
+}
+
+// images for the home strip: each project's cover plus its first few gallery images
+export function getStripItems(perProject = 3) {
+  return projects.flatMap((project) => {
+    const images = [
+      { image: project.cover, alt: project.coverAlt },
+      ...(project.gallery ?? []).filter((item) => item.image),
+    ].slice(0, perProject);
+
+    return images.map((item, i) => {
+      return {
+        key: `${project.slug}-${i}`,
+        href: `/work/${project.slug}/`,
+        title: project.title,
+        image: item.image,
+        alt: item.alt,
+      };
+    });
+  });
 }

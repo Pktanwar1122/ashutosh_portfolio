@@ -45,39 +45,43 @@ You never need to touch components to change content.
 
 1. Put images in `src/assets/projects/<slug>/`.
 2. Import them at the top of `src/content/projects.js`.
-3. Add an entry to the `projects` array. Array order = display order; the `slug` becomes the URL `/work/<slug>/`.
+3. Add an entry to the `projects` array (set its `category` for the works filter). Array order = display order; the `slug` becomes the URL `/work/<slug>/`.
 
 Each project's fields are documented with a JSDoc `Project` type at the top of the file, so editors autocomplete them. Gallery items take `layout: 'full' | 'half' | 'inset'`, an optional `caption`, and `isVideo: true` for a play badge. `draft: true` shows a "Content in progress" note.
+
+## Pages
+
+| Route           | What it is                                                    |
+| --------------- | ------------------------------------------------------------- |
+| `/`             | One-line statement + endless strip of work (pauses on hover)  |
+| `/works/`       | All projects, filterable by category                          |
+| `/work/<slug>/` | Case study: details, overview, gallery (images + video loops) |
+| `/about/`       | Portrait, bio, selected work, capabilities, clients           |
+| `/contact/`     | Email, socials, location + local time, services               |
+
+Design: dark by default (#111 / #ECEBE8, accent #9E9EFF), Work Sans in small caps, with a light-mode toggle remembered per browser. Layout inspired by the Künstler Framer template.
 
 ## Project structure
 
 ```
 src/
-├── app/                    routes (App Router)
-│   ├── layout.js           html shell, metadata, header/footer
-│   ├── template.js         page-enter animation per route
-│   ├── page.js             home
-│   ├── about/page.js
-│   ├── work/[slug]/page.js case study (statically generated)
-│   ├── not-found.js        404
-│   ├── sitemap.js, robots.js
-│   └── globals.css         Tailwind, design tokens, motion
-├── components/             UI sections (Header, Hero, WorkGrid, ProjectIndex, Gallery…)
-├── hooks/                  useReveal, useLocalTime, useCursorPreview
+├── app/                    routes (App Router): page, works, work/[slug], about, contact, not-found
+│   ├── layout.js           html shell, theme script, header/footer, analytics
+│   ├── opengraph-image.js  share card
+│   └── globals.css         Tailwind, theme tokens (dark + light), motion
+├── components/             Header, Footer, ThemeToggle, WorkStrip, WorksList, Gallery, VideoLoop…
+├── hooks/                  useReveal, useLocalTime
 ├── content/                site.js + projects.js — all editable content
-├── lib/                    small helpers
-└── assets/                 images as .webp (imported, so sizes + blur placeholders are automatic)
+├── lib/                    helpers (categories, strip items, next project)
+└── assets/                 images as .webp
 public/media/<slug>/        video loops: <name>.webm, <name>.mp4 fallback, <name>.webp poster
 ```
 
-**Server vs client:** everything is a Server Component except `LocalTime`, `ProjectIndex` and `RevealObserver`, which need the browser (`'use client'`). Logic for those lives in `src/hooks/`.
-
 ## Motion
 
-- `data-intro` plays on page load (headline words, labels). `data-reveal` plays on scroll (`image`, `line`, `letters` variants).
-- Stagger with an inline `--delay` CSS variable.
-- `app/template.js` replays the page-enter animation on every route change; the header stays mounted.
-- Everything is disabled under `prefers-reduced-motion`.
+- `data-reveal` fades content in on scroll; stagger with an inline `--delay`.
+- The home strip is a CSS marquee (`.marquee-track` in `globals.css`); speed scales with the number of images.
+- Everything stops under `prefers-reduced-motion`.
 
 ## Deployment
 
