@@ -110,12 +110,11 @@
   animation: page-in 0.8s var(--ease-out-expo) both;
 }
 
-/* the track holds the strip twice, so sliding it by half loops seamlessly */
+/* the track holds the strip twice, so sliding it by exactly half loops with no seam.
+   spacing sits on each item (not flex gap) so both halves are identical widths. */
 .marquee-track {
   animation: marquee var(--duration, 60s) linear infinite;
-}
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
+  will-change: transform;
 }
 
 .js [data-reveal] {

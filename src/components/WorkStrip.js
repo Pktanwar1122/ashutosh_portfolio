@@ -1,24 +1,21 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-// endless sideways strip of work on the home page; pauses on hover.
+// endless sideways strip of work on the home page; runs continuously.
 // the list is rendered twice and the track slides by half its width, so the loop has no seam.
 function WorkStrip({ items }) {
   const loop = [...items, ...items];
 
   return (
     <div className="marquee overflow-hidden" aria-label="Selected work">
-      <ul
-        className="marquee-track flex w-max gap-2"
-        style={{ '--duration': `${items.length * 6}s` }}
-      >
+      <ul className="marquee-track flex w-max" style={{ '--duration': `${items.length * 6}s` }}>
         {loop.map((item, i) => {
           const duplicate = i >= items.length;
           return (
             <li
               key={`${item.key}-${i}`}
               aria-hidden={duplicate || undefined}
-              className="group shrink-0"
+              className="group shrink-0 pr-2"
             >
               <Link href={item.href} tabIndex={duplicate ? -1 : undefined} className="block">
                 <div
