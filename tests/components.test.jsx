@@ -1,5 +1,13 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+// next/navigation needs the app router; a small stand-in keeps the url state testable
+const navigation = vi.hoisted(() => ({ params: new URLSearchParams(), replace: vi.fn() }));
+vi.mock('next/navigation', () => ({
+  useRouter: () => ({ replace: navigation.replace }),
+  usePathname: () => '/works/',
+  useSearchParams: () => navigation.params,
+}));
+
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ThemeToggle from '@/components/ThemeToggle';
@@ -46,14 +54,63 @@ describe('Footer', () => {
 });
 
 describe('WorksList', () => {
-  it('shows every project, then filters by category', () => {
-    render(<WorksList projects={projects} categories={getCategories()} />);
-    expect(screen.getAllByRole('listitem')).toHaveLength(projects.length);
+  // ten fake projects so paging kicks in (page size is 8)
+  const many = Array.from({ length: 10 }, (_, i) => {
+    return {
+      slug: `p-${i}`,
+      title: `Project ${i}`,
+      category: i % 2 ? 'Branding' : 'Campaign',
+      cover: '/x.webp',
+      coverAlt: `cover ${i}`,
+    };
+  });
+  const cats = ['Campaign', 'Branding', 'Video'];
 
-    const category = getCategories()[0];
-    fireEvent.change(screen.getByLabelText('Category'), { target: { value: category } });
-    const expected = projects.filter((project) => project.category === category);
-    expect(screen.getAllByRole('listitem')).toHaveLength(expected.length);
+  beforeEach(() => {
+    navigation.replace.mockClear();
+    navigation.params = new URLSearchParams();
+  });
+
+  it('shows the first 8 works, then the rest after "load more"', () => {
+    render(<WorksList projects={many} categories={cats} />);
+    expect(screen.getAllByRole('listitem')).toHaveLength(8);
+    fireEvent.click(screen.getByRole('button', { name: /load more/i }));
+    expect(screen.getAllByRole('listitem')).toHaveLength(10);
+    expect(screen.queryByRole('button', { name: /load more/i })).not.toBeInTheDocument();
+  });
+
+  it('writes the chosen category to the url, and clears it for all', () => {
+    render(<WorksList projects={many} categories={cats} />);
+    fireEvent.change(screen.getByLabelText('Category'), { target: { value: 'Branding' } });
+    expect(navigation.replace).toHaveBeenLastCalledWith('/works/?category=Branding', {
+      scroll: false,
+    });
+    fireEvent.change(screen.getByLabelText('Category'), { target: { value: 'All' } });
+    expect(navigation.replace).toHaveBeenLastCalledWith('/works/', { scroll: false });
+  });
+
+  it('filters from the url, case-insensitively', () => {
+    navigation.params = new URLSearchParams('category=branding');
+    render(<WorksList projects={many} categories={cats} />);
+    expect(screen.getByLabelText('Category')).toHaveValue('Branding');
+    expect(screen.getAllByRole('listitem')).toHaveLength(5);
+  });
+
+  it('ignores unknown categories in the url', () => {
+    navigation.params = new URLSearchParams('category=nope');
+    render(<WorksList projects={many} categories={cats} />);
+    expect(screen.getByLabelText('Category')).toHaveValue('All');
+  });
+
+  it('says so when a category has no works', () => {
+    navigation.params = new URLSearchParams('category=Video');
+    render(<WorksList projects={many} categories={cats} />);
+    expect(screen.getByText('No works in this category yet.')).toBeInTheDocument();
+  });
+
+  it('works with the real projects', () => {
+    render(<WorksList projects={projects} categories={getCategories()} />);
+    expect(screen.getAllByRole('listitem')).toHaveLength(Math.min(projects.length, 8));
   });
 });
 

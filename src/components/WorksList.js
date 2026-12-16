@@ -1,73 +1,85 @@
 'use client';
 
-import { useState } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
+import useWorksFilter from '@/hooks/useWorksFilter';
+import { ALL } from '@/lib/works';
+import WorkCard from './WorkCard';
+import WorksHeader from './WorksHeader';
+import { gridClass } from './WorksGrid';
 
-// works index with a category filter; all data comes in as props from the server page
-function WorksList({ projects, categories }) {
-  const [category, setCategory] = useState('All');
-
-  const visible = category === 'All' ? projects : projects.filter((p) => p.category === category);
-
-  function categoryHandler(e) {
-    setCategory(e.target.value);
+function CategoryFilter({ value, categories, onChange }) {
+  function changeHandler(e) {
+    onChange(e.target.value);
   }
 
   return (
-    <>
-      {/* centred column like the reference: title left, filter right, then a 4-up grid */}
-      <div className="shell mx-auto flex w-full max-w-[1200px] items-start justify-between gap-6 pt-8 pb-14 md:pb-28">
-        <h1 className="title">Works</h1>
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="category" className="text-[12px] text-mute normal-case">
-            Category
-          </label>
-          <select
-            id="category"
-            value={category}
-            onChange={categoryHandler}
-            className="min-w-[9rem] rounded-md border border-line bg-bg px-2.5 py-2 text-[12px] normal-case"
-          >
-            {['All', ...categories].map((name) => {
-              return (
-                <option key={name} value={name}>
-                  {name}
-                </option>
-              );
-            })}
-          </select>
-        </div>
-      </div>
-
-      <ul
-        className="shell mx-auto grid w-full max-w-[1200px] grid-cols-1 gap-x-4 gap-y-10 pb-20 sm:grid-cols-2 md:gap-x-4 md:gap-y-12 lg:grid-cols-4"
-        aria-live="polite"
+    <div className="flex flex-col gap-1.5">
+      <label htmlFor="category" className="text-[12px] text-mute normal-case">
+        Category
+      </label>
+      <select
+        id="category"
+        value={value}
+        onChange={changeHandler}
+        className="min-w-[9rem] rounded-md border border-line bg-bg px-2.5 py-2 text-[12px] normal-case"
       >
-        {visible.map((project, i) => {
+        {[ALL, ...categories].map((name) => {
           return (
-            <li key={project.slug}>
-              <Link href={`/work/${project.slug}/`} className="group block">
-                <div className="mb-3 flex justify-between gap-3 text-[13px]">
-                  <span>{project.title}</span>
-                  <span className="shrink-0 text-mute">{project.category}</span>
-                </div>
-                <div className="relative aspect-[3/4] overflow-hidden bg-line">
-                  <Image
-                    src={project.cover}
-                    alt={project.coverAlt}
-                    fill
-                    priority={i < 4}
-                    placeholder="blur"
-                    sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-1000 ease-(--ease-out-expo) group-hover:scale-[1.03]"
-                  />
-                </div>
-              </Link>
-            </li>
+            <option key={name} value={name}>
+              {name}
+            </option>
           );
         })}
-      </ul>
+      </select>
+    </div>
+  );
+}
+
+function LoadMore({ onClick }) {
+  return (
+    <div className="shell mx-auto flex w-full max-w-[1200px] justify-center pt-4 pb-20">
+      <button
+        type="button"
+        onClick={onClick}
+        className="link-hover flex flex-col items-center gap-1 text-[13px]"
+      >
+        Load more
+        <span aria-hidden="true">↓</span>
+      </button>
+    </div>
+  );
+}
+
+// works index: category filter synced to ?category=, first 8 shown, then "load more"
+function WorksList({ projects, categories }) {
+  const { category, visible, total, hasMore, categoryHandler, loadMoreHandler } = useWorksFilter(
+    projects,
+    categories,
+  );
+
+  return (
+    <>
+      <WorksHeader>
+        <CategoryFilter value={category} categories={categories} onChange={categoryHandler} />
+      </WorksHeader>
+
+      <p className="sr-only" role="status" aria-live="polite">
+        {`Showing ${visible.length} of ${total} ${category === ALL ? 'works' : `${category} works`}`}
+      </p>
+
+      {total === 0 ? (
+        <p className="shell mx-auto w-full max-w-[1200px] pb-20 text-[13px]">
+          No works in this category yet.
+        </p>
+      ) : (
+        // keyed by category so the cards fade in again on every filter change
+        <ul key={category} className={`${gridClass} ${hasMore ? 'pb-10' : 'pb-20'}`}>
+          {visible.map((project, i) => {
+            return <WorkCard key={project.slug} project={project} priority={i < 4} />;
+          })}
+        </ul>
+      )}
+
+      {hasMore && <LoadMore onClick={loadMoreHandler} />}
     </>
   );
 }
