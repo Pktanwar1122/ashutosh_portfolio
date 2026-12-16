@@ -69,6 +69,13 @@
   .shell {
     padding-inline: clamp(16px, 2vw, 24px);
   }
+  /* centred page column with side margins (works, project, about, contact) */
+  .page {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: clamp(16px, 2vw, 24px);
+  }
   .title {
     font-size: 30px;
     font-weight: 600;

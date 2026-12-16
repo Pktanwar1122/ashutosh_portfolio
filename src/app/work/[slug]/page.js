@@ -46,39 +46,36 @@ async function ProjectPage({ params }) {
   return (
     <>
       <article>
-        <header className="shell pt-10 pb-6 md:pt-16">
-          <h1 className="text-[16px]">{project.title}</h1>
-          <ul className="mt-5 text-[13px]">
+        {/* three-column intro like the reference: title | details | description */}
+        <header className="page grid gap-8 pt-10 pb-12 md:grid-cols-4 md:gap-6 md:pt-28 md:pb-14">
+          <h1 className="text-[16px] md:col-span-1">{project.title}</h1>
+          <ul className="space-y-2 text-[13px] text-mute md:col-span-1">
             {meta.map((line) => {
               return <li key={line}>{line}</li>;
             })}
           </ul>
-        </header>
-
-        <div className="shell">
-          <div className="relative aspect-[4/5] overflow-hidden bg-line sm:aspect-[16/10]">
-            <Image
-              src={hero}
-              alt={heroAlt}
-              fill
-              priority
-              sizes="100vw"
-              placeholder="blur"
-              className="object-cover"
-            />
-          </div>
-        </div>
-
-        <section className="shell grid gap-6 py-14 md:grid-cols-[1fr_2fr] md:py-20">
-          <h2 className="text-[12px] text-mute">About the project</h2>
-          <div className="max-w-[60ch] space-y-5 text-[14px] leading-relaxed" data-reveal>
+          <div className="space-y-5 text-[13px] leading-relaxed md:col-span-2">
             {project.draft && <p className="text-[12px] text-accent">Content in progress</p>}
             {project.body.map((paragraph) => {
               return <p key={paragraph.slice(0, 32)}>{paragraph}</p>;
             })}
             <p className="text-[12px] text-mute">Scope: {project.scope}</p>
           </div>
-        </section>
+        </header>
+
+        <div className="page pb-3">
+          <div className="relative aspect-[4/5] overflow-hidden bg-line sm:aspect-[16/10]">
+            <Image
+              src={hero}
+              alt={heroAlt}
+              fill
+              priority
+              sizes="(min-width: 1200px) 1152px, 100vw"
+              placeholder="blur"
+              className="object-cover"
+            />
+          </div>
+        </div>
 
         <Gallery items={project.gallery} title={project.title} />
       </article>

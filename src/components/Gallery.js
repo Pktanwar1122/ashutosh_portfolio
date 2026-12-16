@@ -45,7 +45,7 @@ function Gallery({ items = [], title }) {
   let captionCount = 0;
 
   return (
-    <section className="shell pb-20" aria-label={`${title} gallery`}>
+    <section className="page pb-20" aria-label={`${title} gallery`}>
       <div className="grid grid-cols-12 gap-x-2 gap-y-2 md:gap-x-3 md:gap-y-3">
         {items.map((item) => {
           const layout = layouts[item.layout || 'full'];

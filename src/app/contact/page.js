@@ -18,7 +18,7 @@ function ContactRow({ label, children }) {
 
 function ContactPage() {
   return (
-    <div className="shell pt-10 pb-16 md:pt-16">
+    <div className="page pt-8 pb-16 md:pt-24">
       <h1 className="title">Contact</h1>
       <p className="mt-6 max-w-[52ch] text-[14px] leading-relaxed">{site.contact.note}</p>
 

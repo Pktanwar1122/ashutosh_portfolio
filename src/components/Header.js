@@ -5,8 +5,13 @@ import ThemeToggle from './ThemeToggle';
 function Header() {
   return (
     <header className="shell flex items-center justify-between py-4 text-[13px]">
-      <Link href="/" className="link-hover" aria-label={`${site.name}, home`}>
-        {site.shortName}
+      <Link
+        href="/"
+        className="link-hover flex gap-3"
+        aria-label={`${site.name}, ${site.role}, home`}
+      >
+        <span>{site.shortName}</span>
+        <span className="hidden text-mute sm:inline">{site.role}</span>
       </Link>
       <nav className="flex items-center gap-4 sm:gap-5" aria-label="Main">
         {site.nav.map((item) => {

@@ -36,7 +36,7 @@ function CategoryFilter({ value, categories, onChange }) {
 
 function LoadMore({ onClick }) {
   return (
-    <div className="shell mx-auto flex w-full max-w-[1200px] justify-center pt-4 pb-20">
+    <div className="page flex justify-center pt-4 pb-20">
       <button
         type="button"
         onClick={onClick}
@@ -67,9 +67,7 @@ function WorksList({ projects, categories }) {
       </p>
 
       {total === 0 ? (
-        <p className="shell mx-auto w-full max-w-[1200px] pb-20 text-[13px]">
-          No works in this category yet.
-        </p>
+        <p className="page pb-20 text-[13px]">No works in this category yet.</p>
       ) : (
         // keyed by category so the cards fade in again on every filter change
         <ul key={category} className={`${gridClass} ${hasMore ? 'pb-10' : 'pb-20'}`}>

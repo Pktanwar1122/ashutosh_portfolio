@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 function NextProject({ project }) {
   return (
-    <section className="shell pb-16">
+    <section className="page pb-16">
       <Link href={`/work/${project.slug}/`} className="group block border-t border-line pt-4">
         <div className="mb-2 flex justify-between gap-4 text-[13px]">
           <span className="text-mute">Next project</span>

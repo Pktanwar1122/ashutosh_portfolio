@@ -43,7 +43,7 @@ function AboutPage() {
   });
 
   return (
-    <div className="shell pt-10 pb-16 md:pt-16">
+    <div className="page pt-8 pb-16 md:pt-24">
       <h1 className="title">About</h1>
 
       <div className="mt-14 grid gap-10 md:mt-20 md:grid-cols-[1fr_2fr]">
