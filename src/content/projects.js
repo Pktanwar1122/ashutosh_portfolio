@@ -4,6 +4,7 @@
  * videos live in public/media/<slug>/ as <name>.webm + <name>.mp4 (fallback) + <name>.webp (poster),
  * and are referenced by their path without an extension.
  * the slug becomes the url: /work/<slug>/
+ * `preview` is the clip shown beside the cursor on the home index; it falls back to the cover.
  *
  * @typedef {import('next/image').StaticImageData} Img
  * @typedef {{
@@ -18,6 +19,7 @@
  *   slug: string, title: string, category: string, discipline: string, client: string, role: string,
  *   scope: string, year: string, cover: Img, coverAlt: string, hero?: Img, heroAlt?: string,
  *   body: string[], stat?: { from: string, to: string, label: string },
+ *   preview?: { video: string },
  *   gallery?: GalleryItem[], draft?: boolean
  * }} Project
  */
@@ -73,7 +75,6 @@ function reel(name, alt) {
 const projects = [
   {
     slug: 'mumbai-half-marathon',
-    // used by the category filter on /works
     category: 'Campaign',
     title: 'Mumbai Half Marathon',
     discipline: 'Campaign creatives, social & race-day content',
@@ -125,6 +126,7 @@ const projects = [
     year: '2025–2026',
     cover: wtfCover,
     coverAlt: 'Upcycled textile installation at Weave the Future',
+    preview: { video: '/media/weave-the-future/key-visual' },
     body: [
       'Weave the Future is a Ministry of Textiles initiative on sustainable and upcycled textiles. The work spans the campaign identity, social content, reels and communication for the events at the National Crafts Museum, New Delhi.',
       'Placeholder — add the brief, the idea, what was made and the results.',

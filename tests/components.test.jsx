@@ -1,42 +1,61 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-// next/navigation needs the app router; a small stand-in keeps the url state testable
-const navigation = vi.hoisted(() => ({ params: new URLSearchParams(), replace: vi.fn() }));
-vi.mock('next/navigation', () => ({
-  useRouter: () => ({ replace: navigation.replace }),
-  usePathname: () => '/works/',
-  useSearchParams: () => navigation.params,
-}));
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+vi.mock('next/navigation', () => ({ usePathname: () => '/' }));
 
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import ThemeToggle from '@/components/ThemeToggle';
-import WorksList from '@/components/WorksList';
-import projects from '@/content/projects';
+import Headline from '@/components/Headline';
+import ProjectIndex from '@/components/ProjectIndex';
+import RollingText from '@/components/RollingText';
 import site from '@/content/site';
-import { getCategories, getStripItems } from '@/lib/projects';
+import { getIndexRows } from '@/lib/projects';
 
-describe('Header', () => {
-  it('links to works, about and contact (no news page)', () => {
-    render(<Header />);
-    const nav = screen.getByRole('navigation', { name: 'Main' });
-    ['Works', 'About', 'Contact'].forEach((label) => {
-      expect(within(nav).getByRole('link', { name: label })).toBeInTheDocument();
-    });
-    expect(within(nav).queryByRole('link', { name: 'News' })).not.toBeInTheDocument();
+// jsdom has no matchMedia; pretend there is a mouse unless a test says otherwise
+function mockPointer(fine) {
+  window.matchMedia = vi.fn((query) => {
+    return { matches: query.includes('pointer: fine') ? fine : false, media: query };
+  });
+}
+
+afterEach(() => {
+  delete window.matchMedia;
+});
+
+describe('RollingText', () => {
+  it('reads as one word to assistive tech, with the letters hidden', () => {
+    const { container } = render(
+      <a href="/profile/">
+        <RollingText>Profile</RollingText>
+      </a>,
+    );
+    expect(screen.getByRole('link', { name: 'Profile' })).toBeInTheDocument();
+    const letters = container.querySelector('.rolling');
+    expect(letters).toHaveAttribute('aria-hidden', 'true');
+    expect(letters.children).toHaveLength('Profile'.length);
   });
 });
 
-describe('ThemeToggle', () => {
-  it('switches between dark and light on the html element', async () => {
-    render(<ThemeToggle />);
-    const toggle = screen.getByRole('switch', { name: 'Light mode' });
-    expect(toggle).toHaveAttribute('aria-checked', 'false');
-    fireEvent.click(toggle);
-    expect(document.documentElement.dataset.theme).toBe('light');
-    await waitFor(() => expect(toggle).toHaveAttribute('aria-checked', 'true'));
-    fireEvent.click(toggle);
-    expect(document.documentElement.dataset.theme).toBe('dark');
+describe('Header', () => {
+  it('links to profile and contact, and shows where ashutosh is based', () => {
+    render(<Header />);
+    const nav = screen.getByRole('navigation', { name: 'Main' });
+    expect(within(nav).getByRole('link', { name: 'Profile' })).toHaveAttribute(
+      'href',
+      expect.stringMatching(/^\/profile\/?$/),
+    );
+    expect(within(nav).getByRole('link', { name: 'Contact' })).toHaveAttribute(
+      'href',
+      expect.stringMatching(/^\/contact\/?$/),
+    );
+    expect(within(nav).getByText(`Based in ${site.city}`)).toBeInTheDocument();
+  });
+});
+
+describe('Headline', () => {
+  it('highlights words wrapped in stars', () => {
+    render(<Headline lines={['Directing', '& *Culture*']} />);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Directing& Culture');
+    expect(screen.getByText('Culture').tagName).toBe('MARK');
   });
 });
 
@@ -53,73 +72,33 @@ describe('Footer', () => {
   });
 });
 
-describe('WorksList', () => {
-  // ten fake projects so paging kicks in (page size is 8)
-  const many = Array.from({ length: 10 }, (_, i) => {
-    return {
-      slug: `p-${i}`,
-      title: `Project ${i}`,
-      category: i % 2 ? 'Branding' : 'Campaign',
-      cover: '/x.webp',
-      coverAlt: `cover ${i}`,
-    };
-  });
-  const cats = ['Campaign', 'Branding', 'Video'];
+describe('ProjectIndex', () => {
+  const rows = getIndexRows();
 
-  beforeEach(() => {
-    navigation.replace.mockClear();
-    navigation.params = new URLSearchParams();
+  it('links each case study and lists other clients as plain rows', () => {
+    render(<ProjectIndex rows={rows} />);
+    const list = screen.getByRole('list', { name: 'Projects' });
+    expect(within(list).getAllByRole('listitem')).toHaveLength(rows.length);
+    expect(within(list).getAllByRole('link')).toHaveLength(rows.filter((row) => row.href).length);
   });
 
-  it('shows the first 8 works, then the rest after "load more"', () => {
-    render(<WorksList projects={many} categories={cats} />);
-    expect(screen.getAllByRole('listitem')).toHaveLength(8);
-    fireEvent.click(screen.getByRole('button', { name: /load more/i }));
-    expect(screen.getAllByRole('listitem')).toHaveLength(10);
-    expect(screen.queryByRole('button', { name: /load more/i })).not.toBeInTheDocument();
+  it('shows the preview on a mouse hover and hides it when the pointer leaves', () => {
+    mockPointer(true);
+    const { container } = render(<ProjectIndex rows={rows} />);
+    const card = container.querySelector('[aria-hidden="true"].fixed > div');
+    expect(card).toHaveClass('opacity-0');
+
+    fireEvent.pointerEnter(screen.getByRole('link', { name: /Weave the Future/ }));
+    expect(card).toHaveClass('opacity-100');
+
+    fireEvent.pointerLeave(screen.getByRole('list', { name: 'Projects' }));
+    expect(card).toHaveClass('opacity-0');
   });
 
-  it('writes the chosen category to the url, and clears it for all', () => {
-    render(<WorksList projects={many} categories={cats} />);
-    fireEvent.change(screen.getByLabelText('Category'), { target: { value: 'Branding' } });
-    expect(navigation.replace).toHaveBeenLastCalledWith('/works/?category=Branding', {
-      scroll: false,
-    });
-    fireEvent.change(screen.getByLabelText('Category'), { target: { value: 'All' } });
-    expect(navigation.replace).toHaveBeenLastCalledWith('/works/', { scroll: false });
-  });
-
-  it('filters from the url, case-insensitively', () => {
-    navigation.params = new URLSearchParams('category=branding');
-    render(<WorksList projects={many} categories={cats} />);
-    expect(screen.getByLabelText('Category')).toHaveValue('Branding');
-    expect(screen.getAllByRole('listitem')).toHaveLength(5);
-  });
-
-  it('ignores unknown categories in the url', () => {
-    navigation.params = new URLSearchParams('category=nope');
-    render(<WorksList projects={many} categories={cats} />);
-    expect(screen.getByLabelText('Category')).toHaveValue('All');
-  });
-
-  it('says so when a category has no works', () => {
-    navigation.params = new URLSearchParams('category=Video');
-    render(<WorksList projects={many} categories={cats} />);
-    expect(screen.getByText('No works in this category yet.')).toBeInTheDocument();
-  });
-
-  it('works with the real projects', () => {
-    render(<WorksList projects={projects} categories={getCategories()} />);
-    expect(screen.getAllByRole('listitem')).toHaveLength(Math.min(projects.length, 8));
-  });
-});
-
-describe('home strip', () => {
-  it('only uses images and links each one to its project', () => {
-    getStripItems().forEach((item) => {
-      expect(item.image).toBeTruthy();
-      expect(item.alt).toBeTruthy();
-      expect(item.href).toMatch(/^\/work\/[a-z0-9-]+\/$/);
-    });
+  it('never shows the preview on touch screens', () => {
+    mockPointer(false);
+    const { container } = render(<ProjectIndex rows={rows} />);
+    fireEvent.pointerEnter(screen.getByRole('link', { name: /Weave the Future/ }));
+    expect(container.querySelector('[aria-hidden="true"].fixed > div')).toHaveClass('opacity-0');
   });
 });

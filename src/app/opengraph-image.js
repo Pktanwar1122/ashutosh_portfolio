@@ -16,15 +16,14 @@ function OpengraphImage() {
         flexDirection: 'column',
         justifyContent: 'space-between',
         padding: '56px 64px',
-        background: '#111111',
-        color: '#ecebe8',
+        background: '#ffffff',
+        color: '#000000',
         fontFamily: 'sans-serif',
-        textTransform: 'uppercase',
       }}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 24 }}>
         <span>{site.shortName}</span>
-        <span>Works · About · Contact</span>
+        <span>Profile · Contact</span>
       </div>
       <div
         style={{
@@ -35,10 +34,10 @@ function OpengraphImage() {
           letterSpacing: -2,
         }}
       >
-        <span style={{ color: '#9e9eff', marginRight: 16 }}>{site.statement.lead}</span>
-        <span>is a creative director working across brands, campaigns and culture.</span>
+        <span>Directing brands, campaigns &amp;&nbsp;</span>
+        <span style={{ background: '#c6f432', padding: '0 6px' }}>culture</span>
       </div>
-      <div style={{ display: 'flex', fontSize: 22, color: '#9a9893' }}>
+      <div style={{ display: 'flex', fontSize: 22, color: '#6f6f6f' }}>
         ©{new Date().getFullYear()} {site.name} — {site.location}
       </div>
     </div>,

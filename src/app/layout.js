@@ -4,7 +4,6 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
 import RevealObserver from '@/components/RevealObserver';
-import { themeScript } from '@/components/ThemeToggle';
 import site from '@/content/site';
 import { withBase } from '@/lib/paths';
 import './globals.css';
@@ -19,20 +18,11 @@ export const metadata = {
   alternates: { canonical: '/' },
 };
 
-export const viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#111111' },
-    { media: '(prefers-color-scheme: light)', color: '#111111' },
-  ],
-};
+export const viewport = { themeColor: '#ffffff' };
 
 function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        {/* apply a saved light theme before first paint */}
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
+    <html lang="en">
       <body className="flex min-h-svh flex-col">
         <a
           href="#main"
@@ -41,7 +31,7 @@ function RootLayout({ children }) {
           Skip to content
         </a>
         <Header />
-        <main id="main" className="page-in flex flex-1 flex-col">
+        <main id="main" className="flex flex-1 flex-col pt-header">
           {children}
         </main>
         <Footer />

@@ -1,24 +1,21 @@
-import Image from 'next/image';
 import Link from 'next/link';
+import RollingText from './RollingText';
 
-function NextProject({ project }) {
+// big link to the next case study at the end of a project page
+function NextProject({ project, code }) {
   return (
-    <section className="page pb-16">
-      <Link href={`/work/${project.slug}/`} className="group block border-t border-line pt-4">
-        <div className="mb-2 flex justify-between gap-4 text-[13px]">
-          <span className="text-mute">Next project</span>
-          <span>{project.title} →</span>
-        </div>
-        <div className="relative aspect-[21/9] overflow-hidden bg-line">
-          <Image
-            src={project.cover}
-            alt={project.coverAlt}
-            fill
-            sizes="100vw"
-            placeholder="blur"
-            className="object-cover transition-transform duration-1000 ease-(--ease-out-expo) group-hover:scale-[1.02]"
-          />
-        </div>
+    <section className="shell mt-24">
+      <Link
+        href={`/work/${project.slug}/`}
+        className="row flex items-end justify-between gap-6 border-t border-dashed border-line py-8"
+      >
+        <span>
+          <span className="block text-[13px] text-mute">Next project</span>
+          <span className="mt-2 block text-[clamp(28px,4vw,48px)] leading-none tracking-[-0.04em]">
+            <RollingText>{project.title}</RollingText>
+          </span>
+        </span>
+        <span className="text-[13px]">{code}</span>
       </Link>
     </section>
   );

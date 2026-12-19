@@ -1,11 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import projects from '@/content/projects';
-import { formatIndex, getCategories, getNextProject, getProject } from '@/lib/projects';
+import site from '@/content/site';
+import {
+  formatCode,
+  getGridItems,
+  getIndexRows,
+  getNextProject,
+  getPreview,
+  getProject,
+  getProjectCode,
+} from '@/lib/projects';
 
 describe('project helpers', () => {
-  it('pads indexes to two digits', () => {
-    expect(formatIndex(1)).toBe('01');
-    expect(formatIndex(12)).toBe('12');
+  it('formats catalogue codes', () => {
+    expect(formatCode('N', 1)).toBe('N’001');
+    expect(formatCode('A', 12)).toBe('A’012');
+    expect(getProjectCode(projects[0].slug)).toBe('N’001');
   });
 
   it('finds a project by slug', () => {
@@ -18,8 +28,43 @@ describe('project helpers', () => {
     expect(getNextProject(last.slug)).toBe(projects[0]);
   });
 
-  it('lists each category once', () => {
-    const categories = getCategories();
-    expect(new Set(categories).size).toBe(categories.length);
+  it('prefers a project clip for the preview, else its cover', () => {
+    projects.forEach((project) => {
+      const preview = getPreview(project);
+      expect(preview.video ?? preview.image).toBeTruthy();
+    });
+  });
+});
+
+describe('home index', () => {
+  const rows = getIndexRows();
+
+  it('lists every case study first, linked, with a preview', () => {
+    rows.slice(0, projects.length).forEach((row, i) => {
+      expect(row.href).toBe(`/work/${projects[i].slug}/`);
+      expect(row.preview).toBeTruthy();
+    });
+  });
+
+  it('does not repeat clients that already have a case study', () => {
+    const archive = rows.slice(projects.length).map((row) => row.title);
+    expect(archive).not.toContain('Seven Burgers');
+    expect(archive).not.toContain('Ministry of Textiles');
+    expect(archive.every((name) => site.clients.includes(name))).toBe(true);
+  });
+
+  it('has unique keys and codes', () => {
+    expect(new Set(rows.map((row) => row.key)).size).toBe(rows.length);
+    expect(new Set(rows.map((row) => row.code)).size).toBe(rows.length);
+  });
+});
+
+describe('home grid', () => {
+  it('only uses images and links each one to its project', () => {
+    getGridItems().forEach((item) => {
+      expect(item.image).toBeTruthy();
+      expect(item.alt).toBeTruthy();
+      expect(item.href).toMatch(/^\/work\/[a-z0-9-]+\/$/);
+    });
   });
 });

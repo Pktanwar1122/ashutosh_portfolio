@@ -1,14 +1,15 @@
 import Link from 'next/link';
+import Headline from '@/components/Headline';
 
 export const metadata = { title: 'Page not found' };
 
 function NotFound() {
   return (
-    <div className="shell flex flex-1 flex-col justify-center gap-6 py-24">
-      <p className="text-[12px] text-mute">404</p>
-      <h1 className="title">This page doesn’t exist.</h1>
-      <Link href="/works/" className="link-hover text-[13px] text-accent">
-        See the works →
+    <div className="shell flex flex-1 flex-col gap-8 pt-10 pb-24 md:pt-6">
+      <p className="text-mute">404</p>
+      <Headline lines={['This Page', 'Doesn’t *Exist*.']} />
+      <Link href="/" className="link-hover underline underline-offset-4">
+        Back to the work
       </Link>
     </div>
   );

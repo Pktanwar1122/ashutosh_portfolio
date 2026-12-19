@@ -45,8 +45,8 @@ function Gallery({ items = [], title }) {
   let captionCount = 0;
 
   return (
-    <section className="page pb-20" aria-label={`${title} gallery`}>
-      <div className="grid grid-cols-12 gap-x-2 gap-y-2 md:gap-x-3 md:gap-y-3">
+    <section className="mt-3" aria-label={`${title} gallery`}>
+      <div className="grid grid-cols-12 gap-3">
         {items.map((item) => {
           const layout = layouts[item.layout || 'full'];
           const captionIndex = item.caption ? formatIndex(++captionCount) : null;
@@ -60,7 +60,7 @@ function Gallery({ items = [], title }) {
                 </figcaption>
               )}
               <div
-                className={`relative overflow-hidden bg-line ${item.ratio || layout.ratio}`}
+                className={`relative overflow-hidden bg-line/40 ${item.ratio || layout.ratio}`}
                 data-reveal="image"
               >
                 <GalleryMedia item={item} sizes={layout.sizes} />

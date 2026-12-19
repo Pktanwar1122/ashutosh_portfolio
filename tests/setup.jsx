@@ -11,3 +11,7 @@ vi.mock('next/image', () => ({
     return <img src={typeof src === 'string' ? src : src?.src} alt={alt} />;
   },
 }));
+
+// jsdom has no media playback
+window.HTMLMediaElement.prototype.play = vi.fn(() => Promise.resolve());
+window.HTMLMediaElement.prototype.pause = vi.fn();

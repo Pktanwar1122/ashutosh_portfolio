@@ -7,6 +7,13 @@ const nextConfig = {
     deviceSizes: [640, 828, 1080, 1440, 1920, 2400],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
+  // pages from the previous design
+  async redirects() {
+    return [
+      { source: '/about/', destination: '/profile/', permanent: true },
+      { source: '/works/', destination: '/', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

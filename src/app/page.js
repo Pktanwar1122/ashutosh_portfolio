@@ -1,15 +1,21 @@
-import WorkStrip from '@/components/WorkStrip';
+import Headline from '@/components/Headline';
+import ProjectIndex from '@/components/ProjectIndex';
+import WorkGrid from '@/components/WorkGrid';
 import site from '@/content/site';
-import { getStripItems } from '@/lib/projects';
+import { getGridItems, getIndexRows } from '@/lib/projects';
 
+// headline pinned on the left while the project index scrolls on the right, then the stills grid
 function HomePage() {
   return (
-    <div className="flex flex-1 flex-col justify-between gap-16 pt-[14svh] pb-10">
-      <h1 className="shell max-w-[62rem] text-[14px] leading-snug font-medium md:text-[16px]">
-        <span className="text-accent">{site.statement.lead}</span> {site.statement.rest}
-      </h1>
-      <WorkStrip items={getStripItems()} />
-    </div>
+    <>
+      <section className="shell grid gap-12 pt-10 md:grid-cols-[minmax(0,34%)_1fr] md:gap-6 md:pt-6">
+        <div className="self-start md:sticky md:top-[calc(var(--spacing-header)+24px)]">
+          <Headline lines={site.headlines.home} />
+        </div>
+        <ProjectIndex rows={getIndexRows()} />
+      </section>
+      <WorkGrid items={getGridItems()} />
+    </>
   );
 }
 

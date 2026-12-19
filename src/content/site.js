@@ -5,11 +5,14 @@
 
 const site = {
   name: 'Ashutosh Kumar',
-  // short wordmark in the header, in the style of 'serin. l'
-  shortName: 'Ashutosh. K',
+  // wordmark in the header
+  shortName: 'Ashutosh Kumar®',
   role: 'Creative Director',
   location: 'New Delhi, India',
+  // city shown in the header, beside the utc offset badge
+  city: 'New Delhi',
   timeZone: 'Asia/Kolkata',
+  utcOffset: '+IST’5:30',
   established: 2019,
   workYears: '2019 — 2026',
 
@@ -39,11 +42,16 @@ const site = {
   intro:
     'Working across brands, campaigns and culture, with experience leading creative teams and developing work for Indian and international markets.',
 
-  // home page statement; `lead` is set in the accent colour
-  statement: {
-    lead: 'Ashutosh',
-    rest: 'is a creative director working across brands, campaigns and culture, leading creative teams and developing work for Indian and international markets.',
+  // big page headlines, one string per line. wrap a word in *stars* to highlight it
+  headlines: {
+    home: ['Directing', 'Brands,', 'Campaigns', '& *Culture*', 'Story by Story.'],
+    profile: ['Hi, The Mind', 'Behind The', '*Campaigns*', 'You Remember.'],
+    contact: ['Got a Brief?', 'Let’s Make It', '*Worth* Remembering.'],
   },
+
+  // short line under the footer links
+  footerNote:
+    'Ashutosh Kumar is a creative director based in New Delhi, working across brands, campaigns and culture for Indian and international markets since 2019.',
 
   // contact page
   contact: {
@@ -85,8 +93,7 @@ const site = {
 
   // header links
   nav: [
-    { label: 'Works', href: '/works/' },
-    { label: 'About', href: '/about/' },
+    { label: 'Profile', href: '/profile/' },
     { label: 'Contact', href: '/contact/' },
   ],
 };

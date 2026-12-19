@@ -1,65 +1,44 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/work-sans';
-
-/* dark mode is the default; [data-theme='light'] flips it (see ThemeToggle) */
-@custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
+@import '@fontsource-variable/inter';
 
 /* design tokens — change colours and type here */
 @theme {
-  --color-bg: var(--bg);
-  --color-fg: var(--fg);
-  --color-mute: var(--mute);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
+  --color-bg: #ffffff;
+  --color-fg: #000000;
+  /* passes wcag aa on white */
+  --color-mute: #6f6f6f;
+  --color-line: #c9c9c9;
+  --color-accent: #c6f432;
 
-  --font-sans: 'Work Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-}
 
-:root {
-  --bg: #111111;
-  --fg: #ecebe8;
-  /* mute passes wcag aa on both themes */
-  --mute: #9a9893;
-  --line: #2c2c2c;
-  --accent: #9e9eff;
-  color-scheme: dark;
-}
-
-:root[data-theme='light'] {
-  --bg: #ecebe8;
-  --fg: #111111;
-  --mute: #5f5d58;
-  --line: #cfcdc8;
-  --accent: #4b4bd6;
-  color-scheme: light;
+  /* fixed header height; pages pad their top by this much */
+  --spacing-header: 72px;
 }
 
 @layer base {
   html {
-    background: var(--bg);
-    color: var(--fg);
+    background: var(--color-bg);
+    color: var(--color-fg);
     -webkit-font-smoothing: antialiased;
-    transition:
-      background-color 0.4s ease,
-      color 0.4s ease;
+    color-scheme: light;
   }
   body {
     font-family: var(--font-sans);
     font-size: 14px;
     font-weight: 500;
-    line-height: 1.45;
-    letter-spacing: -0.05em;
-    text-transform: uppercase;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
     overflow-x: clip;
   }
   ::selection {
-    background: var(--accent);
-    color: var(--bg);
+    background: var(--color-accent);
+    color: var(--color-fg);
   }
   :focus-visible {
-    outline: 1px solid var(--accent);
+    outline: 2px solid var(--color-fg);
     outline-offset: 3px;
   }
 }
@@ -69,19 +48,28 @@
   .shell {
     padding-inline: clamp(16px, 2vw, 24px);
   }
-  /* centred page column with side margins (works, project, about, contact) */
-  .page {
-    width: 100%;
-    max-width: 1200px;
-    margin-inline: auto;
-    padding-inline: clamp(16px, 2vw, 24px);
+
+  /* big left-aligned page headline */
+  .headline {
+    font-size: clamp(40px, 5vw, 72px);
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.045em;
   }
-  .title {
-    font-size: 30px;
-    font-weight: 600;
-    letter-spacing: -0.05em;
-    line-height: 1;
+
+  /* lime block behind a highlighted headline word, trimmed to the letters
+     so it doesn't cover the descenders of the line above */
+  .highlight {
+    background: linear-gradient(var(--color-accent), var(--color-accent)) 0 70% / 100% 86% no-repeat;
+    padding-inline: 0.06em;
+    box-decoration-break: clone;
   }
+
+  /* dashed row used by the index, profile and contact lists */
+  .row {
+    border-bottom: 1px dashed var(--color-line);
+  }
+
   .link-hover {
     transition: opacity 0.3s ease;
   }
@@ -90,33 +78,40 @@
   }
 }
 
-/* ---------- motion ----------
-   [data-reveal] fades in when scrolled into view (see src/hooks/useReveal.js)
-   --delay sets a per-element stagger inline */
+/* ---------- motion ---------- */
 
-@keyframes marquee {
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-@keyframes page-in {
+/* load-in: each element fades up, staggered by its --i index */
+@keyframes appear {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px);
   }
 }
-
-.page-in {
-  animation: page-in 0.8s var(--ease-out-expo) both;
+.appear {
+  animation: appear 0.9s var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
 }
 
-/* the track holds the strip twice, so sliding it by exactly half loops with no seam.
-   spacing sits on each item (not flex gap) so both halves are identical widths. */
-.marquee-track {
-  animation: marquee var(--duration, 60s) linear infinite;
-  will-change: transform;
+/* rolling text (see RollingText.js): each letter carries a copy of itself one line below
+   via text-shadow; on hover the letters slide up one after another, revealing the copy */
+.rolling {
+  display: inline-flex;
+  overflow: hidden;
+  height: 1.2em;
+  line-height: 1.2em;
+  text-shadow: 0 1.2em 0 currentColor;
+}
+.rolling > span {
+  display: block;
+  white-space: pre;
+  transition: transform 0.55s var(--ease-out-expo);
+  transition-delay: calc(var(--i, 0) * 18ms);
+}
+:is(a, button):is(:hover, :focus-visible) .rolling > span {
+  transform: translateY(-1.2em);
 }
 
+/* [data-reveal] fades in when scrolled into view (see src/hooks/useReveal.js) */
 .js [data-reveal] {
   opacity: 0;
   transform: translateY(16px);
