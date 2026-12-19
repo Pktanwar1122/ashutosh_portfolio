@@ -1,16 +1,22 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/inter';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
+@import '@fontsource-variable/instrument-sans';
+@import '@fontsource-variable/jetbrains-mono';
 
 /* design tokens — change colours and type here */
 @theme {
-  --color-bg: #ffffff;
-  --color-fg: #000000;
-  /* passes wcag aa on white */
-  --color-mute: #6f6f6f;
-  --color-line: #c9c9c9;
-  --color-accent: #c6f432;
+  /* "ink" palette: warm paper, deep ink, sindoor red */
+  --color-bg: #f3efe6;
+  --color-fg: #171512;
+  /* passes wcag aa on the paper colour */
+  --color-mute: #6b645a;
+  --color-line: #d8d1c3;
+  --color-accent: #c8361d;
 
-  --font-sans: 'Inter Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-sans: 'Instrument Sans Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -27,15 +33,15 @@
   }
   body {
     font-family: var(--font-sans);
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 1.4;
-    letter-spacing: -0.02em;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: -0.005em;
     overflow-x: clip;
   }
   ::selection {
     background: var(--color-accent);
-    color: var(--color-fg);
+    color: var(--color-bg);
   }
   :focus-visible {
     outline: 2px solid var(--color-fg);
@@ -51,23 +57,32 @@
 
   /* big left-aligned page headline */
   .headline {
-    font-size: clamp(40px, 5vw, 72px);
-    font-weight: 500;
-    line-height: 1.04;
-    letter-spacing: -0.045em;
+    font-family: var(--font-serif);
+    font-size: clamp(48px, 6vw, 92px);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
   }
 
-  /* lime block behind a highlighted headline word, trimmed to the letters
-     so it doesn't cover the descenders of the line above */
+  /* highlighted headline word: italic serif in the accent colour */
   .highlight {
-    background: linear-gradient(var(--color-accent), var(--color-accent)) 0 70% / 100% 86% no-repeat;
-    padding-inline: 0.06em;
-    box-decoration-break: clone;
+    background: none;
+    color: var(--color-accent);
+    font-style: italic;
   }
 
-  /* dashed row used by the index, profile and contact lists */
+  /* small uppercase monospace label (codes, meta, nav) */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 450;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* hairline row used by the index, profile and contact lists */
   .row {
-    border-bottom: 1px dashed var(--color-line);
+    border-bottom: 1px solid var(--color-line);
   }
 
   .link-hover {

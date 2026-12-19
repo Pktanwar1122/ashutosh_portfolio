@@ -47,7 +47,7 @@ describe('Header', () => {
       'href',
       expect.stringMatching(/^\/contact\/?$/),
     );
-    expect(within(nav).getByText(`Based in ${site.city}`)).toBeInTheDocument();
+    expect(within(nav).getByText(site.city)).toBeInTheDocument();
   });
 });
 

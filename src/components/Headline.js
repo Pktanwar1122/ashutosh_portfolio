@@ -21,11 +21,7 @@ function Headline({ lines, className = '' }) {
             {parseLine(line).map((part) => {
               return (
                 <Fragment key={part.text}>
-                  {part.highlighted ? (
-                    <mark className="highlight text-fg">{part.text}</mark>
-                  ) : (
-                    part.text
-                  )}
+                  {part.highlighted ? <mark className="highlight">{part.text}</mark> : part.text}
                 </Fragment>
               );
             })}

@@ -7,15 +7,15 @@ function NextProject({ project, code }) {
     <section className="shell mt-24">
       <Link
         href={`/work/${project.slug}/`}
-        className="row flex items-end justify-between gap-6 border-t border-dashed border-line py-8"
+        className="group flex items-end justify-between gap-6 border-t border-line py-8"
       >
         <span>
-          <span className="block text-[13px] text-mute">Next project</span>
-          <span className="mt-2 block text-[clamp(28px,4vw,48px)] leading-none tracking-[-0.04em]">
+          <span className="label block text-mute">Up next</span>
+          <span className="mt-3 block font-serif text-[clamp(36px,5vw,72px)] leading-none transition-colors group-hover:text-accent">
             <RollingText>{project.title}</RollingText>
           </span>
         </span>
-        <span className="text-[13px]">{code}</span>
+        <span className="label">{code} →</span>
       </Link>
     </section>
   );

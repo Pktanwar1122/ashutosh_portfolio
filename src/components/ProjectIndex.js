@@ -4,24 +4,25 @@ import Link from 'next/link';
 import useCursorPreview from '@/hooks/useCursorPreview';
 import CursorPreview from './CursorPreview';
 
-// one row: name | detail | code. every row previews on hover; case studies also link out
+// one row: code | name | detail. every row previews on hover; case studies also link out
 function IndexRow({ row, index, onEnter }) {
-  const cells = (
-    <>
-      <span className="font-semibold">{row.title}</span>
-      <span className="col-span-2 row-start-2 text-mute md:col-span-1 md:row-start-auto md:text-center">
-        {row.detail}
-      </span>
-      <span className="col-start-2 row-start-1 text-right font-semibold md:col-start-auto md:row-start-auto">
-        {row.code}
-      </span>
-    </>
-  );
   function enterHandler(event) {
     onEnter(row.key, event);
   }
+
+  const cells = (
+    <>
+      <span className="label text-mute">{row.code}</span>
+      <span className="font-serif text-[clamp(24px,2.4vw,32px)] leading-tight transition-[color,translate] duration-500 ease-(--ease-out-expo) group-hover:translate-x-2 group-hover:text-accent">
+        {row.title}
+      </span>
+      <span className="label col-start-2 text-mute md:col-start-auto md:text-right">
+        {row.detail}
+      </span>
+    </>
+  );
   const rowClass =
-    'row grid grid-cols-[1fr_auto] gap-x-6 gap-y-1 py-5 md:grid-cols-[1.1fr_1.6fr_auto]';
+    'group row grid grid-cols-[3.5rem_1fr] items-baseline gap-x-4 gap-y-1 py-4 md:grid-cols-[4.5rem_1fr_auto]';
 
   return (
     <li className="appear" style={{ '--i': index }}>
@@ -43,7 +44,7 @@ function ProjectIndex({ rows }) {
 
   return (
     <>
-      <ul aria-label="Projects" {...listHandlers}>
+      <ul aria-label="Projects" className="border-t border-line" {...listHandlers}>
         {rows.map((row, i) => {
           return <IndexRow key={row.key} row={row} index={i} onEnter={rowEnterHandler} />;
         })}

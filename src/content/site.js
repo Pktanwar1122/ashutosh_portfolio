@@ -6,13 +6,13 @@
 const site = {
   name: 'Ashutosh Kumar',
   // wordmark in the header
-  shortName: 'Ashutosh Kumar®',
+  shortName: 'Ashutosh Kumar',
   role: 'Creative Director',
   location: 'New Delhi, India',
   // city shown in the header, beside the utc offset badge
   city: 'New Delhi',
   timeZone: 'Asia/Kolkata',
-  utcOffset: '+IST’5:30',
+  utcOffset: 'GMT+5:30',
   established: 2019,
   workYears: '2019 — 2026',
 
@@ -44,10 +44,13 @@ const site = {
 
   // big page headlines, one string per line. wrap a word in *stars* to highlight it
   headlines: {
-    home: ['Directing', 'Brands,', 'Campaigns', '& *Culture*', 'Story by Story.'],
-    profile: ['Hi, The Mind', 'Behind The', '*Campaigns*', 'You Remember.'],
-    contact: ['Got a Brief?', 'Let’s Make It', '*Worth* Remembering.'],
+    home: ['Work that', 'moves *people*,', 'made in', 'New Delhi.'],
+    profile: ['The person', 'behind the', '*work*.'],
+    contact: ['Have a brief?', 'Let’s make it', '*unmissable*.'],
   },
+
+  // big sign-off at the top of the footer; links to the email
+  footerCta: { lead: 'Say', highlight: 'hello.' },
 
   // short line under the footer links
   footerNote:

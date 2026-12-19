@@ -17,14 +17,14 @@ export function formatIndex(n) {
   return String(n).padStart(2, '0');
 }
 
-// catalogue code like the reference: ("N", 1) -> "N’001"
+// catalogue code: ("№", 1) -> "№ 01"
 export function formatCode(prefix, n) {
-  return `${prefix}’${String(n).padStart(3, '0')}`;
+  return `${prefix} ${String(n).padStart(2, '0')}`;
 }
 
 // a project's catalogue code, from its position in content/projects.js
 export function getProjectCode(slug) {
-  return formatCode('N', projects.findIndex((project) => project.slug === slug) + 1);
+  return formatCode('№', projects.findIndex((project) => project.slug === slug) + 1);
 }
 
 // what shows beside the cursor on the home index: the project's clip, else its cover
@@ -50,7 +50,7 @@ export function getIndexRows() {
       key: project.slug,
       title: project.title,
       detail: project.discipline,
-      code: formatCode('N', i + 1),
+      code: formatCode('№', i + 1),
       href: `/work/${project.slug}/`,
       preview: getPreview(project),
     };
@@ -73,13 +73,15 @@ export function getIndexRows() {
   return [...caseStudies, ...archive];
 }
 
-// tiles for the home grid: each project's cover plus its first gallery image
+// tiles for the home grid: each project's cover plus its first gallery image,
+// trimmed to full rows of three so the grid never ends on a half-empty row
 export function getGridItems(perProject = 2) {
-  return projects.flatMap((project) => {
+  const items = projects.flatMap((project) => {
     const images = [
       { image: project.cover, alt: project.coverAlt, subtitle: project.discipline },
       ...(project.gallery ?? [])
-        .filter((item) => item.image)
+        // skip the cover if it also opens the gallery
+        .filter((item) => item.image && item.image !== project.cover)
         .map((item) => {
           return { image: item.image, alt: item.alt, subtitle: item.caption ?? item.alt };
         }),
@@ -96,4 +98,5 @@ export function getGridItems(perProject = 2) {
       };
     });
   });
+  return items.slice(0, items.length - (items.length % 3));
 }

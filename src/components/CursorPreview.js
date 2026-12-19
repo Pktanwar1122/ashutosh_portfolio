@@ -24,8 +24,8 @@ function PreviewLayer({ preview, active }) {
     >
       {preview.text && (
         <div className="flex h-full w-full flex-col justify-between bg-fg p-4 text-bg">
-          <span className="self-start bg-accent px-1 text-[11px] text-fg">Client</span>
-          <span className="text-[28px] leading-[1.05] tracking-[-0.04em]">{preview.text}</span>
+          <span className="label text-accent">Client</span>
+          <span className="font-serif text-[34px] leading-none italic">{preview.text}</span>
         </div>
       )}
       {preview.video && (
@@ -62,7 +62,7 @@ function CursorPreview({ rows, activeKey, previewRef }) {
     >
       {/* sit to the right of the pointer, vertically centred on it */}
       <div
-        className={`relative aspect-[4/5] w-[220px] translate-x-6 -translate-y-1/2 overflow-hidden bg-line transition-[opacity,scale] duration-500 ease-(--ease-out-expo) ${
+        className={`relative aspect-[4/5] w-[220px] translate-x-6 -translate-y-1/2 -rotate-2 overflow-hidden rounded-sm bg-line shadow-[0_20px_40px_-20px_rgb(23_21_18/0.5)] transition-[opacity,scale] duration-500 ease-(--ease-out-expo) ${
           visible ? 'scale-100 opacity-100' : 'scale-90 opacity-0'
         }`}
       >

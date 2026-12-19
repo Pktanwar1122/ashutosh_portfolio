@@ -23,9 +23,9 @@ function ContactPage() {
           href={social.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="link-hover text-fg underline underline-offset-4"
+          className="label link-hover"
         >
-          Open profile ↗
+          Open profile <span aria-hidden="true">↗</span>
         </a>
       ),
     };
@@ -35,12 +35,12 @@ function ContactPage() {
     <div className="shell pt-10 md:pt-6">
       <Headline lines={site.headlines.contact} />
 
-      <p className="appear mt-8 max-w-xl text-mute" style={{ '--i': 3 }}>
+      <p className="appear mt-10 max-w-xl text-[17px]" style={{ '--i': 3 }}>
         {site.contact.note}
       </p>
       <a
         href={`mailto:${site.email}`}
-        className="appear link-hover mt-6 inline-block text-[clamp(22px,3vw,36px)] tracking-[-0.03em] underline underline-offset-[6px]"
+        className="appear mt-6 inline-block font-serif text-[clamp(32px,4.4vw,64px)] leading-none text-accent italic underline decoration-1 underline-offset-8 transition-colors hover:text-fg"
         style={{ '--i': 4 }}
       >
         {site.email}

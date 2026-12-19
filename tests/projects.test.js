@@ -14,9 +14,9 @@ import {
 
 describe('project helpers', () => {
   it('formats catalogue codes', () => {
-    expect(formatCode('N', 1)).toBe('N’001');
-    expect(formatCode('A', 12)).toBe('A’012');
-    expect(getProjectCode(projects[0].slug)).toBe('N’001');
+    expect(formatCode('№', 1)).toBe('№ 01');
+    expect(formatCode('A', 12)).toBe('A 12');
+    expect(getProjectCode(projects[0].slug)).toBe('№ 01');
   });
 
   it('finds a project by slug', () => {

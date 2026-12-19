@@ -65,7 +65,16 @@ Clients in `site.clients` without a case study are listed on the home index as p
 
 `/about/` and `/works/` from the previous design redirect to `/profile/` and `/`.
 
-Design: white with black type and a single lime accent (#C6F432), Inter, dashed list rows. Layout modelled on abhxiz.framer.website.
+Design (v4 "Ink"): warm paper (#F3EFE6), ink (#171512) and a sindoor-red accent (#C8361D); Instrument Serif headlines with italic highlights, Instrument Sans body, JetBrains Mono labels; hairline rows.
+
+### Versions
+
+| Version        | Where                                    | Look                                                            |
+| -------------- | ---------------------------------------- | --------------------------------------------------------------- |
+| v4 "Ink"       | `main` (live), saved as `version/v4-ink` | Editorial serif + mono on warm paper                            |
+| v3 "Catalogue" | branch `version/v3-catalogue`            | White, Inter, lime highlight, dashed rows (abhxiz-style layout) |
+
+To go back to a version: `git checkout main && git reset --hard version/v3-catalogue && git push --force origin main` (or promote that branch's deployment in Vercel).
 
 ## Project structure
 

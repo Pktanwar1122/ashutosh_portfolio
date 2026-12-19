@@ -48,18 +48,21 @@ async function ProjectPage({ params }) {
   return (
     <>
       <article className="shell pt-10 md:pt-6">
-        <Headline lines={[`${getProjectCode(slug)}-${project.title}`]} className="max-w-5xl" />
+        <p className="label appear text-mute">
+          {getProjectCode(slug)} — {project.category}
+        </p>
+        <Headline lines={[project.title]} className="mt-4 max-w-5xl" />
 
         <div className="appear mt-12 max-w-5xl space-y-4" style={{ '--i': 1 }}>
-          <h2 className="font-semibold">{project.discipline}</h2>
+          <h2 className="font-serif text-[28px] leading-tight italic">{project.discipline}</h2>
           {project.body.map((paragraph) => {
             return (
-              <p key={paragraph.slice(0, 32)} className="text-mute">
+              <p key={paragraph.slice(0, 32)} className="max-w-3xl text-[17px]">
                 {paragraph}
               </p>
             );
           })}
-          {project.draft && <p className="text-[12px] text-mute">Write-up in progress.</p>}
+          {project.draft && <p className="label text-mute">Write-up in progress</p>}
         </div>
 
         <dl
@@ -69,7 +72,7 @@ async function ProjectPage({ params }) {
           {details.map((detail) => {
             return (
               <div key={detail.label}>
-                <dt className="text-mute">{detail.label}</dt>
+                <dt className="label text-mute">{detail.label}</dt>
                 <dd className="mt-1">{detail.value}</dd>
               </div>
             );
