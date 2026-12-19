@@ -74,6 +74,11 @@ const site = {
     'IRC',
   ],
 
+  // hover images for clients without a case study, keyed by the name in `clients`.
+  // import a .webp from src/assets/clients/ and add it, e.g. Cognizant: cognizantImage
+  // until then the home index shows a name card for them
+  clientMedia: {},
+
   capabilities: [
     'Creative direction',
     'Campaign strategy',

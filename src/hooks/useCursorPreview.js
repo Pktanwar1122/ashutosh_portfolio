@@ -71,7 +71,6 @@ function useCursorPreview() {
     activeKey,
     previewRef,
     rowEnterHandler,
-    clearHandler: pointerLeaveHandler,
     listHandlers: { onPointerMove: pointerMoveHandler, onPointerLeave: pointerLeaveHandler },
   };
 }

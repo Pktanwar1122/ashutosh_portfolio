@@ -33,9 +33,16 @@ export function getPreview(project) {
   return { image: project.cover, alt: project.coverAlt };
 }
 
+// a client's hover preview: their image from site.clientMedia if there is one, else a name card
+export function getClientPreview(client) {
+  const media = site.clientMedia?.[client];
+  if (media) return { image: media, alt: client };
+  return { text: client };
+}
+
 /**
- * rows for the home index: case studies first (linked, with a hover preview),
- * then clients without a case study yet (plain rows).
+ * rows for the home index: case studies first (linked, previewing their clip or cover),
+ * then clients without a case study yet (not linked, previewing their logo or a name card).
  */
 export function getIndexRows() {
   const caseStudies = projects.map((project, i) => {
@@ -54,7 +61,13 @@ export function getIndexRows() {
   const archive = site.clients
     .filter((client) => ![...covered].some((name) => name.includes(client)))
     .map((client, i) => {
-      return { key: client, title: client, detail: 'Client', code: formatCode('A', i + 1) };
+      return {
+        key: client,
+        title: client,
+        detail: 'Client',
+        code: formatCode('A', i + 1),
+        preview: getClientPreview(client),
+      };
     });
 
   return [...caseStudies, ...archive];

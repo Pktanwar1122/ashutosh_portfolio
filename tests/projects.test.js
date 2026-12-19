@@ -6,6 +6,7 @@ import {
   getGridItems,
   getIndexRows,
   getNextProject,
+  getClientPreview,
   getPreview,
   getProject,
   getProjectCode,
@@ -66,5 +67,18 @@ describe('home grid', () => {
       expect(item.alt).toBeTruthy();
       expect(item.href).toMatch(/^\/work\/[a-z0-9-]+\/$/);
     });
+  });
+});
+
+describe('client previews', () => {
+  it('gives every index row something to show on hover', () => {
+    getIndexRows().forEach((row) => {
+      const { video, image, text } = row.preview;
+      expect(video ?? image ?? text, row.title).toBeTruthy();
+    });
+  });
+
+  it('shows a name card for clients without media', () => {
+    expect(getClientPreview('Cognizant')).toEqual({ text: 'Cognizant' });
   });
 });
