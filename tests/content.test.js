@@ -17,11 +17,9 @@ describe('projects content', () => {
   it.each(projects.map((project) => [project.slug, project]))(
     '%s has every required field',
     (_slug, project) => {
-      ['title', 'category', 'discipline', 'client', 'role', 'scope', 'year', 'coverAlt'].forEach(
-        (field) => {
-          expect(project[field], field).toBeTruthy();
-        },
-      );
+      ['title', 'category', 'discipline', 'client', 'coverAlt'].forEach((field) => {
+        expect(project[field], field).toBeTruthy();
+      });
       expect(project.cover).toBeTruthy();
       expect(project.body.length).toBeGreaterThan(0);
     },

@@ -37,12 +37,13 @@ async function ProjectPage({ params }) {
   const next = getNextProject(slug);
   const hero = project.hero ?? project.cover;
   const heroAlt = project.heroAlt ?? project.coverAlt;
+  // role, scope and year are optional until confirmed
   const details = [
     { label: 'Client', value: project.client },
     { label: 'Role', value: project.role },
     { label: 'Scope', value: project.scope },
     { label: 'Year', value: project.year },
-  ];
+  ].filter((detail) => detail.value);
 
   return (
     <>
@@ -75,22 +76,26 @@ async function ProjectPage({ params }) {
           })}
         </dl>
 
-        <div
-          className="appear relative mt-12 aspect-[4/5] overflow-hidden bg-line/40 sm:aspect-[16/9]"
-          style={{ '--i': 3 }}
-        >
-          <Image
-            src={hero}
-            alt={heroAlt}
-            fill
-            priority
-            sizes="100vw"
-            placeholder="blur"
-            className="object-cover"
-          />
-        </div>
+        {project.showHero !== false && (
+          <div
+            className="appear relative mt-12 aspect-[4/5] overflow-hidden bg-line/40 sm:aspect-[16/9]"
+            style={{ '--i': 3 }}
+          >
+            <Image
+              src={hero}
+              alt={heroAlt}
+              fill
+              priority
+              sizes="100vw"
+              placeholder="blur"
+              className="object-cover"
+            />
+          </div>
+        )}
 
-        <Gallery items={project.gallery} title={project.title} />
+        <div className={project.showHero === false ? 'mt-12' : ''}>
+          <Gallery items={project.gallery} title={project.title} />
+        </div>
       </article>
 
       <NextProject project={next} code={getProjectCode(next.slug)} />

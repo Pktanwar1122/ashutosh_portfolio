@@ -50,6 +50,8 @@ You never need to touch components to change content.
 
 Each project's fields are documented with a JSDoc `Project` type at the top of the file, so editors autocomplete them. Gallery items take an `image` or a `video`, `layout: 'full' | 'half' | 'third' | 'inset'`, an optional `ratio` and `caption`. `draft: true` shows a "Write-up in progress" note.
 
+Use the `tile(image, alt, layout, ratio)` and `clip(path, alt, caption)` helpers in `projects.js` for gallery items. `role`, `scope` and `year` are optional and hidden until set; `showHero: false` skips the wide hero for projects with only portrait media.
+
 Clients in `site.clients` without a case study are listed on the home index as plain rows (`A’001`…).
 
 ## Pages

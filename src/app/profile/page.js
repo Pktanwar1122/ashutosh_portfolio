@@ -22,7 +22,7 @@ function findProject(client) {
 // three columns like the reference: headline + badge | portrait | name + bio, then list sections
 function ProfilePage() {
   const selectedWork = projects.map((project) => {
-    return [project.title, project.role, project.year];
+    return [project.title, project.discipline, project.year ?? '—'];
   });
   const capabilities = site.capabilities.map((capability, i) => {
     return [capability, '', formatIndex(i + 1)];

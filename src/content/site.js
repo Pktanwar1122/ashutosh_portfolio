@@ -72,6 +72,9 @@ const site = {
     'EarthCruiser',
     'Appu G',
     'IRC',
+    'Main Mission',
+    'Kailash Kher',
+    'Dhanda Nyoliwala',
   ],
 
   // hover images for clients without a case study, keyed by the name in `clients`.
