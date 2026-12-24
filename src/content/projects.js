@@ -72,7 +72,6 @@ import ndmLessons from '@/assets/projects/new-delhi-marathon/lessons.webp';
 import ndmSorry from '@/assets/projects/new-delhi-marathon/were-sorry.webp';
 import ndmOneDayLeft from '@/assets/projects/new-delhi-marathon/one-day-left.webp';
 import ndmEndingToday from '@/assets/projects/new-delhi-marathon/ending-today.webp';
-import ndm24Hours from '@/assets/projects/new-delhi-marathon/24-hours.webp';
 import ndmFeed1 from '@/assets/projects/new-delhi-marathon/feed-1.webp';
 import ndmFeed2 from '@/assets/projects/new-delhi-marathon/feed-2.webp';
 import ndmFeed3 from '@/assets/projects/new-delhi-marathon/feed-3.webp';
@@ -172,7 +171,6 @@ const projects = [
       tile(ndmReceipt, 'Receipt creative — 37 early mornings, 0 excuses'),
       tile(ndmLessons, 'Lessons running has taught us — Teacher’s Day edition'),
       tile(ndmSorry, 'We’re sorry — we’ve got a spot waiting for you'),
-      tile(ndm24Hours, '24 hours to go — race category pricing'),
       tile(ndmOneDayLeft, 'Registration offer ends tomorrow countdown'),
       tile(ndmEndingToday, 'Offer status — ending today'),
       tile(ndmFeed1, 'Instagram feed — registration and race-day posts'),
