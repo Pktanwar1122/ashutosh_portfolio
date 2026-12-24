@@ -17,8 +17,6 @@
  *   video?: string,
  *   alt: string,
  *   caption?: string,
- *   layout?: 'full' | 'half' | 'third' | 'inset',
- *   ratio?: string,
  * }} GalleryItem
  * @typedef {{
  *   slug: string, title: string, category: string, discipline: string, client: string, role?: string,
@@ -105,13 +103,13 @@ import dnRedPurple from '@/assets/projects/dhanda-nyoliwala/red-purple.webp';
 import dnFrontStage from '@/assets/projects/dhanda-nyoliwala/front-stage.webp';
 import dnCrowdFront from '@/assets/projects/dhanda-nyoliwala/crowd-front.webp';
 
-// gallery helpers: a looping vertical clip, and an image tile (4:5 poster by default)
+// gallery helpers: a looping vertical clip, and an image (shown at its own shape, never cropped)
 function clip(path, alt, caption) {
-  return { video: path, alt, caption, layout: 'third', ratio: 'aspect-[9/16]' };
+  return { video: path, alt, caption };
 }
 
-function tile(image, alt, layout = 'third', ratio = 'aspect-[4/5]') {
-  return { image, alt, layout, ratio };
+function tile(image, alt) {
+  return { image, alt };
 }
 
 function reel(name, alt) {
@@ -139,20 +137,14 @@ const projects = [
       {
         image: mhmTwoDays,
         alt: 'Two days to go countdown creative at the Gateway of India',
-        layout: 'third',
-        ratio: 'aspect-[4/5]',
       },
       {
         image: mhmAttention,
         alt: 'Attention runners registration creative',
-        layout: 'third',
-        ratio: 'aspect-[4/5]',
       },
       {
         image: mhmThankYou,
         alt: 'Thank you Mumbai creative with a kaali-peeli taxi',
-        layout: 'third',
-        ratio: 'aspect-[4/5]',
       },
     ],
     draft: true,
@@ -184,9 +176,9 @@ const projects = [
       tile(ndm24Hours, '24 hours to go — race category pricing'),
       tile(ndmOneDayLeft, 'Registration offer ends tomorrow countdown'),
       tile(ndmEndingToday, 'Offer status — ending today'),
-      tile(ndmFeed1, 'Instagram feed — registration and race-day posts', 'full', 'aspect-[3/2]'),
-      tile(ndmFeed2, 'Instagram feed — countdowns and reels', 'full', 'aspect-[3/2]'),
-      tile(ndmFeed3, 'Instagram feed — offer and finish-line posts', 'full', 'aspect-[3/2]'),
+      tile(ndmFeed1, 'Instagram feed — registration and race-day posts'),
+      tile(ndmFeed2, 'Instagram feed — countdowns and reels'),
+      tile(ndmFeed3, 'Instagram feed — offer and finish-line posts'),
     ],
     draft: true,
   },
@@ -212,20 +204,14 @@ const projects = [
       {
         image: wtfMadeOf,
         alt: 'What is it made of? garment tag creative',
-        layout: 'third',
-        ratio: 'aspect-[4/5]',
       },
       {
         image: wtfUpcycling,
         alt: 'Call for brands — Upcycling Edition poster',
-        layout: 'third',
-        ratio: 'aspect-[4/5]',
       },
       {
         image: wtfScreening,
         alt: 'Independence Day movie screening poster',
-        layout: 'third',
-        ratio: 'aspect-[4/5]',
       },
       reel('banana-labs', 'Featured brands reel'),
       reel('tie-dye', 'Workshop and materials reel'),
@@ -233,26 +219,20 @@ const projects = [
       {
         image: wtfMuseum,
         alt: 'Illustrated National Crafts Museum entrance',
-        layout: 'half',
-        ratio: 'aspect-[4/5]',
       },
       {
         image: wtfBaithak,
         alt: 'A Musical Baithak invitation',
-        layout: 'half',
-        ratio: 'aspect-[4/5]',
       },
       {
         image: wtfConversation,
         alt: 'Designer in conversation with visitors at the event',
-        layout: 'half',
         ratio: 'aspect-square',
         caption: 'On ground',
       },
       {
         image: wtfTextiles,
         alt: 'Handloom textiles displayed at a brand stall',
-        layout: 'half',
         ratio: 'aspect-square',
       },
     ],
@@ -300,36 +280,26 @@ const projects = [
       {
         image: sbStorefront,
         alt: 'Backlit Seven Burgers wordmark above a storefront',
-        layout: 'half',
-        ratio: 'aspect-[4/3]',
       },
       {
         image: sbCups,
         alt: 'Branded paper cups in blue, white and yellow',
-        layout: 'half',
-        ratio: 'aspect-[4/3]',
       },
       { image: sbInterior, alt: 'Restaurant interior with Seven Burgers sign', caption: 'Space' },
       {
         image: sbReception,
         alt: 'Reception sign and a cheeseburger',
-        layout: 'inset',
-        ratio: 'aspect-[16/9]',
       },
       { image: sbMenusFlat, alt: 'Desserts, drinks and food menus', caption: 'Menus' },
       { image: sbMenusAngled, alt: 'Angled view of menu cards' },
       {
         image: sbPatternsFolded,
         alt: 'Folded sheets with blue line patterns',
-        layout: 'half',
-        ratio: 'aspect-[4/3]',
         caption: 'Pattern system',
       },
       {
         image: sbPatternsSheets,
         alt: 'Sheets of blue line patterns',
-        layout: 'half',
-        ratio: 'aspect-[4/3]',
       },
     ],
     draft: true,
@@ -353,49 +323,41 @@ const projects = [
       {
         image: cnPackaging,
         alt: 'CurryNama boxes and tubs with food',
-        layout: 'half',
         ratio: 'aspect-square',
       },
       {
         image: cnDiwaliSpread,
         alt: 'Diwali spread with CurryNama boxes and jars',
-        layout: 'half',
         ratio: 'aspect-square',
       },
       {
         image: cnKarvachauth,
         alt: 'Karvachauth campaign creative',
-        layout: 'third',
         ratio: 'aspect-square',
       },
       {
         image: cnThali,
         alt: 'Vrat thali on a yellow background',
-        layout: 'third',
         ratio: 'aspect-square',
       },
       {
         image: cnDahi,
         alt: 'Dahi bowl in a green ceramic plate',
-        layout: 'third',
         ratio: 'aspect-square',
       },
       {
         image: cnKebab,
         alt: 'Veg kebab platter with CurryNama packaging on a green tiled table',
-        layout: 'third',
         ratio: 'aspect-square',
       },
       {
         image: cnPaneer,
         alt: 'Paneer curry in a copper bowl',
-        layout: 'third',
         ratio: 'aspect-square',
       },
       {
         image: cnVada,
         alt: 'Sabudana vada on branded paper',
-        layout: 'third',
         ratio: 'aspect-square',
       },
     ],
@@ -413,9 +375,9 @@ const projects = [
       'Brand storytelling for Appu G, a jewellery house from West Bengal established in 1989 — an illustrated world of palaces, palms and Bengali craft built across social creatives.',
     ],
     gallery: [
-      tile(agCreative1, 'Appu G social creative', 'third', 'aspect-[9/16]'),
-      tile(agCreative2, 'Appu G social creative', 'third', 'aspect-[9/16]'),
-      tile(agCreative3, 'Appu G social creative', 'third', 'aspect-[9/16]'),
+      tile(agCreative1, 'Appu G social creative'),
+      tile(agCreative2, 'Appu G social creative'),
+      tile(agCreative3, 'Appu G social creative'),
     ],
     draft: true,
   },
@@ -468,13 +430,13 @@ const projects = [
     coverAlt: 'Dhanda Nyoliwala performing on a confetti-covered stage',
     body: ['Live show content for Dhanda Nyoliwala — stage, crowd and pyro from his shows.'],
     gallery: [
-      tile(dnPyro, 'Smiling on stage between pyro jets', 'third', 'aspect-square'),
-      tile(dnCrowdWave, 'Waving to a packed arena from the stage', 'third', 'aspect-square'),
-      tile(dnHandUp, 'Hand raised under red light', 'third', 'aspect-square'),
-      tile(dnRedMic, 'Singing in red stage light', 'third', 'aspect-square'),
-      tile(dnRedPurple, 'Performing under red and violet beams', 'third', 'aspect-square'),
-      tile(dnFrontStage, 'Front of stage with the crew behind', 'third', 'aspect-square'),
-      tile(dnCrowdFront, 'Performing over the front row', 'third', 'aspect-square'),
+      tile(dnPyro, 'Smiling on stage between pyro jets'),
+      tile(dnCrowdWave, 'Waving to a packed arena from the stage'),
+      tile(dnHandUp, 'Hand raised under red light'),
+      tile(dnRedMic, 'Singing in red stage light'),
+      tile(dnRedPurple, 'Performing under red and violet beams'),
+      tile(dnFrontStage, 'Front of stage with the crew behind'),
+      tile(dnCrowdFront, 'Performing over the front row'),
     ],
     draft: true,
   },

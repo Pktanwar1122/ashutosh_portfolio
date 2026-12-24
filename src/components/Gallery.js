@@ -1,70 +1,41 @@
 import Image from 'next/image';
-import { formatIndex } from '@/lib/projects';
 import VideoLoop from './VideoLoop';
 
-// column placement + default ratio per layout; an item's own `ratio` wins
-const layouts = {
-  full: { cell: 'col-span-12', ratio: 'aspect-[16/9]', sizes: '100vw' },
-  half: {
-    cell: 'col-span-12 md:col-span-6',
-    ratio: 'aspect-[4/5]',
-    sizes: '(min-width: 768px) 50vw, 100vw',
-  },
-  third: {
-    cell: 'col-span-6 md:col-span-4',
-    ratio: 'aspect-[4/5]',
-    sizes: '(min-width: 768px) 33vw, 50vw',
-  },
-  inset: {
-    cell: 'col-span-12 md:col-span-9 md:col-start-4',
-    ratio: 'aspect-[16/10]',
-    sizes: '(min-width: 768px) 75vw, 100vw',
-  },
-};
-
-function GalleryMedia({ item, sizes }) {
+// vertical clips keep a fixed 9:16 frame; images use their own size, so nothing is cropped
+function GalleryMedia({ item }) {
   if (item.video) {
-    return <VideoLoop src={item.video} label={item.alt} />;
+    return (
+      <div className="relative aspect-[9/16] overflow-hidden bg-line/40">
+        <VideoLoop src={item.video} label={item.alt} />
+      </div>
+    );
   }
   return (
     <Image
       src={item.image}
       alt={item.alt}
-      fill
-      sizes={sizes}
+      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
       placeholder="blur"
-      className="object-cover"
+      className="h-auto w-full bg-line/40"
     />
   );
 }
 
+// masonry grid: equal-width columns, every item at its natural shape, no gaps or orphans
 function Gallery({ items = [], title }) {
   if (!items.length) return null;
 
-  // number only the captioned items: (01) race day, (02) on ground…
-  let captionCount = 0;
-
   return (
     <section className="mt-3" aria-label={`${title} gallery`}>
-      <div className="grid grid-cols-12 gap-3">
+      <div className="columns-1 gap-3 sm:columns-2 lg:columns-3">
         {items.map((item) => {
-          const layout = layouts[item.layout || 'full'];
-          const captionIndex = item.caption ? formatIndex(++captionCount) : null;
           const key = item.video || item.image.src;
           return (
-            <figure key={key} className={layout.cell}>
+            <figure key={key} className="mb-3 break-inside-avoid" data-reveal="image">
+              <GalleryMedia item={item} />
               {item.caption && (
-                <figcaption className="mt-8 mb-2 flex gap-3 text-[12px]" data-reveal>
-                  <span className="text-mute tabular-nums">({captionIndex})</span>
-                  <span>{item.caption}</span>
-                </figcaption>
+                <figcaption className="mt-2 text-[12px] text-mute">{item.caption}</figcaption>
               )}
-              <div
-                className={`relative overflow-hidden bg-line/40 ${item.ratio || layout.ratio}`}
-                data-reveal="image"
-              >
-                <GalleryMedia item={item} sizes={layout.sizes} />
-              </div>
             </figure>
           );
         })}

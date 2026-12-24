@@ -48,9 +48,9 @@ You never need to touch components to change content.
 2. Import them at the top of `src/content/projects.js`.
 3. Add an entry to the `projects` array. Array order = display order and sets the catalogue code (`N’001`, `N’002`…); the `slug` becomes the URL `/work/<slug>/`. Set `preview: { video: '/media/<slug>/<name>' }` to show a clip beside the cursor on the home index (otherwise the cover is used).
 
-Each project's fields are documented with a JSDoc `Project` type at the top of the file, so editors autocomplete them. Gallery items take an `image` or a `video`, `layout: 'full' | 'half' | 'third' | 'inset'`, an optional `ratio` and `caption`. `draft: true` shows a "Write-up in progress" note.
+Each project's fields are documented with a JSDoc `Project` type at the top of the file, so editors autocomplete them. Gallery items take an `image` or a `video` and an optional `caption`. The gallery is a masonry grid (3 columns on desktop, 2 on tablet, 1 on phones): images show at their own shape, never cropped, and clips use a 9:16 frame. `draft: true` shows a "Write-up in progress" note.
 
-Use the `tile(image, alt, layout, ratio)` and `clip(path, alt, caption)` helpers in `projects.js` for gallery items. `role`, `scope` and `year` are optional and hidden until set; `showHero: false` skips the wide hero for projects with only portrait media.
+Use the `tile(image, alt)` and `clip(path, alt, caption)` helpers in `projects.js` for gallery items. Covers come only from a brand's Drive `Cover` folder; galleries only from `Creatives` and `Videos`. `role`, `scope` and `year` are optional and hidden until set; `heroRatio` shows a portrait cover without the wide crop.
 
 Clients in `site.clients` without a case study are listed on the home index as plain rows (`A’001`…).
 
