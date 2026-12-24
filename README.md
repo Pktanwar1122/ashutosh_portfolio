@@ -48,7 +48,7 @@ You never need to touch components to change content.
 2. Import them at the top of `src/content/projects.js`.
 3. Add an entry to the `projects` array. Array order = display order and sets the catalogue code (`N’001`, `N’002`…); the `slug` becomes the URL `/work/<slug>/`. Set `preview: { video: '/media/<slug>/<name>' }` to show a clip beside the cursor on the home index (otherwise the cover is used).
 
-Each project's fields are documented with a JSDoc `Project` type at the top of the file, so editors autocomplete them. Gallery items take an `image` or a `video` and an `alt`. The gallery is a uniform grid (3 columns on desktop, 2 on tablet, 1 on phones): every tile is the same 4:5 size and media fills it (`object-cover`). `draft: true` shows a "Write-up in progress" note.
+Each project's fields are documented with a JSDoc `Project` type at the top of the file, so editors autocomplete them. Each project has `details` (the label/value rows at the top; leave out anything unconfirmed) and numbered `sections` (title, body paragraphs, optional `stats` shown as large figures, and `media` shown after the text). Media items take an `image` or a `video` and an `alt`. The gallery is a uniform grid (3 columns on desktop, 2 on tablet, 1 on phones): every tile is the same 4:5 size and media fills it (`object-cover`). `draft: true` shows a "Write-up in progress" note.
 
 Use the `tile(image, alt)` and `clip(path, alt)` helpers in `projects.js` for gallery items. Covers come only from a brand's Drive `Cover` folder; galleries only from `Creatives` and `Videos`. `role`, `scope` and `year` are optional and hidden until set; `heroRatio` shows a portrait cover without the wide crop.
 

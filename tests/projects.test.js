@@ -7,6 +7,7 @@ import {
   getIndexRows,
   getNextProject,
   getClientPreview,
+  getMedia,
   getPreview,
   getProject,
   getProjectCode,
@@ -94,7 +95,9 @@ describe('home grid repeats', () => {
 describe('drive media rule', () => {
   it('never shows a cover image inside its own gallery', () => {
     projects.forEach((project) => {
-      const images = (project.gallery ?? []).map((item) => item.image).filter(Boolean);
+      const images = getMedia(project)
+        .map((item) => item.image)
+        .filter(Boolean);
       expect(images, project.slug).not.toContain(project.cover);
     });
   });

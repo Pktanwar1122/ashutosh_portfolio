@@ -1,12 +1,12 @@
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import Gallery from '@/components/Gallery';
 import Headline from '@/components/Headline';
 import NextProject from '@/components/NextProject';
+import ProjectSection from '@/components/ProjectSection';
 import JsonLd from '@/components/JsonLd';
 import projects from '@/content/projects';
 import site from '@/content/site';
-import { getNextProject, getProject, getProjectCode } from '@/lib/projects';
+import { getDetail, getNextProject, getProject, getProjectCode } from '@/lib/projects';
 
 // only the slugs listed in content/projects.js exist
 export const dynamicParams = false;
@@ -37,38 +37,22 @@ async function ProjectPage({ params }) {
   const next = getNextProject(slug);
   const hero = project.hero ?? project.cover;
   const heroAlt = project.heroAlt ?? project.coverAlt;
-  // role, scope and year are optional until confirmed
-  const details = [
-    { label: 'Client', value: project.client },
-    { label: 'Role', value: project.role },
-    { label: 'Scope', value: project.scope },
-    { label: 'Year', value: project.year },
-  ].filter((detail) => detail.value);
 
   return (
     <>
       <article className="shell pt-10 md:pt-6">
         <Headline lines={[`${getProjectCode(slug)}-${project.title}`]} className="max-w-5xl" />
-
-        <div className="appear mt-12 max-w-5xl space-y-4" style={{ '--i': 1 }}>
-          <h2 className="font-semibold">{project.discipline}</h2>
-          {project.body.map((paragraph) => {
-            return (
-              <p key={paragraph.slice(0, 32)} className="text-mute">
-                {paragraph}
-              </p>
-            );
-          })}
-          {project.draft && <p className="text-[12px] text-mute">Write-up in progress.</p>}
-        </div>
+        <p className="appear mt-6 max-w-3xl font-semibold" style={{ '--i': 1 }}>
+          {project.discipline}
+        </p>
 
         <dl
           className="appear mt-10 grid max-w-5xl grid-cols-2 gap-x-6 gap-y-6 md:grid-cols-4"
           style={{ '--i': 2 }}
         >
-          {details.map((detail) => {
+          {project.details.map((detail) => {
             return (
-              <div key={detail.label}>
+              <div key={detail.label} className={detail.label === 'Scope' ? 'col-span-2' : ''}>
                 <dt className="text-mute">{detail.label}</dt>
                 <dd className="mt-1">{detail.value}</dd>
               </div>
@@ -94,7 +78,16 @@ async function ProjectPage({ params }) {
           />
         </div>
 
-        <Gallery items={project.gallery} title={project.title} />
+        {project.sections.map((section, i) => {
+          return (
+            <ProjectSection
+              key={section.title}
+              section={section}
+              index={i}
+              projectTitle={project.title}
+            />
+          );
+        })}
       </article>
 
       <NextProject project={next} code={getProjectCode(next.slug)} />
@@ -104,7 +97,7 @@ async function ProjectPage({ params }) {
           '@type': 'CreativeWork',
           name: project.title,
           about: project.discipline,
-          dateCreated: project.year,
+          dateCreated: getDetail(project, 'Year'),
           creator: { '@type': 'Person', name: site.name },
           image: `${site.url}${hero.src}`,
         }}

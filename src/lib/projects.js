@@ -12,6 +12,21 @@ export function getNextProject(slug) {
   return projects[(index + 1) % projects.length];
 }
 
+// one detail value by label, e.g. getDetail(project, 'Year')
+export function getDetail(project, label) {
+  return project.details.find((detail) => detail.label === label)?.value;
+}
+
+// every media item across a project's sections, in page order
+export function getMedia(project) {
+  return project.sections.flatMap((section) => section.media ?? []);
+}
+
+// names a project goes by (title + detail values), used to match clients to case studies
+export function getProjectNames(project) {
+  return [project.title, ...project.details.map((detail) => detail.value)];
+}
+
 // 1 -> "01"
 export function formatIndex(n) {
   return String(n).padStart(2, '0');
@@ -56,7 +71,7 @@ export function getIndexRows() {
   });
 
   // skip clients already covered by a case study
-  const covered = new Set(projects.flatMap((project) => [project.client, project.title]));
+  const covered = new Set(projects.flatMap(getProjectNames));
   const archive = site.clients
     .filter((client) => ![...covered].some((name) => name.includes(client)))
     .map((client, i) => {
@@ -78,7 +93,7 @@ export function getGridItems(perProject = 1) {
   return projects.flatMap((project) => {
     const images = [
       { image: project.cover, alt: project.coverAlt, subtitle: project.discipline },
-      ...(project.gallery ?? [])
+      ...getMedia(project)
         // skip the cover if it also opens the gallery
         .filter((item) => item.image && item.image !== project.cover)
         .map((item) => {

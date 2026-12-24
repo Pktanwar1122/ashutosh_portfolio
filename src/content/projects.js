@@ -7,8 +7,10 @@
  * media rule (matches the Drive): each brand folder has Cover, Creatives and Videos.
  *   cover   — an image from Cover. it is the brand's only picture outside its own page
  *             (home index preview, stills grid, page hero, share card).
- *   gallery — only files from Creatives and Videos. never put a Cover image here.
- * role, scope and year are optional: leave them out until they're confirmed and the page hides them.
+ *   media   — only files from Creatives and Videos. never put a Cover image in a section.
+ * `details` are the label/value rows at the top of the page; leave a row out if it isn't confirmed.
+ * `sections` are the numbered write-up blocks (01 — Overview…). each has body paragraphs, then
+ * optional `stats` (large figures) and `media` shown right after its text.
  * set `heroRatio` (tailwind classes) when the cover is portrait and would crop badly as a wide hero.
  *
  * @typedef {import('next/image').StaticImageData} Img
@@ -17,12 +19,13 @@
  *   video?: string,
  *   alt: string,
  * }} GalleryItem
+ * @typedef {{ value: string, label: string }} Stat
+ * @typedef {{ title: string, body: string[], media?: GalleryItem[], stats?: Stat[] }} Section
  * @typedef {{
- *   slug: string, title: string, category: string, discipline: string, client: string, role?: string,
- *   scope?: string, year?: string, cover: Img, coverAlt: string, hero?: Img, heroAlt?: string,
- *   body: string[], stat?: { from: string, to: string, label: string },
- *   heroRatio?: string,
- *   gallery?: GalleryItem[], draft?: boolean
+ *   slug: string, title: string, category: string, discipline: string,
+ *   details: { label: string, value: string }[],
+ *   cover: Img, coverAlt: string, hero?: Img, heroAlt?: string, heroRatio?: string,
+ *   sections: Section[],
  * }} Project
  */
 
@@ -121,318 +124,589 @@ const projects = [
     category: 'Campaign',
     title: 'Mumbai Half Marathon',
     discipline: 'Campaign creatives, social & race-day content',
-    client: 'NEB Sports',
-    role: 'Creative Director',
-    scope: 'Campaign, social, event communication',
-    year: '2025–2026',
+    details: [
+      { label: 'Client', value: 'NEB Sports' },
+      { label: 'Role', value: 'Creative Director' },
+      { label: 'Year', value: '2025–2026' },
+      { label: 'Scope', value: 'Campaign, social, event communication' },
+    ],
     cover: mhmRunnersRain,
     coverAlt: 'Runners in yellow race tees running through monsoon rain in Mumbai',
-    body: [
-      'Creative direction for the Mumbai Half Marathon by NEB Sports — a campaign built around the city itself, from countdown and registration creatives to race-day coverage in the monsoon.',
-      'Placeholder — add the brief, the idea, what was made and the results.',
-    ],
-    gallery: [
+    sections: [
       {
-        image: mhmTwoDays,
-        alt: 'Two days to go countdown creative at the Gateway of India',
-      },
-      {
-        image: mhmAttention,
-        alt: 'Attention runners registration creative',
-      },
-      {
-        image: mhmThankYou,
-        alt: 'Thank you Mumbai creative with a kaali-peeli taxi',
+        title: 'Overview',
+        body: [
+          'Creative direction for the Mumbai Half Marathon by NEB Sports — a campaign built around the city itself, from countdown and registration creatives to race-day coverage in the monsoon.',
+        ],
+        media: [
+          tile(mhmTwoDays, 'Two days to go countdown creative at the Gateway of India'),
+          tile(mhmAttention, 'Attention runners registration creative'),
+          tile(mhmThankYou, 'Thank you Mumbai creative with a kaali-peeli taxi'),
+        ],
       },
     ],
-    draft: true,
   },
   {
     slug: 'new-delhi-marathon',
     category: 'Campaign',
-    title: 'New Delhi Marathon',
-    discipline: 'Campaign creatives, social & race content',
-    client: 'Cognizant New Delhi Marathon',
-    year: '2026–2027',
+    title: 'Cognizant New Delhi Marathon',
+    discipline: 'Creative Direction, Digital Marketing & Campaign Strategy',
+    details: [
+      { label: 'Client', value: 'NEB Sports' },
+      { label: 'Agency', value: 'Shift M' },
+      { label: 'Role', value: 'Creative Director' },
+      { label: 'Year', value: '2026–2027' },
+      {
+        label: 'Scope',
+        value:
+          'Creative Direction, Marketing Strategy, Social Media Management, Art Direction, Campaign Development & Video Production',
+      },
+    ],
     cover: ndmStartLine,
     coverAlt: 'Runners streaming through the Cognizant New Delhi Marathon start arch at night',
-    body: [
-      'Campaign and social work for the Cognizant New Delhi Marathon — registration pushes, countdowns, community posts and race content for the capital’s marathon.',
+    sections: [
+      {
+        title: 'Overview',
+        body: [
+          'The Cognizant New Delhi Marathon brings together elite athletes, international participants and thousands of recreational runners in the national capital.',
+          'The engagement involved leading the event’s digital marketing and creative communication, with responsibilities spanning audience development, campaign strategy, visual direction, social media management and content production.',
+          'An important part of the assignment was developing a digital presence that could accommodate the scale of the event while maintaining a meaningful connection with the running community.',
+        ],
+        media: [
+          clip('/media/new-delhi-marathon/reel', 'Race-day reel'),
+          tile(ndmGameOn, 'Game on — pixel-art Delhi skyline sign-up creative'),
+          tile(ndmBestTrack, 'The best track to your next PB'),
+        ],
+      },
+      {
+        title: 'Creative Direction & Strategy',
+        body: [
+          'A marathon attracts an unusually diverse audience. A first-time participant preparing for a 5K has very different motivations and expectations from an experienced marathoner chasing a personal best.',
+          'This understanding informed the content strategy, allowing the communication to address different experiences within the same community. Training routines, personal milestones, everyday sacrifices and the emotional significance of completing a race became recurring subjects across the campaign.',
+          'Creative concepts included a running-themed receipt documenting the effort behind race preparation, editorial campaigns exploring the lessons learned through running, and city-led communication celebrating Delhi’s relationship with the sport.',
+        ],
+        media: [
+          tile(ndmReceipt, 'Receipt creative — 37 early mornings, 0 excuses'),
+          tile(ndmLessons, 'Lessons running has taught us — Teacher’s Day edition'),
+          tile(ndmDearDelhi, 'Dear Delhi — we’re bringing the country, you bring your story'),
+          tile(ndmSorry, 'We’re sorry — we’ve got a spot waiting for you'),
+        ],
+      },
+      {
+        title: 'Visual Identity & Event Communication',
+        body: [
+          'The creative direction extended across registration campaigns, charity initiatives, training runs, partner announcements, outdoor advertising and race-day communication.',
+          'A distinctive graphic language incorporating pixel-inspired illustrations, typography, structured grids and photography helped maintain visual continuity across formats. The system also accommodated information-heavy communication, including race regulations, qualification criteria and participant schedules.',
+        ],
+        media: [
+          clip('/media/new-delhi-marathon/jersey-reveal', 'Race jersey reveal'),
+          clip('/media/new-delhi-marathon/jersey-reveal-2026', 'CNDM 2026 jersey reveal'),
+          clip('/media/new-delhi-marathon/registration', 'Registration film'),
+          clip('/media/new-delhi-marathon/asics-ad', 'ASICS partner ad'),
+          tile(ndmOneDayLeft, 'Registration offer ends tomorrow countdown'),
+          tile(ndmEndingToday, 'Offer status — ending today'),
+        ],
+      },
+      {
+        title: 'Growth & Impact',
+        body: [
+          'During the engagement, the Cognizant New Delhi Marathon’s Instagram community grew from approximately 15,000–16,000 followers to 26,000, adding more than 10,000 followers at the lower end of the starting range.',
+        ],
+        stats: [
+          { value: '15–16K', label: 'Initial Instagram followers' },
+          { value: '26K', label: 'Instagram followers' },
+          { value: '10–11K', label: 'Followers gained' },
+        ],
+        media: [
+          tile(ndmFeed1, 'Instagram feed — registration and race-day posts'),
+          tile(ndmFeed2, 'Instagram feed — countdowns and reels'),
+          tile(ndmFeed3, 'Instagram feed — offer and finish-line posts'),
+        ],
+      },
     ],
-    gallery: [
-      tile(ndmDearDelhi, 'Dear Delhi — we’re bringing the country, you bring your story'),
-      tile(ndmGameOn, 'Game on — pixel-art Delhi skyline sign-up creative'),
-      tile(ndmBestTrack, 'The best track to your next PB'),
-      clip('/media/new-delhi-marathon/reel', 'Race-day reel'),
-      clip('/media/new-delhi-marathon/jersey-reveal', 'Race jersey reveal'),
-      clip('/media/new-delhi-marathon/jersey-reveal-2026', 'CNDM 2026 jersey reveal'),
-      clip('/media/new-delhi-marathon/registration', 'Registration film'),
-      clip('/media/new-delhi-marathon/asics-ad', 'ASICS partner ad'),
-      tile(ndmReceipt, 'Receipt creative — 37 early mornings, 0 excuses'),
-      tile(ndmLessons, 'Lessons running has taught us — Teacher’s Day edition'),
-      tile(ndmSorry, 'We’re sorry — we’ve got a spot waiting for you'),
-      tile(ndmOneDayLeft, 'Registration offer ends tomorrow countdown'),
-      tile(ndmEndingToday, 'Offer status — ending today'),
-      tile(ndmFeed1, 'Instagram feed — registration and race-day posts'),
-      tile(ndmFeed2, 'Instagram feed — countdowns and reels'),
-      tile(ndmFeed3, 'Instagram feed — offer and finish-line posts'),
-    ],
-    draft: true,
   },
   {
     slug: 'weave-the-future',
     category: 'Campaign',
     title: 'Weave the Future',
-    discipline: 'Campaign identity, social & event communication',
-    client: 'Ministry of Textiles, Govt. of India',
-    role: 'Creative Director',
-    scope: 'Identity, social content, reels, event communication',
-    year: '2025–2026',
+    discipline: 'Creative Direction, Cultural Marketing & Event Communication',
+    details: [
+      { label: 'Organisation', value: 'Ministry of Textiles, Government of India' },
+      { label: 'Venue', value: 'National Crafts Museum, New Delhi' },
+      { label: 'Agency', value: 'Shift M' },
+      { label: 'Role', value: 'Creative Director' },
+      { label: 'Year', value: '2025–2026' },
+      {
+        label: 'Scope',
+        value:
+          'Creative Direction, Campaign Strategy, Social Media Management, Visual Communication, Photography & Film Production',
+      },
+    ],
     cover: wtfCover,
     coverAlt: 'Upcycled textile installation at Weave the Future',
-    body: [
-      'Weave the Future is a Ministry of Textiles initiative on sustainable and upcycled textiles. The work spans the campaign identity, social content, reels and communication for the events at the National Crafts Museum, New Delhi.',
-      'Placeholder — add the brief, the idea, what was made and the results.',
+    sections: [
+      {
+        title: 'Overview',
+        body: [
+          'Weave the Future is a cultural initiative exploring the relationship between Indian craftsmanship, contemporary design, sustainability and the future of textiles.',
+          'Hosted at the National Crafts Museum in New Delhi, the event brings together designers, artisans, independent labels, cultural practitioners and audiences through exhibitions, workshops, conversations, performances and retail experiences.',
+          'The engagement extended across multiple editions, including the Upcycling Edition in August 2025 and Crafted for the Future in December 2026, with responsibility for creative direction, digital communication and content production.',
+        ],
+        media: [
+          reel('key-visual', 'Weave the Future key visual animation'),
+          tile(wtfConversation, 'Designer in conversation with visitors at the event'),
+          tile(wtfTextiles, 'Handloom textiles displayed at a brand stall'),
+        ],
+      },
+      {
+        title: 'Creative Direction & Storytelling',
+        body: [
+          'Communicating sustainability to a wider audience required finding familiar and visually engaging ways to introduce subjects that are often discussed within specialist design and textile communities.',
+          'The creative approach explored the materials, processes and people behind individual products. A garment tag, for instance, became a starting point for conversations around composition, consumption and the origins of what we wear.',
+          'Illustrations inspired by the Crafts Museum, editorial typography, textile references and photography helped establish a visual connection between the physical exhibition and its digital presence.',
+        ],
+        media: [
+          tile(wtfMadeOf, 'What is it made of? garment tag creative'),
+          tile(wtfMuseum, 'Illustrated National Crafts Museum entrance'),
+          tile(wtfUpcycling, 'Call for brands — Upcycling Edition poster'),
+          reel('textile-waste', 'Reel on textile waste'),
+        ],
+      },
+      {
+        title: 'Campaign & Event Communication',
+        body: [
+          'The campaign brought together designer introductions, participating brand announcements, workshop promotions, cultural programming and visitor information.',
+          'Creative responsibilities extended to invitations, programme announcements, event banners and communication for individual experiences within the exhibition. Each format had to accommodate a changing programme while remaining consistent with the visual language of the respective edition.',
+        ],
+        media: [
+          tile(wtfScreening, 'Independence Day movie screening poster'),
+          tile(wtfBaithak, 'A Musical Baithak invitation'),
+          reel('banana-labs', 'Featured brands reel'),
+          reel('tie-dye', 'Workshop and materials reel'),
+        ],
+      },
+      {
+        title: 'Photography & Film Production',
+        body: [
+          'On-ground production documented the exhibition through photography, interviews, short-form films and real-time event coverage.',
+          'The editorial focus included conversations with designers, interactions between artisans and visitors, the transformation of materials, cultural performances and the experience of exploring the museum.',
+          'Production and post-production were coordinated alongside the live event schedule, allowing content to be published throughout the exhibition.',
+        ],
+        media: [
+          reel('installation', 'Installations and material library reel'),
+          reel('reimagining', 'Upcycling — typographic reel'),
+        ],
+      },
+      {
+        title: 'Reach & Impact',
+        body: [
+          'The August 2025 edition generated more than two million views across social media, followed by over 800,000 views for the December 2026 edition.',
+          'Across both editions, the campaigns supported public awareness and strong visitor turnout at the National Crafts Museum, extending the visibility of participating designers, artisans and independent labels.',
+        ],
+        stats: [
+          { value: '2M+', label: 'August 2025 social media views' },
+          { value: '800K+', label: 'December 2026 social media views' },
+          { value: '2.8M+', label: 'Combined social media views' },
+        ],
+      },
     ],
-    gallery: [
-      reel('key-visual', 'Weave the Future key visual animation'),
-      reel('reimagining', 'Upcycling — typographic reel'),
-      reel('textile-waste', 'Reel on textile waste'),
-      {
-        image: wtfMadeOf,
-        alt: 'What is it made of? garment tag creative',
-      },
-      {
-        image: wtfUpcycling,
-        alt: 'Call for brands — Upcycling Edition poster',
-      },
-      {
-        image: wtfScreening,
-        alt: 'Independence Day movie screening poster',
-      },
-      reel('banana-labs', 'Featured brands reel'),
-      reel('tie-dye', 'Workshop and materials reel'),
-      reel('installation', 'Installations and material library reel'),
-      {
-        image: wtfMuseum,
-        alt: 'Illustrated National Crafts Museum entrance',
-      },
-      {
-        image: wtfBaithak,
-        alt: 'A Musical Baithak invitation',
-      },
-      {
-        image: wtfConversation,
-        alt: 'Designer in conversation with visitors at the event',
-        ratio: 'aspect-square',
-      },
-      {
-        image: wtfTextiles,
-        alt: 'Handloom textiles displayed at a brand stall',
-        ratio: 'aspect-square',
-      },
-    ],
-    draft: true,
   },
   {
     slug: 'letape-mysuru',
     category: 'Campaign',
-    title: 'L’Étape Mysuru',
-    discipline: 'Event campaign & race-day content',
-    client: 'L’Étape Mysuru by Tour de France',
+    title: 'L’Étape Mysuru by Tour de France',
+    discipline: 'Launch Marketing, Creative Direction & Event Campaign',
+    details: [
+      { label: 'Client', value: 'NEB Sports' },
+      { label: 'Project', value: 'L’Étape Mysuru by Tour de France' },
+      { label: 'Agency', value: 'Shift M' },
+      { label: 'Role', value: 'Creative Director' },
+      {
+        label: 'Scope',
+        value:
+          'Launch Strategy, Digital Marketing, Creative Direction, Social Media Management, Campaign Development & Event Communication',
+      },
+    ],
     cover: ltPeloton,
     coverAlt: 'Peloton of cyclists riding towards the camera through Mysuru at dawn',
-    body: [
-      'Campaign creatives and race-day content for L’Étape Mysuru by Tour de France, presented by Skoda — from registration posts to the riders on the road.',
+    sections: [
+      {
+        title: 'Overview',
+        body: [
+          'L’Étape by Tour de France brings the experience of the internationally recognised cycling event to amateur cyclists across different countries and host cities.',
+          'With NEB Sports bringing L’Étape to Mysuru, the assignment involved leading the marketing and creative communication for its introduction to the Indian cycling community.',
+          'The engagement covered the launch campaign, digital marketing, social media strategy, registration communication and event coverage.',
+        ],
+      },
+      {
+        title: 'Introducing an International Sporting Property',
+        body: [
+          'The launch presented a distinct marketing challenge. While the Tour de France carries considerable international recognition, the L’Étape format required an introduction to potential participants in India.',
+          'The communication had to establish the relationship with the Tour de France, explain the experience available to amateur cyclists and build interest in Mysuru as a cycling destination.',
+          'The campaign brought these elements together through event announcements, registration campaigns, cycling-led storytelling and communication around the riding experience.',
+        ],
+        media: [
+          tile(ltAdventure, 'Ride into adventure campaign poster'),
+          tile(ltLockIn, '2 days to lock in your ride creative'),
+          tile(ltRaceDay, 'Race day is almost here creative'),
+        ],
+      },
+      {
+        title: 'Creative Direction',
+        body: [
+          'The visual approach worked within the established identity of L’Étape while incorporating the landscapes, roads and geographical character of Mysuru.',
+          'Photography and campaign communication explored the experience of riding through the region, giving prospective participants a sense of the destination alongside the sporting challenge.',
+          'The creative direction extended across digital assets, social communication and participant information throughout the campaign.',
+        ],
+      },
+      {
+        title: 'Event Coverage',
+        body: [
+          'Race-day content documented the event through the perspectives of individual riders, cycling groups and the wider participating community.',
+          'Coverage included the starting line, riders across the course, competitive moments, finish-line celebrations and championship recognition, creating a visual record of the Indian edition.',
+        ],
+      },
     ],
-    gallery: [
-      tile(ltAdventure, 'Ride into adventure campaign poster'),
-      tile(ltLockIn, '2 days to lock in your ride creative'),
-      tile(ltRaceDay, 'Race day is almost here creative'),
-    ],
-    draft: true,
   },
   {
     slug: 'seven-burgers',
     category: 'Branding',
     title: 'Seven Burgers',
-    discipline: 'Brand identity',
-    client: 'Seven Burgers',
-    role: 'Creative Director',
-    scope: 'Logo, identity system, menus, signage, packaging',
-    year: '2024',
+    discipline: 'Brand Strategy, Visual Identity & Market Launch',
+    details: [
+      { label: 'Client', value: 'Seven Burgers' },
+      { label: 'Agency', value: 'Social Pumpkin' },
+      { label: 'Role', value: 'Brand & Creative Direction' },
+      { label: 'Year', value: '2024' },
+      {
+        label: 'Scope',
+        value:
+          'Brand Development, Visual Identity, Art Direction, Packaging, Environmental Branding, Launch Marketing & Social Media',
+      },
+    ],
     cover: sbLogo,
     coverAlt: 'Seven Burgers wordmark over a burger being handed across a counter',
-    body: [
-      'A brand identity for Seven Burgers — a stencil-cut wordmark with a burger mark, a blue, cream and yellow palette, line patterns, and the system carried across signage, interiors, menus and packaging.',
-      'Placeholder — add the brief, the idea and the outcome.',
+    sections: [
+      {
+        title: 'Overview',
+        body: [
+          'Seven Burgers was a comprehensive brand development and launch assignment, beginning with the creation of its visual identity and extending into the physical restaurant experience, packaging, digital presence and market introduction.',
+          'Working at Social Pumpkin, I led the development of the brand identity and its creative applications, alongside the marketing and communication required to introduce the business to consumers.',
+        ],
+      },
+      {
+        title: 'Building the Identity',
+        body: [
+          'A restaurant identity has to perform across an unusually wide range of environments. Customers may first encounter the brand through a storefront, a delivery application, a takeaway bag or a social media post.',
+          'This shaped the development of a visual system that could remain recognisable across different scales and customer experiences.',
+          'The identity was built around a stencil-cut wordmark, a distinctive burger symbol and a colour palette of blue, cream and yellow. Supporting graphic patterns and typography extended the system across individual brand applications.',
+        ],
+        media: [
+          tile(sbStacked, 'Stacked Seven Burgers logo above a restaurant storefront'),
+          tile(sbPatternsFolded, 'Folded sheets with blue line patterns'),
+          tile(sbPatternsSheets, 'Sheets of blue line patterns'),
+        ],
+      },
+      {
+        title: 'The Physical Experience',
+        body: [
+          'The visual identity was carried into the restaurant environment through exterior signage, interior graphics, menus and customer-facing communication.',
+          'Particular attention was given to how the brand would appear in everyday interactions, from reading the menu at the counter to receiving a packaged order. Cups, takeaway packaging and printed materials became extensions of the identity.',
+        ],
+        media: [
+          tile(sbStorefront, 'Backlit Seven Burgers wordmark above a storefront'),
+          tile(sbInterior, 'Restaurant interior with Seven Burgers sign'),
+          tile(sbReception, 'Reception sign and a cheeseburger'),
+          tile(sbMenusFlat, 'Desserts, drinks and food menus'),
+          tile(sbMenusAngled, 'Angled view of menu cards'),
+          tile(sbCups, 'Branded paper cups in blue, white and yellow'),
+        ],
+      },
+      {
+        title: 'Launch & Marketing',
+        body: [
+          'Following the development of the identity, the engagement extended into launch planning, social media communication and digital marketing.',
+          'The launch introduced the brand, its products and its visual personality to consumers, establishing the foundation for its presence across physical and digital ordering channels.',
+          'Seven Burgers subsequently established its presence across its website and food delivery platforms, including Swiggy and Zomato.',
+        ],
+      },
     ],
-    gallery: [
-      {
-        image: sbStacked,
-        alt: 'Stacked Seven Burgers logo above a restaurant storefront',
-      },
-      {
-        image: sbStorefront,
-        alt: 'Backlit Seven Burgers wordmark above a storefront',
-      },
-      {
-        image: sbCups,
-        alt: 'Branded paper cups in blue, white and yellow',
-      },
-      { image: sbInterior, alt: 'Restaurant interior with Seven Burgers sign' },
-      {
-        image: sbReception,
-        alt: 'Reception sign and a cheeseburger',
-      },
-      { image: sbMenusFlat, alt: 'Desserts, drinks and food menus' },
-      { image: sbMenusAngled, alt: 'Angled view of menu cards' },
-      {
-        image: sbPatternsFolded,
-        alt: 'Folded sheets with blue line patterns',
-      },
-      {
-        image: sbPatternsSheets,
-        alt: 'Sheets of blue line patterns',
-      },
-    ],
-    draft: true,
   },
   {
     slug: 'currynama',
     category: 'Social',
-    title: 'CurryNama',
-    discipline: 'Social content & food campaigns',
-    client: 'CurryNama by Seven Seas',
-    role: 'Creative Director',
-    scope: 'Social content, festive campaigns, food styling & photography direction',
-    year: '2024–2026',
+    title: 'CurryNama by Seven Seas',
+    discipline: 'Art Direction, Food Marketing & Digital Strategy',
+    details: [
+      { label: 'Client', value: 'CurryNama by Seven Seas' },
+      { label: 'Agency', value: 'Social Pumpkin' },
+      { label: 'Role', value: 'Creative & Marketing Direction' },
+      {
+        label: 'Scope',
+        value:
+          'Digital Marketing, Social Media Strategy, Campaign Development, Art Direction, Food Photography & Content Production',
+      },
+    ],
     cover: cnDiwaliRed,
     coverAlt: 'Festive table with CurryNama boxes and jars on red',
-    body: [
-      'Social and festive campaign content for CurryNama by Seven Seas — art-directed food photography that puts the packaging and the dishes on the same table.',
-      'Placeholder — add the brief, the idea and the results.',
+    sections: [
+      {
+        title: 'Overview',
+        body: [
+          'CurryNama by Seven Seas is a premium cloud kitchen brand operating across multiple outlets in Delhi NCR, specialising in Indian cuisine and delivery-led dining experiences.',
+          'The engagement involved overseeing the brand’s marketing and digital communication, with responsibilities spanning social media strategy, campaign planning, creative direction and food photography.',
+        ],
+      },
+      {
+        title: 'Marketing a Delivery-First Brand',
+        body: [
+          'For a cloud kitchen, much of the customer’s first impression is formed through a screen. Photography, packaging, presentation and product descriptions carry a significant part of the responsibility usually shared by a restaurant’s ambience and service.',
+          'The creative direction focused on communicating the quality and character of CurryNama’s food through carefully composed imagery, considered styling and the consistent integration of its packaging.',
+          'The intention was to give customers a clearer sense of the experience they could expect when ordering from the brand.',
+        ],
+        media: [
+          tile(cnPackaging, 'CurryNama boxes and tubs with food'),
+          tile(cnKebab, 'Veg kebab platter with CurryNama packaging on a green tiled table'),
+          tile(cnVada, 'Sabudana vada on branded paper'),
+        ],
+      },
+      {
+        title: 'Art Direction & Photography',
+        body: [
+          'The photography explored the relationship between food, colour, texture and the dining environment.',
+          'Table settings, serving vessels, backgrounds and complementary ingredients were selected according to the cuisine and occasion. Branded packaging was incorporated into compositions to strengthen recognition across social media and delivery-led communication.',
+        ],
+        media: [
+          tile(cnDahi, 'Dahi bowl in a green ceramic plate'),
+          tile(cnPaneer, 'Paneer curry in a copper bowl'),
+        ],
+      },
+      {
+        title: 'Seasonal Campaigns & Social Media',
+        body: [
+          'The marketing calendar incorporated everyday product communication alongside seasonal and festive campaigns.',
+          'Occasions such as Diwali, Karva Chauth and Navratri provided opportunities to develop communication around family gatherings, festive gifting and occasion-specific menus, including fasting-friendly meal options.',
+          'The work extended across campaign conceptualisation, content planning, social media management and creative production.',
+        ],
+        media: [
+          tile(cnDiwaliSpread, 'Diwali spread with CurryNama boxes and jars'),
+          tile(cnKarvachauth, 'Karva Chauth campaign creative'),
+          tile(cnThali, 'Vrat thali on a yellow background'),
+        ],
+      },
     ],
-    gallery: [
-      {
-        image: cnPackaging,
-        alt: 'CurryNama boxes and tubs with food',
-        ratio: 'aspect-square',
-      },
-      {
-        image: cnDiwaliSpread,
-        alt: 'Diwali spread with CurryNama boxes and jars',
-        ratio: 'aspect-square',
-      },
-      {
-        image: cnKarvachauth,
-        alt: 'Karvachauth campaign creative',
-        ratio: 'aspect-square',
-      },
-      {
-        image: cnThali,
-        alt: 'Vrat thali on a yellow background',
-        ratio: 'aspect-square',
-      },
-      {
-        image: cnDahi,
-        alt: 'Dahi bowl in a green ceramic plate',
-        ratio: 'aspect-square',
-      },
-      {
-        image: cnKebab,
-        alt: 'Veg kebab platter with CurryNama packaging on a green tiled table',
-        ratio: 'aspect-square',
-      },
-      {
-        image: cnPaneer,
-        alt: 'Paneer curry in a copper bowl',
-        ratio: 'aspect-square',
-      },
-      {
-        image: cnVada,
-        alt: 'Sabudana vada on branded paper',
-        ratio: 'aspect-square',
-      },
-    ],
-    draft: true,
   },
   {
     slug: 'appu-g',
     category: 'Branding',
     title: 'Appu G',
-    discipline: 'Brand storytelling & social creatives',
-    client: 'Appu G',
+    discipline: 'Brand Storytelling, 3D Product Visualisation & Launch Communication',
+    details: [
+      { label: 'Client', value: 'Appu G' },
+      { label: 'Agency', value: 'Shift M' },
+      { label: 'Role', value: 'Creative Director' },
+      {
+        label: 'Scope',
+        value:
+          'Creative Strategy, Brand Storytelling, 3D Product Conceptualisation, Art Direction, Launch Campaign & Social Media',
+      },
+    ],
     cover: agTitle,
     coverAlt: 'Appu G — Jewellery Beyond Aesthetics title card with illustrated palms',
-    body: [
-      'Brand storytelling for Appu G, a jewellery house from West Bengal established in 1989 — an illustrated world of palaces, palms and Bengali craft built across social creatives.',
+    sections: [
+      {
+        title: 'Overview',
+        body: [
+          'Established in 1989, Appu G is a jewellery brand rooted in the craftsmanship and cultural heritage of West Bengal.',
+          'The engagement involved developing the brand’s creative communication, conceptualising its jewellery through 3D visualisation and directing its digital launch campaign.',
+          'The creative opportunity was to bring together the brand’s established history and a contemporary approach to presenting jewellery.',
+        ],
+      },
+      {
+        title: 'A Visual Narrative Rooted in Bengal',
+        body: [
+          'The creative direction drew from Bengal’s architectural, artistic and cultural heritage to develop a distinctive visual world for the brand.',
+          'Illustrated palaces, ornamental details, palm trees and architectural references provided the setting for stories around craftsmanship, tradition and the significance of adornment.',
+          'These elements were developed across editorial compositions, illustrated narratives and individual social media campaigns, establishing a visual context for the jewellery and its origins.',
+        ],
+      },
+      {
+        title: '3D Product Conceptualisation',
+        body: [
+          'The product communication explored how jewellery could be presented through digitally constructed environments.',
+          'Creative direction for the 3D visualisations involved conceptualising the setting, composition, lighting, materials and relationship between the product and its surroundings.',
+          'The approach allowed individual pieces to be presented within a larger creative narrative while retaining attention to their form, detailing and craftsmanship.',
+        ],
+        media: [
+          tile(agCreative1, 'Appu G jewellery creative'),
+          tile(agCreative2, 'Appu G jewellery creative'),
+          tile(agCreative3, 'Appu G jewellery creative'),
+        ],
+      },
+      {
+        title: 'Launch Communication',
+        body: [
+          'The launch brought together the brand’s history, illustrated visual language and product communication through a coordinated social media campaign.',
+          'Content was developed to introduce the brand, establish its heritage and progressively bring individual jewellery pieces into the narrative.',
+        ],
+      },
     ],
-    gallery: [
-      tile(agCreative1, 'Appu G social creative'),
-      tile(agCreative2, 'Appu G social creative'),
-      tile(agCreative3, 'Appu G social creative'),
-    ],
-    draft: true,
   },
   {
     slug: 'main-mission',
     category: 'Social',
     title: 'Main Mission',
-    discipline: 'Run club content & brand partnerships',
-    client: 'Main Mission',
-    // from the project's own services slide
-    scope:
-      'Content pillars, creative direction, strategy & design, video editing, copywriting, monthly calendar, campaign ideation, execution',
+    discipline: 'Community Marketing, Content Strategy & Brand Partnerships',
+    details: [
+      { label: 'Client', value: 'Main Mission' },
+      { label: 'Formerly known as', value: 'Indiranagar Run Club' },
+      { label: 'Location', value: 'Bengaluru, India' },
+      { label: 'Agency', value: 'Shift M' },
+      { label: 'Role', value: 'Creative Director' },
+      {
+        label: 'Scope',
+        value:
+          'Marketing Strategy, Creative Direction, Social Media Management, Content Strategy, Campaign Ideation, Copywriting & Video Production',
+      },
+    ],
     cover: mmRunners,
     coverAlt: 'Main Mission runners laughing together on the road after a run',
-    body: [
-      'Content for Main Mission, a community run club — weekly runs, partner activations and the reels that keep the community showing up.',
+    sections: [
+      {
+        title: 'Overview',
+        body: [
+          'Main Mission, formerly known as Indiranagar Run Club, is a Bengaluru-based running community bringing people together through weekly runs, social experiences, fitness activities and brand collaborations.',
+          'The engagement involved managing its digital presence, developing content strategy and directing creative communication for a community that already had an established following of approximately 30,000 people on Instagram.',
+        ],
+      },
+      {
+        title: 'Understanding the Community',
+        body: [
+          'Running was the activity that brought people together, but the experience extended well beyond the distance covered each week.',
+          'Friendships, shared routines, post-run conversations and the opportunity to meet new people were equally significant parts of the community experience.',
+          'These observations informed a content strategy built around the people participating in the runs. Humour, familiar social situations, individual personalities and recurring community experiences became subjects for short-form videos and social campaigns.',
+        ],
+        media: [
+          tile(mmRanAgain, 'Life update: we ran again — Main Mission group photo'),
+          clip('/media/main-mission/cult-run-club', 'Cult run club reel'),
+        ],
+      },
+      {
+        title: 'Content Strategy & Creative Direction',
+        body: [
+          'The engagement covered monthly content planning, creative ideation, copywriting, design direction, video editing and publishing communication.',
+          'A recurring challenge was finding fresh ways to communicate an activity that took place every week. Content formats were developed around different aspects of participation, from arriving at a first run and meeting people to returning regularly and becoming part of the community.',
+          'The visual and editorial approach retained the informal character of the group, allowing the content to feel familiar to existing members and approachable to prospective participants.',
+        ],
+        media: [
+          clip('/media/main-mission/services', 'Services covered on the account'),
+          clip('/media/main-mission/hyrox', 'Hyrox athlete reel'),
+        ],
+      },
+      {
+        title: 'Brand Collaborations',
+        body: [
+          'The creative scope also extended to communication for brand partnerships and community activations, including collaborations involving Starbucks and Dineout.',
+          'Partner-led content was developed around the existing routines and interests of the community, connecting brand experiences with activities members were already participating in.',
+        ],
+        media: [
+          tile(mmRunHard, 'Run hard, chill harder — Starbucks x Dineout x Main Mission'),
+          clip('/media/main-mission/wellbeing-nutrition', 'Wellbeing Nutrition partner reel'),
+        ],
+      },
+      {
+        title: 'Growth & Impact',
+        body: [
+          'During the engagement, Main Mission’s Instagram community grew from approximately 30,000 to 42,000 followers, representing a 40% increase in audience size.',
+        ],
+        stats: [
+          { value: '30K', label: 'Initial Instagram followers' },
+          { value: '42K', label: 'Instagram followers' },
+          { value: '40%', label: 'Audience growth' },
+        ],
+      },
     ],
-    gallery: [
-      tile(mmRanAgain, 'Life update: we ran again — Main Mission group photo'),
-      tile(mmRunHard, 'Run hard, chill harder — Starbucks x Dineout x Main Mission'),
-      clip('/media/main-mission/services', 'Services covered on the account'),
-      clip('/media/main-mission/cult-run-club', 'Cult run club reel'),
-      clip('/media/main-mission/hyrox', 'Hyrox athlete reel'),
-      clip('/media/main-mission/wellbeing-nutrition', 'Wellbeing Nutrition partner reel'),
-    ],
-    draft: true,
   },
   {
     slug: 'kailash-kher',
     category: 'Music',
     title: 'Kailash Kher',
-    discipline: 'Live show content',
-    client: 'Kailash Kher',
+    discipline: 'Creative Direction, Live Entertainment & Concert Coverage',
+    details: [
+      { label: 'Artist', value: 'Kailash Kher' },
+      { label: 'Role', value: 'Creative Director' },
+      {
+        label: 'Scope',
+        value:
+          'Shoot Conceptualisation, Creative Direction, Photography, Videography & Live Event Coverage',
+      },
+    ],
     cover: kkSpotlight,
     coverAlt: 'Kailash Kher singing under a spotlight',
     // portrait cover: show the hero at a portrait ratio instead of a wide crop
     heroRatio: 'aspect-[9/16] max-w-[480px]',
-    body: ['Live show content for Kailash Kher.'],
-    // nothing in Creatives or Videos yet
-    gallery: [],
-    draft: true,
+    sections: [
+      {
+        title: 'Overview',
+        body: [
+          'Creative direction and production oversight for the live performance coverage of Kailash Kher, encompassing the conceptualisation of the shoot, visual approach and coordination of event coverage.',
+          'The assignment involved translating the energy and atmosphere of the live performance into a collection of photographs and video content.',
+        ],
+      },
+      {
+        title: 'Directing the Shoot',
+        body: [
+          'Live performance coverage requires decisions to be made around an event that unfolds continuously, with limited opportunities to repeat a moment.',
+          'The creative direction focused on anticipating changes in the performance, working with available stage lighting and identifying moments of expression, movement and interaction with the audience.',
+          'Close-up portraits captured the artist’s expressions and gestures, while wider compositions established the scale of the stage and the atmosphere of the venue.',
+        ],
+      },
+      {
+        title: 'Live Event Coverage',
+        body: [
+          'The overall coverage brought together the artist, musicians, stage production and audience reactions to document the experience of the performance.',
+          'The resulting collection explored the relationship between the performer and the audience through a combination of observational photography and performance-led imagery.',
+        ],
+      },
+    ],
   },
   {
     slug: 'dhanda-nyoliwala',
     category: 'Music',
     title: 'Dhanda Nyoliwala',
-    discipline: 'Live show content',
-    client: 'Dhanda Nyoliwala',
+    discipline: 'Live Entertainment, Concert Photography & Visual Direction',
+    details: [
+      { label: 'Artist', value: 'Dhanda Nyoliwala' },
+      { label: 'Scope', value: 'Concert Photography, Live Performance & Event Coverage' },
+    ],
     cover: dnLowAngle,
     coverAlt: 'Dhanda Nyoliwala performing on a confetti-covered stage',
-    body: ['Live show content for Dhanda Nyoliwala — stage, crowd and pyro from his shows.'],
-    gallery: [
-      tile(dnPyro, 'Smiling on stage between pyro jets'),
-      tile(dnCrowdWave, 'Waving to a packed arena from the stage'),
-      tile(dnHandUp, 'Hand raised under red light'),
-      tile(dnRedMic, 'Singing in red stage light'),
-      tile(dnRedPurple, 'Performing under red and violet beams'),
-      tile(dnFrontStage, 'Front of stage with the crew behind'),
-      tile(dnCrowdFront, 'Performing over the front row'),
+    sections: [
+      {
+        title: 'Overview',
+        body: [
+          'Live performance coverage of Dhanda Nyoliwala, documenting the artist, stage production and audience through a series of concert photographs.',
+          'The visual approach explored the energy of contemporary Indian hip-hop performances and the relationship between the artist and a highly responsive live audience.',
+        ],
+        media: [tile(dnPyro, 'Smiling on stage between pyro jets')],
+      },
+      {
+        title: 'Visual Approach',
+        body: [
+          'The stage production provided a constantly changing visual environment, with large-format screens, dramatic lighting, pyrotechnics and confetti creating distinct moments throughout the performance.',
+          'The photography moved between close-range portraits, wider stage compositions and audience perspectives, documenting both the scale of the production and the artist’s presence within it.',
+          'Particular attention was given to moments of interaction with the crowd, capturing the collective energy of the venue alongside individual expressions and gestures.',
+        ],
+        media: [
+          tile(dnCrowdWave, 'Waving to a packed arena from the stage'),
+          tile(dnHandUp, 'Hand raised under red light'),
+          tile(dnRedMic, 'Singing in red stage light'),
+          tile(dnRedPurple, 'Performing under red and violet beams'),
+          tile(dnFrontStage, 'Front of stage with the crew behind'),
+          tile(dnCrowdFront, 'Performing over the front row'),
+        ],
+      },
     ],
-    draft: true,
   },
 ];
 

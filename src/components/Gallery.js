@@ -18,13 +18,21 @@ function GalleryMedia({ item }) {
   );
 }
 
-// uniform grid: 3 columns on desktop, 2 on tablet, 1 on phones, all tiles the same size
+// on desktop every tile is a third of the page wide. sets of 1, 2 or 4 use a narrower
+// grid (1, 2 or 2x2 columns) so tiles keep that same size and no row is left half empty
+function gridLayout(count) {
+  if (count === 1) return 'sm:w-1/2 lg:w-1/3 lg:pr-2';
+  if (count === 2 || count === 4) return 'sm:grid-cols-2 lg:w-2/3 lg:pr-1.5';
+  return 'sm:grid-cols-2 lg:grid-cols-3';
+}
+
+// uniform grid: same-size 4:5 tiles; 2 columns on tablet, 1 on phones
 function Gallery({ items = [], title }) {
   if (!items.length) return null;
 
   return (
-    <section className="mt-3" aria-label={`${title} gallery`}>
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <section aria-label={`${title} gallery`}>
+      <ul className={`grid gap-3 ${gridLayout(items.length)}`}>
         {items.map((item) => {
           const key = item.video || item.image.src;
           return (

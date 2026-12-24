@@ -4,7 +4,7 @@ import ListSection from '@/components/ListSection';
 import site from '@/content/site';
 import projects from '@/content/projects';
 import portrait from '@/assets/site/portrait.webp';
-import { formatIndex, getProjectCode } from '@/lib/projects';
+import { formatIndex, getDetail, getProjectCode, getProjectNames } from '@/lib/projects';
 
 export const metadata = {
   title: 'Profile',
@@ -15,14 +15,14 @@ export const metadata = {
 // the case study a client belongs to, if any
 function findProject(client) {
   return projects.find((project) => {
-    return project.client.includes(client) || project.title === client;
+    return getProjectNames(project).some((name) => name.includes(client));
   });
 }
 
 // three columns like the reference: headline + badge | portrait | name + bio, then list sections
 function ProfilePage() {
   const selectedWork = projects.map((project) => {
-    return [project.title, project.discipline, project.year ?? '—'];
+    return [project.title, project.discipline, getDetail(project, 'Year') ?? '—'];
   });
   const capabilities = site.capabilities.map((capability, i) => {
     return [capability, '', formatIndex(i + 1)];

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import projects from '@/content/projects';
 import site from '@/content/site';
 
-const LAYOUTS = ['full', 'half', 'third', 'inset'];
+import { getMedia } from '@/lib/projects';
 
 describe('projects content', () => {
   it('has unique, url-safe slugs', () => {
@@ -17,20 +17,20 @@ describe('projects content', () => {
   it.each(projects.map((project) => [project.slug, project]))(
     '%s has every required field',
     (_slug, project) => {
-      ['title', 'category', 'discipline', 'client', 'coverAlt'].forEach((field) => {
+      ['title', 'category', 'discipline', 'coverAlt'].forEach((field) => {
         expect(project[field], field).toBeTruthy();
       });
       expect(project.cover).toBeTruthy();
-      expect(project.body.length).toBeGreaterThan(0);
+      expect(project.details.length).toBeGreaterThan(0);
+      expect(project.sections.length).toBeGreaterThan(0);
     },
   );
 
   it.each(projects.map((project) => [project.slug, project]))(
-    '%s gallery items have alt text, a valid layout and real media',
+    '%s media items have alt text and real files',
     (_slug, project) => {
-      (project.gallery ?? []).forEach((item) => {
+      getMedia(project).forEach((item) => {
         expect(item.alt, 'alt text').toBeTruthy();
-        if (item.layout) expect(LAYOUTS).toContain(item.layout);
         if (item.video) {
           // each loop ships as webm + mp4 fallback + webp poster
           ['webm', 'mp4', 'webp'].forEach((ext) => {
@@ -39,6 +39,23 @@ describe('projects content', () => {
         } else {
           expect(item.image, 'image').toBeTruthy();
         }
+      });
+    },
+  );
+});
+
+describe('write-ups', () => {
+  it.each(projects.map((project) => [project.slug, project]))(
+    '%s has real copy: no placeholders, no empty details, no placement notes',
+    (_slug, project) => {
+      project.details.forEach((detail) => {
+        expect(detail.value, detail.label).toBeTruthy();
+      });
+      project.sections.forEach((section) => {
+        expect(section.body.length, section.title).toBeGreaterThan(0);
+        section.body.forEach((paragraph) => {
+          expect(paragraph).not.toMatch(/placeholder|\[insert|write-up in progress/i);
+        });
       });
     },
   );
