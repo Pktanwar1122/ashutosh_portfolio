@@ -76,26 +76,25 @@ async function ProjectPage({ params }) {
           })}
         </dl>
 
-        {project.showHero !== false && (
-          <div
-            className="appear relative mt-12 aspect-[4/5] overflow-hidden bg-line/40 sm:aspect-[16/9]"
-            style={{ '--i': 3 }}
-          >
-            <Image
-              src={hero}
-              alt={heroAlt}
-              fill
-              priority
-              sizes="100vw"
-              placeholder="blur"
-              className="object-cover"
-            />
-          </div>
-        )}
-
-        <div className={project.showHero === false ? 'mt-12' : ''}>
-          <Gallery items={project.gallery} title={project.title} />
+        {/* the brand's cover; portrait covers set heroRatio instead of the wide crop */}
+        <div
+          className={`appear relative mt-12 overflow-hidden bg-line/40 ${
+            project.heroRatio ?? 'aspect-[4/5] sm:aspect-[16/9]'
+          }`}
+          style={{ '--i': 3 }}
+        >
+          <Image
+            src={hero}
+            alt={heroAlt}
+            fill
+            priority
+            sizes={project.heroRatio ? '480px' : '100vw'}
+            placeholder="blur"
+            className="object-cover"
+          />
         </div>
+
+        <Gallery items={project.gallery} title={project.title} />
       </article>
 
       <NextProject project={next} code={getProjectCode(next.slug)} />

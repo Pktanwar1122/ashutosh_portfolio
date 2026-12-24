@@ -29,7 +29,7 @@ describe('project helpers', () => {
     expect(getNextProject(last.slug)).toBe(projects[0]);
   });
 
-  it('prefers a project clip for the preview, else its cover', () => {
+  it('gives every project a preview', () => {
     projects.forEach((project) => {
       const preview = getPreview(project);
       expect(preview.video ?? preview.image).toBeTruthy();
@@ -88,5 +88,20 @@ describe('home grid repeats', () => {
     const items = getGridItems();
     expect(new Set(items.map((item) => item.href)).size).toBe(items.length);
     expect(new Set(items.map((item) => item.image)).size).toBe(items.length);
+  });
+});
+
+describe('drive media rule', () => {
+  it('never shows a cover image inside its own gallery', () => {
+    projects.forEach((project) => {
+      const images = (project.gallery ?? []).map((item) => item.image).filter(Boolean);
+      expect(images, project.slug).not.toContain(project.cover);
+    });
+  });
+
+  it('previews every case study with its cover, not a clip', () => {
+    projects.forEach((project) => {
+      expect(getPreview(project)).toEqual({ image: project.cover, alt: project.coverAlt });
+    });
   });
 });

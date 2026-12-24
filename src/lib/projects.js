@@ -27,9 +27,8 @@ export function getProjectCode(slug) {
   return formatCode('N', projects.findIndex((project) => project.slug === slug) + 1);
 }
 
-// what shows beside the cursor on the home index: the project's clip, else its cover
+// what shows beside the cursor on the home index: always the brand's cover
 export function getPreview(project) {
-  if (project.preview?.video) return { video: project.preview.video, alt: project.title };
   return { image: project.cover, alt: project.coverAlt };
 }
 
@@ -41,7 +40,7 @@ export function getClientPreview(client) {
 }
 
 /**
- * rows for the home index: case studies first (linked, previewing their clip or cover),
+ * rows for the home index: case studies first (linked, previewing their cover),
  * then clients without a case study yet (not linked, previewing their logo or a name card).
  */
 export function getIndexRows() {

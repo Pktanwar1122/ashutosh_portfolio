@@ -4,9 +4,12 @@
  * videos live in public/media/<slug>/ as <name>.webm + <name>.mp4 (fallback) + <name>.webp (poster),
  * and are referenced by their path without an extension.
  * the slug becomes the url: /work/<slug>/
- * `preview` is the clip shown beside the cursor on the home index; it falls back to the cover.
+ * media rule (matches the Drive): each brand folder has Cover, Creatives and Videos.
+ *   cover   — an image from Cover. it is the brand's only picture outside its own page
+ *             (home index preview, stills grid, page hero, share card).
+ *   gallery — only files from Creatives and Videos. never put a Cover image here.
  * role, scope and year are optional: leave them out until they're confirmed and the page hides them.
- * set `showHero: false` when the cover is portrait and would crop badly as a wide hero.
+ * set `heroRatio` (tailwind classes) when the cover is portrait and would crop badly as a wide hero.
  *
  * @typedef {import('next/image').StaticImageData} Img
  * @typedef {{
@@ -20,9 +23,8 @@
  * @typedef {{
  *   slug: string, title: string, category: string, discipline: string, client: string, role?: string,
  *   scope?: string, year?: string, cover: Img, coverAlt: string, hero?: Img, heroAlt?: string,
- *   showHero?: boolean,
  *   body: string[], stat?: { from: string, to: string, label: string },
- *   preview?: { video: string },
+ *   heroRatio?: string,
  *   gallery?: GalleryItem[], draft?: boolean
  * }} Project
  */
@@ -74,20 +76,16 @@ import ndmSorry from '@/assets/projects/new-delhi-marathon/were-sorry.webp';
 import ndmOneDayLeft from '@/assets/projects/new-delhi-marathon/one-day-left.webp';
 import ndmEndingToday from '@/assets/projects/new-delhi-marathon/ending-today.webp';
 import ndm24Hours from '@/assets/projects/new-delhi-marathon/24-hours.webp';
+import ndmFeed1 from '@/assets/projects/new-delhi-marathon/feed-1.webp';
+import ndmFeed2 from '@/assets/projects/new-delhi-marathon/feed-2.webp';
+import ndmFeed3 from '@/assets/projects/new-delhi-marathon/feed-3.webp';
 // l'étape mysuru
 import ltPeloton from '@/assets/projects/letape-mysuru/peloton.webp';
-import ltRiverRide from '@/assets/projects/letape-mysuru/river-ride.webp';
-import ltFinishFist from '@/assets/projects/letape-mysuru/finish-fist.webp';
-import ltRider from '@/assets/projects/letape-mysuru/rider-1220.webp';
-import ltGoldenPass from '@/assets/projects/letape-mysuru/golden-pass.webp';
-import ltSkodaRider from '@/assets/projects/letape-mysuru/skoda-rider.webp';
 import ltAdventure from '@/assets/projects/letape-mysuru/ride-into-adventure.webp';
 import ltLockIn from '@/assets/projects/letape-mysuru/lock-in.webp';
 import ltRaceDay from '@/assets/projects/letape-mysuru/race-day.webp';
 // appu g
 import agTitle from '@/assets/projects/appu-g/title.webp';
-import agMural from '@/assets/projects/appu-g/mural.webp';
-import agStory from '@/assets/projects/appu-g/story-panels.webp';
 import agCreative1 from '@/assets/projects/appu-g/creative-1.webp';
 import agCreative2 from '@/assets/projects/appu-g/creative-2.webp';
 import agCreative3 from '@/assets/projects/appu-g/creative-3.webp';
@@ -97,20 +95,15 @@ import mmRanAgain from '@/assets/projects/main-mission/we-ran-again.webp';
 import mmRunHard from '@/assets/projects/main-mission/run-hard.webp';
 // kailash kher
 import kkSpotlight from '@/assets/projects/kailash-kher/spotlight.webp';
-import kkCloseUp from '@/assets/projects/kailash-kher/close-up.webp';
-import kkStageRays from '@/assets/projects/kailash-kher/stage-rays.webp';
 // dhanda nyoliwala
 import dnLowAngle from '@/assets/projects/dhanda-nyoliwala/cover-low-angle.webp';
-import dnStage from '@/assets/projects/dhanda-nyoliwala/cover-stage.webp';
-import dnRed from '@/assets/projects/dhanda-nyoliwala/cover-red.webp';
-import dnConfetti from '@/assets/projects/dhanda-nyoliwala/cover-confetti.webp';
-import dnConfettiBack from '@/assets/projects/dhanda-nyoliwala/cover-confetti-back.webp';
 import dnCrowdWave from '@/assets/projects/dhanda-nyoliwala/crowd-wave.webp';
 import dnPyro from '@/assets/projects/dhanda-nyoliwala/pyro.webp';
 import dnRedMic from '@/assets/projects/dhanda-nyoliwala/red-mic.webp';
 import dnHandUp from '@/assets/projects/dhanda-nyoliwala/hand-up.webp';
 import dnRedPurple from '@/assets/projects/dhanda-nyoliwala/red-purple.webp';
 import dnFrontStage from '@/assets/projects/dhanda-nyoliwala/front-stage.webp';
+import dnCrowdFront from '@/assets/projects/dhanda-nyoliwala/crowd-front.webp';
 
 // gallery helpers: a looping vertical clip, and an image tile (4:5 poster by default)
 function clip(path, alt, caption) {
@@ -144,11 +137,6 @@ const projects = [
     ],
     gallery: [
       {
-        image: mhmFinisher,
-        alt: 'Finisher celebrating with arms outstretched and medal',
-        caption: 'Race day',
-      },
-      {
         image: mhmTwoDays,
         alt: 'Two days to go countdown creative at the Gateway of India',
         layout: 'third',
@@ -178,7 +166,6 @@ const projects = [
     year: '2026–2027',
     cover: ndmStartLine,
     coverAlt: 'Runners streaming through the Cognizant New Delhi Marathon start arch at night',
-    preview: { video: '/media/new-delhi-marathon/reel' },
     body: [
       'Campaign and social work for the Cognizant New Delhi Marathon — registration pushes, countdowns, community posts and race content for the capital’s marathon.',
     ],
@@ -188,13 +175,18 @@ const projects = [
       tile(ndmBestTrack, 'The best track to your next PB'),
       clip('/media/new-delhi-marathon/reel', 'Race-day reel', 'Reels'),
       clip('/media/new-delhi-marathon/jersey-reveal', 'Race jersey reveal'),
-      tile(ndmStartLine, 'Start line under the arch at night', 'third', 'aspect-[9/16]'),
+      clip('/media/new-delhi-marathon/jersey-reveal-2026', 'CNDM 2026 jersey reveal'),
+      clip('/media/new-delhi-marathon/registration', 'Registration film'),
+      clip('/media/new-delhi-marathon/asics-ad', 'ASICS partner ad'),
       tile(ndmReceipt, 'Receipt creative — 37 early mornings, 0 excuses'),
       tile(ndmLessons, 'Lessons running has taught us — Teacher’s Day edition'),
       tile(ndmSorry, 'We’re sorry — we’ve got a spot waiting for you'),
       tile(ndm24Hours, '24 hours to go — race category pricing'),
       tile(ndmOneDayLeft, 'Registration offer ends tomorrow countdown'),
       tile(ndmEndingToday, 'Offer status — ending today'),
+      tile(ndmFeed1, 'Instagram feed — registration and race-day posts', 'full', 'aspect-[3/2]'),
+      tile(ndmFeed2, 'Instagram feed — countdowns and reels', 'full', 'aspect-[3/2]'),
+      tile(ndmFeed3, 'Instagram feed — offer and finish-line posts', 'full', 'aspect-[3/2]'),
     ],
     draft: true,
   },
@@ -209,7 +201,6 @@ const projects = [
     year: '2025–2026',
     cover: wtfCover,
     coverAlt: 'Upcycled textile installation at Weave the Future',
-    preview: { video: '/media/weave-the-future/key-visual' },
     body: [
       'Weave the Future is a Ministry of Textiles initiative on sustainable and upcycled textiles. The work spans the campaign identity, social content, reels and communication for the events at the National Crafts Museum, New Delhi.',
       'Placeholder — add the brief, the idea, what was made and the results.',
@@ -279,25 +270,6 @@ const projects = [
       'Campaign creatives and race-day content for L’Étape Mysuru by Tour de France, presented by Skoda — from registration posts to the riders on the road.',
     ],
     gallery: [
-      {
-        image: ltRiverRide,
-        alt: 'Cyclist riding past the river and paddy fields',
-        caption: 'Race day',
-      },
-      tile(ltFinishFist, 'Rider raising a fist at the finish', 'third', 'aspect-[2/3]'),
-      tile(ltRider, 'Rider 1220 leading a group', 'third', 'aspect-[2/3]'),
-      tile(
-        ltGoldenPass,
-        'Winner holding the L’Étape Championship golden pass',
-        'third',
-        'aspect-[2/3]',
-      ),
-      {
-        image: ltSkodaRider,
-        alt: 'Rider in a Skoda jersey waving at the start',
-        layout: 'full',
-        ratio: 'aspect-[3/2]',
-      },
       tile(ltAdventure, 'Ride into adventure campaign poster'),
       tile(ltLockIn, '2 days to lock in your ride creative'),
       tile(ltRaceDay, 'Race day is almost here creative'),
@@ -313,17 +285,16 @@ const projects = [
     role: 'Creative Director',
     scope: 'Logo, identity system, menus, signage, packaging',
     year: '2024',
-    // centred logo crops well to the portrait cards on /works
-    cover: sbStacked,
-    coverAlt: 'Stacked Seven Burgers logo above a restaurant storefront',
+    cover: sbLogo,
+    coverAlt: 'Seven Burgers wordmark over a burger being handed across a counter',
     body: [
       'A brand identity for Seven Burgers — a stencil-cut wordmark with a burger mark, a blue, cream and yellow palette, line patterns, and the system carried across signage, interiors, menus and packaging.',
       'Placeholder — add the brief, the idea and the outcome.',
     ],
     gallery: [
       {
-        image: sbLogo,
-        alt: 'Seven Burgers wordmark over a burger being handed across a counter',
+        image: sbStacked,
+        alt: 'Stacked Seven Burgers logo above a restaurant storefront',
         caption: 'Identity',
       },
       {
@@ -372,8 +343,8 @@ const projects = [
     role: 'Creative Director',
     scope: 'Social content, festive campaigns, food styling & photography direction',
     year: '2024–2026',
-    cover: cnKebab,
-    coverAlt: 'Veg kebab platter with CurryNama packaging on a green tiled table',
+    cover: cnDiwaliRed,
+    coverAlt: 'Festive table with CurryNama boxes and jars on red',
     body: [
       'Social and festive campaign content for CurryNama by Seven Seas — art-directed food photography that puts the packaging and the dishes on the same table.',
       'Placeholder — add the brief, the idea and the results.',
@@ -410,8 +381,8 @@ const projects = [
         ratio: 'aspect-square',
       },
       {
-        image: cnDiwaliRed,
-        alt: 'Festive table with CurryNama boxes on red',
+        image: cnKebab,
+        alt: 'Veg kebab platter with CurryNama packaging on a green tiled table',
         layout: 'third',
         ratio: 'aspect-square',
       },
@@ -442,18 +413,6 @@ const projects = [
       'Brand storytelling for Appu G, a jewellery house from West Bengal established in 1989 — an illustrated world of palaces, palms and Bengali craft built across social creatives.',
     ],
     gallery: [
-      {
-        image: agMural,
-        alt: 'Illustrated mural — Crafted by Tradition, Adornment of Grace, Divine Origins',
-        layout: 'full',
-        ratio: 'aspect-[3/1]',
-      },
-      {
-        image: agStory,
-        alt: 'Story panels — a message from the past, Adornment, and Appu G’s Bengal roots',
-        layout: 'full',
-        ratio: 'aspect-[3/2]',
-      },
       tile(agCreative1, 'Appu G social creative', 'third', 'aspect-[9/16]'),
       tile(agCreative2, 'Appu G social creative', 'third', 'aspect-[9/16]'),
       tile(agCreative3, 'Appu G social creative', 'third', 'aspect-[9/16]'),
@@ -471,7 +430,6 @@ const projects = [
       'Content pillars, creative direction, strategy & design, video editing, copywriting, monthly calendar, campaign ideation, execution',
     cover: mmRunners,
     coverAlt: 'Main Mission runners laughing together on the road after a run',
-    preview: { video: '/media/main-mission/cult-run-club' },
     body: [
       'Content for Main Mission, a community run club — weekly runs, partner activations and the reels that keep the community showing up.',
     ],
@@ -493,14 +451,11 @@ const projects = [
     client: 'Kailash Kher',
     cover: kkSpotlight,
     coverAlt: 'Kailash Kher singing under a spotlight',
-    // all stills are vertical, so the gallery carries the page instead of a wide hero
-    showHero: false,
+    // portrait cover: show the hero at a portrait ratio instead of a wide crop
+    heroRatio: 'aspect-[9/16] max-w-[480px]',
     body: ['Live show content for Kailash Kher.'],
-    gallery: [
-      tile(kkSpotlight, 'Kailash Kher singing under a spotlight', 'third', 'aspect-[9/16]'),
-      tile(kkCloseUp, 'Kailash Kher close-up on stage', 'third', 'aspect-[9/16]'),
-      tile(kkStageRays, 'Kailash Kher performing against light rays', 'third', 'aspect-[9/16]'),
-    ],
+    // nothing in Creatives or Videos yet
+    gallery: [],
     draft: true,
   },
   {
@@ -513,16 +468,13 @@ const projects = [
     coverAlt: 'Dhanda Nyoliwala performing on a confetti-covered stage',
     body: ['Live show content for Dhanda Nyoliwala — stage, crowd and pyro from his shows.'],
     gallery: [
-      tile(dnStage, 'Performing in front of the stage screens', 'half', 'aspect-[3/2]'),
-      tile(dnRed, 'Crowd lit red with phones up', 'half', 'aspect-[3/2]'),
       tile(dnPyro, 'Smiling on stage between pyro jets', 'third', 'aspect-square'),
       tile(dnCrowdWave, 'Waving to a packed arena from the stage', 'third', 'aspect-square'),
       tile(dnHandUp, 'Hand raised under red light', 'third', 'aspect-square'),
-      tile(dnConfetti, 'Singing through falling confetti', 'half', 'aspect-[3/2]'),
-      tile(dnConfettiBack, 'Pointing to the crowd as confetti falls', 'half', 'aspect-[3/2]'),
       tile(dnRedMic, 'Singing in red stage light', 'third', 'aspect-square'),
       tile(dnRedPurple, 'Performing under red and violet beams', 'third', 'aspect-square'),
       tile(dnFrontStage, 'Front of stage with the crew behind', 'third', 'aspect-square'),
+      tile(dnCrowdFront, 'Performing over the front row', 'third', 'aspect-square'),
     ],
     draft: true,
   },
