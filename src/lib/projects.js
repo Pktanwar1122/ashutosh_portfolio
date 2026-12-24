@@ -74,12 +74,14 @@ export function getIndexRows() {
 }
 
 // tiles for the home grid: each project's cover plus its first gallery image
-export function getGridItems(perProject = 2) {
+// one tile per project by default so the grid never repeats a project
+export function getGridItems(perProject = 1) {
   return projects.flatMap((project) => {
     const images = [
       { image: project.cover, alt: project.coverAlt, subtitle: project.discipline },
       ...(project.gallery ?? [])
-        .filter((item) => item.image)
+        // skip the cover if it also opens the gallery
+        .filter((item) => item.image && item.image !== project.cover)
         .map((item) => {
           return { image: item.image, alt: item.alt, subtitle: item.caption ?? item.alt };
         }),

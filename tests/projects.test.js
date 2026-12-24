@@ -82,3 +82,11 @@ describe('client previews', () => {
     expect(getClientPreview('Cognizant')).toEqual({ text: 'Cognizant' });
   });
 });
+
+describe('home grid repeats', () => {
+  it('shows each project once and never the same image twice', () => {
+    const items = getGridItems();
+    expect(new Set(items.map((item) => item.href)).size).toBe(items.length);
+    expect(new Set(items.map((item) => item.image)).size).toBe(items.length);
+  });
+});
