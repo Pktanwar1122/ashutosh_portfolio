@@ -1,45 +1,41 @@
 import Image from 'next/image';
 import VideoLoop from './VideoLoop';
 
-// vertical clips keep a fixed 9:16 frame; images use their own size, so nothing is cropped
+// every tile is the same 4:5 frame; media fills it (object-cover) so rows always line up
 function GalleryMedia({ item }) {
   if (item.video) {
-    return (
-      <div className="relative aspect-[9/16] overflow-hidden bg-line/40">
-        <VideoLoop src={item.video} label={item.alt} />
-      </div>
-    );
+    return <VideoLoop src={item.video} label={item.alt} />;
   }
   return (
     <Image
       src={item.image}
       alt={item.alt}
+      fill
       sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
       placeholder="blur"
-      className="h-auto w-full bg-line/40"
+      className="object-cover"
     />
   );
 }
 
-// masonry grid: equal-width columns, every item at its natural shape, no gaps or orphans
+// uniform grid: 3 columns on desktop, 2 on tablet, 1 on phones, all tiles the same size
 function Gallery({ items = [], title }) {
   if (!items.length) return null;
 
   return (
     <section className="mt-3" aria-label={`${title} gallery`}>
-      <div className="columns-1 gap-3 sm:columns-2 lg:columns-3">
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item) => {
           const key = item.video || item.image.src;
           return (
-            <figure key={key} className="mb-3 break-inside-avoid" data-reveal="image">
-              <GalleryMedia item={item} />
-              {item.caption && (
-                <figcaption className="mt-2 text-[12px] text-mute">{item.caption}</figcaption>
-              )}
-            </figure>
+            <li key={key} data-reveal="image">
+              <div className="relative aspect-[4/5] overflow-hidden bg-line/40">
+                <GalleryMedia item={item} />
+              </div>
+            </li>
           );
         })}
-      </div>
+      </ul>
     </section>
   );
 }

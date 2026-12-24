@@ -16,7 +16,6 @@
  *   image?: Img,
  *   video?: string,
  *   alt: string,
- *   caption?: string,
  * }} GalleryItem
  * @typedef {{
  *   slug: string, title: string, category: string, discipline: string, client: string, role?: string,
@@ -103,9 +102,9 @@ import dnRedPurple from '@/assets/projects/dhanda-nyoliwala/red-purple.webp';
 import dnFrontStage from '@/assets/projects/dhanda-nyoliwala/front-stage.webp';
 import dnCrowdFront from '@/assets/projects/dhanda-nyoliwala/crowd-front.webp';
 
-// gallery helpers: a looping vertical clip, and an image (shown at its own shape, never cropped)
-function clip(path, alt, caption) {
-  return { video: path, alt, caption };
+// gallery helpers: a looping clip and an image; both fill the same 4:5 gallery tile
+function clip(path, alt) {
+  return { video: path, alt };
 }
 
 function tile(image, alt) {
@@ -165,7 +164,7 @@ const projects = [
       tile(ndmDearDelhi, 'Dear Delhi — we’re bringing the country, you bring your story'),
       tile(ndmGameOn, 'Game on — pixel-art Delhi skyline sign-up creative'),
       tile(ndmBestTrack, 'The best track to your next PB'),
-      clip('/media/new-delhi-marathon/reel', 'Race-day reel', 'Reels'),
+      clip('/media/new-delhi-marathon/reel', 'Race-day reel'),
       clip('/media/new-delhi-marathon/jersey-reveal', 'Race jersey reveal'),
       clip('/media/new-delhi-marathon/jersey-reveal-2026', 'CNDM 2026 jersey reveal'),
       clip('/media/new-delhi-marathon/registration', 'Registration film'),
@@ -228,7 +227,6 @@ const projects = [
         image: wtfConversation,
         alt: 'Designer in conversation with visitors at the event',
         ratio: 'aspect-square',
-        caption: 'On ground',
       },
       {
         image: wtfTextiles,
@@ -275,7 +273,6 @@ const projects = [
       {
         image: sbStacked,
         alt: 'Stacked Seven Burgers logo above a restaurant storefront',
-        caption: 'Identity',
       },
       {
         image: sbStorefront,
@@ -285,17 +282,16 @@ const projects = [
         image: sbCups,
         alt: 'Branded paper cups in blue, white and yellow',
       },
-      { image: sbInterior, alt: 'Restaurant interior with Seven Burgers sign', caption: 'Space' },
+      { image: sbInterior, alt: 'Restaurant interior with Seven Burgers sign' },
       {
         image: sbReception,
         alt: 'Reception sign and a cheeseburger',
       },
-      { image: sbMenusFlat, alt: 'Desserts, drinks and food menus', caption: 'Menus' },
+      { image: sbMenusFlat, alt: 'Desserts, drinks and food menus' },
       { image: sbMenusAngled, alt: 'Angled view of menu cards' },
       {
         image: sbPatternsFolded,
         alt: 'Folded sheets with blue line patterns',
-        caption: 'Pattern system',
       },
       {
         image: sbPatternsSheets,
@@ -399,7 +395,7 @@ const projects = [
       tile(mmRanAgain, 'Life update: we ran again — Main Mission group photo'),
       tile(mmRunHard, 'Run hard, chill harder — Starbucks x Dineout x Main Mission'),
       clip('/media/main-mission/services', 'Services covered on the account'),
-      clip('/media/main-mission/cult-run-club', 'Cult run club reel', 'Reels'),
+      clip('/media/main-mission/cult-run-club', 'Cult run club reel'),
       clip('/media/main-mission/hyrox', 'Hyrox athlete reel'),
       clip('/media/main-mission/wellbeing-nutrition', 'Wellbeing Nutrition partner reel'),
     ],
