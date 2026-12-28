@@ -37,7 +37,7 @@
   "/media/main-mission/services": {
     "width": 720,
     "height": 900,
-    "audio": true
+    "audio": false
   },
   "/media/main-mission/wellbeing-nutrition": {
     "width": 720,

@@ -9,7 +9,8 @@ const SOUND_EVENT = 'videoloop:sound';
 /**
  * a gallery video: autoplays muted while on screen, pauses off screen, and has a sound toggle.
  * nothing downloads until it first plays (preload none), so a page of clips loads one at a time.
- * `src` is the path without extension: webm first (smaller), mp4 for safari / ios.
+ * `src` is the path without extension. mp4 (h.264 + aac) comes first: some browsers play the
+ * webm's picture but not its opus sound, so a webm-first order left those clips silent.
  */
 function VideoLoop({ src, label, audio = true }) {
   const videoRef = useRef(null);
@@ -77,8 +78,8 @@ function VideoLoop({ src, label, audio = true }) {
         preload="none"
         className="absolute inset-0 h-full w-full object-cover"
       >
-        <source src={withBase(`${src}.webm`)} type="video/webm" />
         <source src={withBase(`${src}.mp4`)} type="video/mp4" />
+        <source src={withBase(`${src}.webm`)} type="video/webm" />
       </video>
       {audio && (
         <button
