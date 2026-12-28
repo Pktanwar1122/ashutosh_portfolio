@@ -62,7 +62,7 @@ function ContactPage() {
             alt={`Portrait of ${site.name}`}
             placeholder="blur"
             sizes="(min-width: 768px) 260px, 60vw"
-            className="h-auto w-full max-w-[260px]"
+            className="h-auto w-full max-w-[260px] grayscale transition-[filter] duration-700 ease-(--ease-out-expo) hover:grayscale-0"
           />
           <p className="mt-4 max-w-[260px] text-[14px] font-semibold">{site.contact.note}</p>
         </aside>

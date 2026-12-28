@@ -36,7 +36,7 @@ function ProfilePage() {
             priority
             placeholder="blur"
             sizes="(min-width: 1024px) 500px, 100vw"
-            className="h-auto w-full"
+            className="h-auto w-full grayscale transition-[filter] duration-700 ease-(--ease-out-expo) hover:grayscale-0"
           />
         </div>
 
