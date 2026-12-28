@@ -7,6 +7,10 @@ import Footer from '@/components/Footer';
 import Headline from '@/components/Headline';
 import ProjectIndex from '@/components/ProjectIndex';
 import RollingText from '@/components/RollingText';
+import Gallery from '@/components/Gallery';
+import Stats from '@/components/Stats';
+import VideoLoop from '@/components/VideoLoop';
+import projects from '@/content/projects';
 import site from '@/content/site';
 import { getIndexRows } from '@/lib/projects';
 
@@ -17,9 +21,21 @@ function mockPointer(fine) {
   });
 }
 
+// jsdom has no IntersectionObserver either; a stub that never fires is enough here
+class IntersectionObserverStub {
+  observe() {}
+  disconnect() {}
+}
+
 afterEach(() => {
   delete window.matchMedia;
+  delete window.IntersectionObserver;
 });
+
+function mockBrowser() {
+  window.matchMedia = vi.fn((query) => ({ matches: false, media: query }));
+  window.IntersectionObserver = IntersectionObserverStub;
+}
 
 describe('RollingText', () => {
   it('reads as one word to assistive tech, with the letters hidden', () => {
@@ -62,12 +78,14 @@ describe('Headline', () => {
 describe('Footer', () => {
   it('links to email and every social profile', () => {
     render(<Footer />);
-    expect(screen.getByRole('link', { name: 'Email' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /^Email/ })).toHaveAttribute(
       'href',
       `mailto:${site.email}`,
     );
     site.socials.forEach((social) => {
-      expect(screen.getByRole('link', { name: social.label })).toHaveAttribute('href', social.href);
+      const link = screen.getByRole('link', { name: new RegExp(`^${social.label}`) });
+      expect(link).toHaveAttribute('href', social.href);
+      expect(link).toHaveAttribute('target', '_blank');
     });
   });
 });
@@ -75,11 +93,11 @@ describe('Footer', () => {
 describe('ProjectIndex', () => {
   const rows = getIndexRows();
 
-  it('links each case study and lists other clients as plain rows', () => {
+  it('links every case study', () => {
     render(<ProjectIndex rows={rows} />);
     const list = screen.getByRole('list', { name: 'Projects' });
     expect(within(list).getAllByRole('listitem')).toHaveLength(rows.length);
-    expect(within(list).getAllByRole('link')).toHaveLength(rows.filter((row) => row.href).length);
+    expect(within(list).getAllByRole('link')).toHaveLength(rows.length);
   });
 
   it('shows the preview on a mouse hover and hides it when the pointer leaves', () => {
@@ -100,5 +118,65 @@ describe('ProjectIndex', () => {
     const { container } = render(<ProjectIndex rows={rows} />);
     fireEvent.pointerEnter(screen.getByRole('link', { name: /Weave the Future/ }));
     expect(container.querySelector('[aria-hidden="true"].fixed > div')).toHaveClass('opacity-0');
+  });
+});
+
+describe('Gallery', () => {
+  const project = projects.find((item) => item.slug === 'seven-burgers');
+
+  it('renders every row and opens photos in a lightbox that arrows step through', () => {
+    mockBrowser();
+    render(<Gallery title={project.title} rows={project.gallery} />);
+    const photos = project.gallery.flat();
+
+    fireEvent.click(screen.getByRole('button', { name: `Enlarge: ${photos[0].alt}` }));
+    const dialog = screen.getByRole('dialog', { name: photos[0].alt });
+    expect(within(dialog).getByText(`1 / ${photos.length}`)).toBeInTheDocument();
+    expect(within(dialog).getByRole('button', { name: 'Close' })).toHaveFocus();
+
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    expect(screen.getByRole('dialog', { name: photos[1].alt })).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: 'ArrowLeft' });
+    fireEvent.keyDown(window, { key: 'ArrowLeft' });
+    expect(screen.getByRole('dialog', { name: photos[photos.length - 1].alt })).toBeInTheDocument();
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+});
+
+describe('VideoLoop', () => {
+  it('starts muted and toggles sound with a pressed button', () => {
+    mockBrowser();
+    window.HTMLMediaElement.prototype.play = vi.fn(() => Promise.resolve());
+    const { container } = render(<VideoLoop src="/media/test/clip" label="Test clip" />);
+    const video = container.querySelector('video');
+    expect(video.muted).toBe(true);
+    expect(video).toHaveAttribute('preload', 'none');
+
+    const button = screen.getByRole('button', { name: 'Turn sound on: Test clip' });
+    expect(button).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(button);
+    expect(video.muted).toBe(false);
+    expect(screen.getByRole('button', { name: 'Turn sound off: Test clip' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+  });
+
+  it('has no sound button for silent clips', () => {
+    mockBrowser();
+    render(<VideoLoop src="/media/test/clip" label="Silent clip" audio={false} />);
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  });
+});
+
+describe('Stats', () => {
+  it('shows each figure with its label and highlights the last', () => {
+    const stats = projects.find((item) => item.slug === 'weave-the-future').stats;
+    render(<Stats items={stats} />);
+    stats.forEach((stat) => expect(screen.getByText(stat.label)).toBeInTheDocument());
+    expect(screen.getByText('2.8M+')).toHaveClass('highlight');
+    expect(screen.getByText('2M+')).not.toHaveClass('highlight');
   });
 });

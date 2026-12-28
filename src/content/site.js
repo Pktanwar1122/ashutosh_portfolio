@@ -1,20 +1,20 @@
 /**
  * site-wide content and settings.
- * edit this file to change contact details, intro copy, clients and seo defaults.
+ * edit this file to change contact details, page copy, clients and seo defaults.
+ * copy is supplied by ashutosh: keep it word for word.
  */
 
 const site = {
   name: 'Ashutosh Kumar',
   // wordmark in the header
-  shortName: 'Ashutosh Kumar®',
+  shortName: 'Ashutosh Kumar',
   role: 'Creative Director',
+  designation: 'Creative Director & Art Director',
   location: 'New Delhi, India',
   // city shown in the header, beside the utc offset badge
   city: 'New Delhi',
   timeZone: 'Asia/Kolkata',
-  utcOffset: '+IST’5:30',
-  established: 2019,
-  workYears: '2019 — 2026',
+  utcOffset: 'IST +5:30',
 
   // production url for canonical links, og tags and sitemap.
   // set NEXT_PUBLIC_SITE_URL for a custom domain; on vercel it falls back to the project's domain
@@ -24,76 +24,87 @@ const site = {
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : 'http://localhost:3000'),
 
-  // todo: replace with real details before launch
   email: 'hello@ashutoshkumar.com',
+  // todo: swap in ashutosh's personal profile urls once supplied
   socials: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
     { label: 'Instagram', href: 'https://www.instagram.com/' },
   ],
-  // todo: put the pdf in public/ and set e.g. '/ashutosh-kumar-resume.pdf'
+  // todo: put the pdf in public/ and set e.g. '/ashutosh-kumar-resume.pdf'; the button shows once set
   resumeUrl: '',
 
   seo: {
-    title: 'Ashutosh Kumar — Creative Director',
+    title: 'Ashutosh Kumar | Creative Director & Art Director',
     description:
-      'Ashutosh Kumar is a Creative Director based in New Delhi, working across brands, campaigns and culture for Indian and international markets.',
+      'Creative Director and Art Director based in New Delhi, specialising in brand strategy, integrated marketing campaigns, advertising and AI-enabled creative direction.',
+    profile: {
+      title: 'About Ashutosh Kumar | Creative Director & Founder of Shift M',
+      description:
+        'Explore Ashutosh Kumar’s experience in creative leadership, marketing, branding, generative AI, creative technology and digital strategy.',
+    },
+    contact: {
+      title: 'Contact Ashutosh Kumar | Creative Direction & Marketing',
+      description:
+        'Connect with Ashutosh Kumar for creative leadership opportunities, international collaborations, brand development and marketing projects.',
+    },
   },
-
-  intro:
-    'Working across brands, campaigns and culture, with experience leading creative teams and developing work for Indian and international markets.',
 
   // big page headlines, one string per line. wrap a word in *stars* to highlight it
   headlines: {
-    home: ['Directing', 'Brands,', 'Campaigns', '& *Culture*', 'Story by Story.'],
-    profile: ['Hi, The Mind', 'Behind The', '*Campaigns*', 'You Remember.'],
-    contact: ['Got a Brief?', 'Let’s Make It', '*Worth* Remembering.'],
+    home: ['Directing', 'Brands,', 'Campaigns', '& *Culture*.'],
+    profile: ['From Behind', 'the Camera to', 'Leading the', '*Creative* Process.'],
+    contact: ['What Are You', 'Working On', '*Next?*'],
   },
 
-  // short line under the footer links
+  // smaller line under the home headline
+  intro:
+    'A Creative Director based in New Delhi, working at the intersection of brand strategy, advertising, marketing and emerging AI technologies.',
+
   footerNote:
-    'Ashutosh Kumar is a creative director based in New Delhi, working across brands, campaigns and culture for Indian and international markets since 2019.',
+    'Ashutosh Kumar is a Creative Director and Art Director based in New Delhi, working across branding, marketing, advertising and emerging creative technologies.',
 
-  // contact page
   contact: {
-    note: 'Open to brand, campaign and creative direction projects in India and abroad.',
-    services: ['Creative direction', 'Campaigns', 'Brand identity', 'Social & content'],
+    note: 'I’m open to creative leadership opportunities, brand development, marketing and collaborative projects with businesses and creative teams across India and internationally.',
+    availability: 'Full-time opportunities & selected projects',
+    arrangements: 'Remote, Hybrid & On-site',
   },
 
-  clients: [
-    'NEB Sports',
-    'Ministry of Textiles',
-    'Seven Burgers',
-    'CurryNama',
-    'Cognizant',
-    '21 Savage',
-    'Weave the Future',
-    'L’Étape',
-    'Appu G',
-    'Main Mission',
-    'Kailash Kher',
-    'Dhanda Nyoliwala',
+  bio: [
+    'I’m a Creative Director based in New Delhi, working across branding, advertising, marketing and creative technology.',
+    'My journey began with photography in 2019 and evolved into design, art direction and marketing. Since then, I’ve led teams of up to 20 people, worked with businesses across India, the United States and Australia, and founded Shift M, an independent creative and marketing agency.',
+    'My approach draws from visual culture, consumer psychology, business and the way people interact with brands.',
+    'Today, I combine that experience with generative AI, automation and emerging development tools to experiment, prototype and independently bring ideas to life. Creative judgement, research and a personal sense of aesthetics remain central to how I approach the work.',
   ],
-
-  // hover images for clients without a case study, keyed by the name in `clients`.
-  // import a .webp from src/assets/clients/ and add it, e.g. Cognizant: cognizantImage
-  // until then the home index shows a name card for them
-  clientMedia: {},
 
   capabilities: [
-    'Creative direction',
-    'Campaign strategy',
-    'Brand development',
-    'Art direction',
-    'Content strategy',
-    'Digital & social',
-    'Outdoor & OOH',
-    'Photography & production',
+    'Creative Direction',
+    'Art Direction',
+    'Brand Strategy & Development',
+    'Marketing & Growth Strategy',
+    'Integrated Campaign Development',
+    'AI-Enabled Creative Direction',
+    'Creative Technology & Prototyping',
+    'Consumer Research & Insights',
+    'Content & Social Media Strategy',
+    'Creative Team Leadership',
+    'Photography & Film Direction',
+    'Digital Experiences & Web Direction',
   ],
 
-  // todo: replace with ashutosh's real bio
-  bio: [
-    'I’m Ashutosh, a Creative Director based in New Delhi. Since 2019 I’ve worked across brands, campaigns and culture — leading creative teams and building work for Indian and international markets.',
-    'Placeholder — replace with the full bio: background, teams led, notable work, and what he’s focused on now.',
+  // profile list; each client links to the case study with this slug
+  clients: [
+    { name: 'NEB Sports', slug: 'new-delhi-marathon' },
+    { name: 'Ministry of Textiles, Government of India', slug: 'weave-the-future' },
+    { name: 'Cognizant New Delhi Marathon', slug: 'new-delhi-marathon' },
+    { name: 'Weave the Future', slug: 'weave-the-future' },
+    { name: 'Seven Burgers', slug: 'seven-burgers' },
+    { name: 'Main Mission', slug: 'main-mission' },
+    { name: 'CurryNama by Seven Seas', slug: 'currynama' },
+    { name: 'L’Étape Mysuru by Tour de France', slug: 'letape-mysuru' },
+    { name: 'Appu G', slug: 'appu-g' },
+    { name: 'Mumbai Half Marathon', slug: 'mumbai-half-marathon' },
+    { name: 'Kailash Kher', slug: 'kailash-kher' },
+    { name: 'Dhanda Nyoliwala', slug: 'dhanda-nyoliwala' },
   ],
 
   // header links

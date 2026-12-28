@@ -118,3 +118,8 @@ CI (`.github/workflows/ci.yml`) runs lint, format check, tests and a build on ev
 - [ ] Write-ups for every project with `draft: true`
 - [ ] Replace placeholder images with final media
 - [ ] Set `NEXT_PUBLIC_SITE_URL`
+
+## Media scripts
+
+- `python3 -I scripts/encode.py` — encodes project videos (webm + mp4 with audio, plus a webp poster) into `public/media/` and writes `src/content/videos.json`. Add `--posters` to redo only the posters. Source clips live outside the repo (see `SRC` in the script).
+- `python3 -I scripts/og.py` — makes the 1200×630 share images in `public/og/` from each project cover, plus the home card. Re-run after changing a cover.

@@ -2,30 +2,37 @@ import Headline from '@/components/Headline';
 import InfoRows from '@/components/InfoRows';
 import LocalTime from '@/components/LocalTime';
 import site from '@/content/site';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Contact',
-  description: `Get in touch with ${site.name} for creative direction, campaigns and brand work.`,
-  alternates: { canonical: '/contact/' },
-};
+export const metadata = pageMetadata({
+  title: site.seo.contact.title,
+  description: site.seo.contact.description,
+  path: '/contact/',
+});
+
+const linkClass = 'link-hover text-fg underline underline-offset-4';
 
 function ContactPage() {
   const details = [
+    {
+      label: 'Email',
+      value: (
+        <a href={`mailto:${site.email}`} className={linkClass}>
+          {site.email}
+        </a>
+      ),
+    },
     { label: 'Based in', value: site.location },
-    { label: 'Local time', value: <LocalTime /> },
-    { label: 'Available for', value: site.contact.services.join(', ') },
+    { label: 'Local Time', value: <LocalTime /> },
+    { label: 'Availability', value: site.contact.availability },
+    { label: 'Working Arrangements', value: site.contact.arrangements },
   ];
   const socials = site.socials.map((social) => {
     return {
       label: social.label,
       value: (
-        <a
-          href={social.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="link-hover text-fg underline underline-offset-4"
-        >
-          Open profile ↗
+        <a href={social.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+          {social.label} ↗
         </a>
       ),
     };
@@ -47,7 +54,7 @@ function ContactPage() {
       </a>
 
       <div className="max-w-4xl">
-        <InfoRows title="Details" rows={details} />
+        <InfoRows title="Contact" rows={details} />
         <InfoRows title="Elsewhere" rows={socials} />
       </div>
     </div>

@@ -5,17 +5,15 @@ import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
 import RevealObserver from '@/components/RevealObserver';
 import site from '@/content/site';
+import { pageMetadata } from '@/lib/seo';
 import { withBase } from '@/lib/paths';
 import './globals.css';
 
+// site defaults; each page sets its own title, description and share card via pageMetadata
 export const metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.seo.title, template: `%s — ${site.name}` },
-  description: site.seo.description,
-  openGraph: { type: 'website', title: site.seo.title, description: site.seo.description },
-  twitter: { card: 'summary_large_image' },
-  icons: { icon: withBase('/favicon.svg') },
-  alternates: { canonical: '/' },
+  ...pageMetadata({ title: site.seo.title, description: site.seo.description, path: '/' }),
+  icons: { icon: withBase('/favicon.svg'), apple: withBase('/apple-touch-icon.png') },
 };
 
 export const viewport = { themeColor: '#ffffff' };

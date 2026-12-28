@@ -22,12 +22,6 @@ function PreviewLayer({ preview, active }) {
     <div
       className={`absolute inset-0 transition-opacity duration-300 ${active ? 'opacity-100' : 'opacity-0'}`}
     >
-      {preview.text && (
-        <div className="flex h-full w-full flex-col justify-between bg-fg p-4 text-bg">
-          <span className="self-start bg-accent px-1 text-[11px] text-fg">Client</span>
-          <span className="text-[28px] leading-[1.05] tracking-[-0.04em]">{preview.text}</span>
-        </div>
-      )}
       {preview.video && (
         <video
           ref={videoRef}

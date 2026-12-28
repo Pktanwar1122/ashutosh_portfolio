@@ -9,7 +9,7 @@ function IndexRow({ row, index, onEnter }) {
   const cells = (
     <>
       <span className="font-semibold">{row.title}</span>
-      <span className="col-span-2 row-start-2 text-mute md:col-span-1 md:row-start-auto md:text-center">
+      <span className="col-span-2 row-start-2 text-mute md:col-span-1 md:row-start-auto">
         {row.detail}
       </span>
       <span className="col-start-2 row-start-1 text-right font-semibold md:col-start-auto md:row-start-auto">

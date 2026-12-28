@@ -1,14 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import projects from '@/content/projects';
-import site from '@/content/site';
 import {
   formatCode,
   getGridItems,
   getIndexRows,
   getNextProject,
-  getClientPreview,
-  getMedia,
-  getPreview,
   getProject,
   getProjectCode,
 } from '@/lib/projects';
@@ -16,8 +12,9 @@ import {
 describe('project helpers', () => {
   it('formats catalogue codes', () => {
     expect(formatCode('N', 1)).toBe('N’001');
-    expect(formatCode('A', 12)).toBe('A’012');
-    expect(getProjectCode(projects[0].slug)).toBe('N’001');
+    expect(formatCode('N', 10)).toBe('N’010');
+    expect(getProjectCode('new-delhi-marathon')).toBe('N’001');
+    expect(getProjectCode('dhanda-nyoliwala')).toBe('N’010');
   });
 
   it('finds a project by slug', () => {
@@ -25,34 +22,23 @@ describe('project helpers', () => {
     expect(getProject('does-not-exist')).toBeUndefined();
   });
 
-  it('wraps from the last project back to the first', () => {
-    const last = projects[projects.length - 1];
-    expect(getNextProject(last.slug)).toBe(projects[0]);
-  });
-
-  it('gives every project a preview', () => {
-    projects.forEach((project) => {
-      const preview = getPreview(project);
-      expect(preview.video ?? preview.image).toBeTruthy();
-    });
+  it('links each project to the next and wraps from N’010 to N’001', () => {
+    expect(getNextProject('new-delhi-marathon').slug).toBe('weave-the-future');
+    expect(getNextProject('currynama').slug).toBe('letape-mysuru');
+    expect(getNextProject('dhanda-nyoliwala').slug).toBe('new-delhi-marathon');
   });
 });
 
 describe('home index', () => {
   const rows = getIndexRows();
 
-  it('lists every case study first, linked, with a preview', () => {
-    rows.slice(0, projects.length).forEach((row, i) => {
+  it('lists only the case studies, in order, linked and previewing their cover', () => {
+    expect(rows).toHaveLength(projects.length);
+    rows.forEach((row, i) => {
       expect(row.href).toBe(`/work/${projects[i].slug}/`);
-      expect(row.preview).toBeTruthy();
+      expect(row.preview.image).toBe(projects[i].cover);
+      expect(row.detail).toBe(projects[i].discipline);
     });
-  });
-
-  it('does not repeat clients that already have a case study', () => {
-    const archive = rows.slice(projects.length).map((row) => row.title);
-    expect(archive).not.toContain('Seven Burgers');
-    expect(archive).not.toContain('Ministry of Textiles');
-    expect(archive.every((name) => site.clients.includes(name))).toBe(true);
   });
 
   it('has unique keys and codes', () => {
@@ -62,49 +48,11 @@ describe('home index', () => {
 });
 
 describe('home grid', () => {
-  it('only uses images and links each one to its project', () => {
-    getGridItems().forEach((item) => {
-      expect(item.image).toBeTruthy();
-      expect(item.alt).toBeTruthy();
-      expect(item.href).toMatch(/^\/work\/[a-z0-9-]+\/$/);
-    });
-  });
-});
-
-describe('client previews', () => {
-  it('gives every index row something to show on hover', () => {
-    getIndexRows().forEach((row) => {
-      const { video, image, text } = row.preview;
-      expect(video ?? image ?? text, row.title).toBeTruthy();
-    });
-  });
-
-  it('shows a name card for clients without media', () => {
-    expect(getClientPreview('Cognizant')).toEqual({ text: 'Cognizant' });
-  });
-});
-
-describe('home grid repeats', () => {
-  it('shows each project once and never the same image twice', () => {
+  it('shows each project’s cover once, in project order', () => {
     const items = getGridItems();
-    expect(new Set(items.map((item) => item.href)).size).toBe(items.length);
+    expect(items.map((item) => item.href)).toEqual(
+      projects.map((project) => `/work/${project.slug}/`),
+    );
     expect(new Set(items.map((item) => item.image)).size).toBe(items.length);
-  });
-});
-
-describe('drive media rule', () => {
-  it('never shows a cover image inside its own gallery', () => {
-    projects.forEach((project) => {
-      const images = getMedia(project)
-        .map((item) => item.image)
-        .filter(Boolean);
-      expect(images, project.slug).not.toContain(project.cover);
-    });
-  });
-
-  it('previews every case study with its cover, not a clip', () => {
-    projects.forEach((project) => {
-      expect(getPreview(project)).toEqual({ image: project.cover, alt: project.coverAlt });
-    });
   });
 });

@@ -11,6 +11,9 @@ function HomePage() {
       <section className="shell grid gap-12 pt-10 md:grid-cols-[minmax(0,34%)_1fr] md:gap-6 md:pt-6">
         <div className="self-start md:sticky md:top-[calc(var(--spacing-header)+24px)]">
           <Headline lines={site.headlines.home} />
+          <p className="appear mt-8 max-w-[380px] text-mute" style={{ '--i': 4 }}>
+            {site.intro}
+          </p>
         </div>
         <ProjectIndex rows={getIndexRows()} />
       </section>

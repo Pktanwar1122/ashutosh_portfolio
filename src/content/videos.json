@@ -1,0 +1,102 @@
+{
+  "/media/new-delhi-marathon/reel": {
+    "width": 720,
+    "height": 1280,
+    "audio": true
+  },
+  "/media/new-delhi-marathon/jersey-reveal-2026": {
+    "width": 720,
+    "height": 1280,
+    "audio": true
+  },
+  "/media/new-delhi-marathon/jersey-reveal": {
+    "width": 720,
+    "height": 1280,
+    "audio": true
+  },
+  "/media/new-delhi-marathon/asics-ad": {
+    "width": 720,
+    "height": 1280,
+    "audio": true
+  },
+  "/media/new-delhi-marathon/registration": {
+    "width": 720,
+    "height": 1280,
+    "audio": true
+  },
+  "/media/main-mission/cult-run-club": {
+    "width": 716,
+    "height": 1280,
+    "audio": true
+  },
+  "/media/main-mission/hyrox": {
+    "width": 720,
+    "height": 900,
+    "audio": true
+  },
+  "/media/main-mission/services": {
+    "width": 720,
+    "height": 900,
+    "audio": true
+  },
+  "/media/main-mission/wellbeing-nutrition": {
+    "width": 720,
+    "height": 1280,
+    "audio": true
+  },
+  "/media/weave-the-future/event-film": {
+    "width": 638,
+    "height": 360,
+    "audio": true
+  },
+  "/media/weave-the-future/key-visual": {
+    "width": 720,
+    "height": 900,
+    "audio": false
+  },
+  "/media/weave-the-future/block-printing": {
+    "width": 720,
+    "height": 1280,
+    "audio": true
+  },
+  "/media/weave-the-future/visitor-moments": {
+    "width": 720,
+    "height": 1280,
+    "audio": true
+  },
+  "/media/weave-the-future/thrift-in": {
+    "width": 720,
+    "height": 1280,
+    "audio": true
+  },
+  "/media/weave-the-future/surplus-materials": {
+    "width": 720,
+    "height": 1280,
+    "audio": true
+  },
+  "/media/weave-the-future/fast-fashion": {
+    "width": 720,
+    "height": 1280,
+    "audio": true
+  },
+  "/media/weave-the-future/designer-feature": {
+    "width": 720,
+    "height": 1280,
+    "audio": true
+  },
+  "/media/weave-the-future/heart-to-haat": {
+    "width": 720,
+    "height": 1280,
+    "audio": true
+  },
+  "/media/weave-the-future/upcycling-promo": {
+    "width": 360,
+    "height": 640,
+    "audio": true
+  },
+  "/media/weave-the-future/disappearing-soundscapes": {
+    "width": 720,
+    "height": 1280,
+    "audio": true
+  }
+}

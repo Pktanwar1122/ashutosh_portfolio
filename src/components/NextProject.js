@@ -9,13 +9,17 @@ function NextProject({ project, code }) {
         href={`/work/${project.slug}/`}
         className="row flex items-end justify-between gap-6 border-t border-dashed border-line py-8"
       >
-        <span>
+        <span className="min-w-0">
           <span className="block text-[13px] text-mute">Next project</span>
           <span className="mt-2 block text-[clamp(28px,4vw,48px)] leading-none tracking-[-0.04em]">
-            <RollingText>{project.title}</RollingText>
+            {/* the rolling letters can't wrap, so long titles use plain text on small screens */}
+            <span className="md:hidden">{project.title}</span>
+            <span className="hidden md:inline">
+              <RollingText>{project.title}</RollingText>
+            </span>
           </span>
         </span>
-        <span className="text-[13px]">{code}</span>
+        <span className="shrink-0 text-[13px]">{code}</span>
       </Link>
     </section>
   );
