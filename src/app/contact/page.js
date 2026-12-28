@@ -14,7 +14,8 @@ export const metadata = pageMetadata({
 
 const linkClass = 'link-hover underline underline-offset-4';
 
-// headline, then a portrait with the note on the right, the form, and the contact details
+// three columns: headline left with the portrait on the far right, form in the middle,
+// contact details across the middle and right columns
 function ContactPage() {
   const details = [
     {
@@ -52,30 +53,32 @@ function ContactPage() {
   ];
 
   return (
-    <div className="shell pt-10 md:pt-6">
-      <Headline lines={site.headlines.contact} />
+    <div className="shell grid gap-x-10 pt-10 md:grid-cols-2 md:pt-6 lg:grid-cols-3">
+      {/* row 1: headline left, small portrait and note pinned to the right edge */}
+      <div className="lg:col-span-2">
+        <Headline lines={site.headlines.contact} />
+      </div>
+      <aside
+        className="appear mt-10 w-full max-w-[220px] md:mt-0 md:justify-self-end"
+        style={{ '--i': 3 }}
+      >
+        <Image
+          src={portrait}
+          alt={`Portrait of ${site.name}`}
+          placeholder="blur"
+          sizes="220px"
+          className="h-auto w-full grayscale transition-[filter] duration-700 ease-(--ease-out-expo) hover:grayscale-0"
+        />
+        <p className="mt-3 text-[14px] font-semibold">{site.contact.note}</p>
+      </aside>
 
-      <div className="mt-12 grid gap-12 md:mt-0 md:grid-cols-[1fr_200px] md:gap-x-12 lg:grid-cols-[1fr_260px] lg:gap-x-16">
-        <aside className="appear md:col-start-2 md:row-start-1" style={{ '--i': 3 }}>
-          <Image
-            src={portrait}
-            alt={`Portrait of ${site.name}`}
-            placeholder="blur"
-            sizes="(min-width: 768px) 260px, 60vw"
-            className="h-auto w-full max-w-[260px] grayscale transition-[filter] duration-700 ease-(--ease-out-expo) hover:grayscale-0"
-          />
-          <p className="mt-4 max-w-[260px] text-[14px] font-semibold">{site.contact.note}</p>
-        </aside>
-
-        <div
-          className="appear md:col-start-1 md:row-start-1 md:self-end lg:max-w-[880px]"
-          style={{ '--i': 4 }}
-        >
-          <ContactForm to={site.email} />
-        </div>
+      {/* row 2: the form in the middle column */}
+      <div className="appear mt-16 md:col-span-2 lg:col-span-1 lg:col-start-2" style={{ '--i': 4 }}>
+        <ContactForm to={site.email} />
       </div>
 
-      <dl className="mt-20 grid max-w-[880px] gap-x-10 gap-y-8 text-[14px] font-semibold sm:grid-cols-2 lg:grid-cols-3">
+      {/* row 3: details in the middle and right columns */}
+      <dl className="mt-20 grid gap-x-10 gap-y-8 text-[14px] font-semibold sm:grid-cols-2 md:col-span-2 lg:col-start-2">
         {details.map((detail) => {
           return (
             <div key={detail.label} data-reveal>
