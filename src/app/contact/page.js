@@ -1,7 +1,9 @@
+import Image from 'next/image';
+import ContactForm from '@/components/ContactForm';
 import Headline from '@/components/Headline';
-import InfoRows from '@/components/InfoRows';
 import LocalTime from '@/components/LocalTime';
 import site from '@/content/site';
+import portrait from '@/assets/site/portrait.webp';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
@@ -10,12 +12,13 @@ export const metadata = pageMetadata({
   path: '/contact/',
 });
 
-const linkClass = 'link-hover text-fg underline underline-offset-4';
+const linkClass = 'link-hover underline underline-offset-4';
 
+// headline, then a portrait with the note on the right, the form, and the contact details
 function ContactPage() {
   const details = [
     {
-      label: 'Email',
+      label: 'Email ID',
       value: (
         <a href={`mailto:${site.email}`} className={linkClass}>
           {site.email}
@@ -26,37 +29,62 @@ function ContactPage() {
     { label: 'Local Time', value: <LocalTime /> },
     { label: 'Availability', value: site.contact.availability },
     { label: 'Working Arrangements', value: site.contact.arrangements },
-  ];
-  const socials = site.socials.map((social) => {
-    return {
-      label: social.label,
+    {
+      label: 'Elsewhere',
       value: (
-        <a href={social.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
-          {social.label} ↗
-        </a>
+        <span className="flex gap-5">
+          {site.socials.map((social) => {
+            return (
+              <a
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
+              >
+                {social.label} ↗
+              </a>
+            );
+          })}
+        </span>
       ),
-    };
-  });
+    },
+  ];
 
   return (
     <div className="shell pt-10 md:pt-6">
       <Headline lines={site.headlines.contact} />
 
-      <p className="appear mt-8 max-w-xl text-mute" style={{ '--i': 3 }}>
-        {site.contact.note}
-      </p>
-      <a
-        href={`mailto:${site.email}`}
-        className="appear link-hover mt-6 inline-block text-[clamp(22px,3vw,36px)] tracking-[-0.03em] underline underline-offset-[6px]"
-        style={{ '--i': 4 }}
-      >
-        {site.email}
-      </a>
+      <div className="mt-12 grid gap-12 lg:mt-0 lg:grid-cols-[1fr_260px] lg:gap-x-16">
+        <aside className="appear lg:col-start-2 lg:row-start-1" style={{ '--i': 3 }}>
+          <Image
+            src={portrait}
+            alt={`Portrait of ${site.name}`}
+            placeholder="blur"
+            sizes="(min-width: 1024px) 260px, 60vw"
+            className="h-auto w-full max-w-[260px]"
+          />
+          <p className="mt-4 max-w-[260px] text-[14px] font-semibold">{site.contact.note}</p>
+        </aside>
 
-      <div className="max-w-4xl">
-        <InfoRows title="Contact" rows={details} />
-        <InfoRows title="Elsewhere" rows={socials} />
+        <div
+          className="appear lg:col-start-1 lg:row-start-1 lg:max-w-[880px] lg:self-end"
+          style={{ '--i': 4 }}
+        >
+          <ContactForm to={site.email} />
+        </div>
       </div>
+
+      <dl className="mt-20 grid max-w-[880px] gap-x-10 gap-y-8 text-[14px] font-semibold sm:grid-cols-2 lg:grid-cols-3">
+        {details.map((detail) => {
+          return (
+            <div key={detail.label} data-reveal>
+              <dt>{detail.label}</dt>
+              <dd className="mt-1 text-mute">{detail.value}</dd>
+            </div>
+          );
+        })}
+      </dl>
     </div>
   );
 }

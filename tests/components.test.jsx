@@ -10,6 +10,8 @@ import RollingText from '@/components/RollingText';
 import Gallery from '@/components/Gallery';
 import Stats from '@/components/Stats';
 import VideoLoop from '@/components/VideoLoop';
+import ContactForm from '@/components/ContactForm';
+import { buildMailto, enquiryEmail } from '@/lib/mailto';
 import projects from '@/content/projects';
 import site from '@/content/site';
 import { getIndexRows } from '@/lib/projects';
@@ -178,5 +180,25 @@ describe('Stats', () => {
     stats.forEach((stat) => expect(screen.getByText(stat.label)).toBeInTheDocument());
     expect(screen.getByText('2.8M+')).toHaveClass('highlight');
     expect(screen.getByText('2M+')).not.toHaveClass('highlight');
+  });
+});
+
+describe('ContactForm', () => {
+  it('flags empty fields instead of opening the mail app', () => {
+    render(<ContactForm to="someone@example.com" />);
+    fireEvent.click(screen.getByRole('button', { name: 'Submit Now' }));
+    expect(screen.getAllByRole('alert')).toHaveLength(3);
+    expect(screen.getByLabelText('Full Name')).toHaveAttribute('aria-invalid', 'true');
+  });
+
+  it('writes the enquiry into a mailto link addressed to ashutosh', () => {
+    expect(
+      buildMailto(
+        'someone@example.com',
+        enquiryEmail({ name: 'Riya', email: 'r@x.in', message: 'Hi & hello' }),
+      ),
+    ).toBe(
+      'mailto:someone@example.com?subject=Portfolio%20enquiry%20from%20Riya&body=Hi%20%26%20hello%0A%0ARiya%0Ar%40x.in',
+    );
   });
 });
