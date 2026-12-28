@@ -540,11 +540,15 @@ const projects = [
       'The work brought together traditional craftsmanship and contemporary production techniques, creating a cohesive visual presence across the brand’s launch campaign, social media and digital product communication.',
     ],
     gallery: [
-      [photo(agMural, 'Illustrated mural of tradition, grace and lineage')],
-      [photo(agStoryPanels, 'Illustrated brand story panels with a map of India')],
       [
+        film('/media/appu-g/silver-bloom', '3D film — silver floral pendant growing in a garden'),
         photo(agCreative1, 'Appu G jewellery creative'),
+        film('/media/appu-g/ganesha-idol', '3D film — golden Ganesha idol by a forest lake'),
+      ],
+      [photo(agMural, 'Illustrated mural of tradition, grace and lineage')],
+      [
         photo(agCreative2, 'Appu G jewellery creative'),
+        photo(agStoryPanels, 'Illustrated brand story panels with a map of India'),
         photo(agCreative3, 'Appu G jewellery creative'),
       ],
     ],

@@ -2,7 +2,7 @@
 # writes src/content/videos.json (size + audio) for the gallery.
 # usage from the repo root: python3 -I scripts/encode.py [names…] [--posters]
 # sources are the original downloads from the drive, kept outside the repo in SRC.
-import json, subprocess, sys, os
+import json, re, subprocess, sys, os
 from pathlib import Path
 SRC = Path('/home/claude/media'); OUT = Path(__file__).resolve().parent.parent / 'public/media'
 JOBS = {
@@ -10,6 +10,7 @@ JOBS = {
     'jersey-reveal': 'new-delhi-marathon/jersey-reveal.mp4', 'asics-ad': 'new-delhi-marathon/asics-ad.mp4', 'registration': 'new-delhi-marathon/registration.mp4'},
   'main-mission': {'cult-run-club': 'main-mission/cult-run-club.mp4', 'hyrox': 'main-mission/hyrox.mp4',
     'services': 'main-mission/slide-4.mp4', 'wellbeing-nutrition': 'main-mission/wellbeing-nutrition.mp4'},
+  'appu-g': {'silver-bloom': 'appu-g/3d-a.mp4', 'ganesha-idol': 'appu-g/3d-b.mp4'},
   'weave-the-future': {'event-film': 'weave/v02.mp4', 'key-visual': 'weave/animation-1.mp4', 'block-printing': 'weave/v01.mp4',
     'visitor-moments': 'weave/v04.mp4', 'thrift-in': 'weave/v05.mp4', 'surplus-materials': 'weave/v06.mp4', 'fast-fashion': 'weave/v07.mp4',
     'designer-feature': 'weave/v08.mp4', 'heart-to-haat': 'weave/v09.mp4', 'upcycling-promo': 'weave/v10.mp4', 'disappearing-soundscapes': 'weave/v11.mp4'},
@@ -17,6 +18,11 @@ JOBS = {
 def probe(f):
     r = json.loads(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration:stream=codec_type,width,height','-of','json',str(f)]))
     v = next(s for s in r['streams'] if s['codec_type']=='video'); a = any(s['codec_type']=='audio' for s in r['streams'])
+    if a:
+        # a track of pure silence counts as no audio, so the page hides its sound button
+        out = subprocess.run(['ffmpeg','-v','info','-t','30','-i',str(f),'-vn','-af','volumedetect','-f','null','-'], capture_output=True, text=True).stderr
+        m = re.search(r'max_volume: (-?[\d.]+) dB', out)
+        a = not (m and float(m.group(1)) < -60)
     return v['width'], v['height'], float(r['format']['duration']), a
 def run(*a): subprocess.run(a, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 def poster(src, dst, dur, scale):

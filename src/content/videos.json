@@ -44,6 +44,16 @@
     "height": 1280,
     "audio": true
   },
+  "/media/appu-g/silver-bloom": {
+    "width": 720,
+    "height": 1280,
+    "audio": false
+  },
+  "/media/appu-g/ganesha-idol": {
+    "width": 720,
+    "height": 1280,
+    "audio": true
+  },
   "/media/weave-the-future/event-film": {
     "width": 638,
     "height": 360,
