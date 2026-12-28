@@ -24,11 +24,10 @@ const site = {
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : 'http://localhost:3000'),
 
-  email: 'hello@ashutoshkumar.com',
-  // todo: swap in ashutosh's personal profile urls once supplied
+  email: 'kashutosh752@gmail.com',
   socials: [
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
-    { label: 'Instagram', href: 'https://www.instagram.com/' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ashutoshkumar752' },
+    { label: 'Instagram', href: 'https://www.instagram.com/ashutoshkumar0901/' },
   ],
   // todo: put the pdf in public/ and set e.g. '/ashutosh-kumar-resume.pdf'; the button shows once set
   resumeUrl: '',
@@ -53,7 +52,7 @@ const site = {
   headlines: {
     home: ['Directing', 'Brands,', 'Campaigns', '& *Culture*.'],
     profile: ['From Behind', 'the Camera to', 'Leading the', '*Creative* Process.'],
-    contact: ['What Are You', 'Working On', '*Next?*'],
+    contact: ['Open to Roles,', 'Projects &', '*Partnerships.*'],
   },
 
   // smaller line under the home headline
