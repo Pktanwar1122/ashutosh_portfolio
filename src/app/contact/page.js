@@ -55,20 +55,20 @@ function ContactPage() {
     <div className="shell pt-10 md:pt-6">
       <Headline lines={site.headlines.contact} />
 
-      <div className="mt-12 grid gap-12 lg:mt-0 lg:grid-cols-[1fr_260px] lg:gap-x-16">
-        <aside className="appear lg:col-start-2 lg:row-start-1" style={{ '--i': 3 }}>
+      <div className="mt-12 grid gap-12 md:mt-0 md:grid-cols-[1fr_200px] md:gap-x-12 lg:grid-cols-[1fr_260px] lg:gap-x-16">
+        <aside className="appear md:col-start-2 md:row-start-1" style={{ '--i': 3 }}>
           <Image
             src={portrait}
             alt={`Portrait of ${site.name}`}
             placeholder="blur"
-            sizes="(min-width: 1024px) 260px, 60vw"
+            sizes="(min-width: 768px) 260px, 60vw"
             className="h-auto w-full max-w-[260px]"
           />
           <p className="mt-4 max-w-[260px] text-[14px] font-semibold">{site.contact.note}</p>
         </aside>
 
         <div
-          className="appear lg:col-start-1 lg:row-start-1 lg:max-w-[880px] lg:self-end"
+          className="appear md:col-start-1 md:row-start-1 md:self-end lg:max-w-[880px]"
           style={{ '--i': 4 }}
         >
           <ContactForm to={site.email} />
