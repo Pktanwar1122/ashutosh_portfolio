@@ -59,7 +59,7 @@ function ContactPage() {
         <Headline lines={site.headlines.contact} />
       </div>
       <aside
-        className="appear mt-10 w-full max-w-[220px] md:mt-0 md:justify-self-end"
+        className="appear mt-10 w-full max-w-[220px] md:mt-0 md:justify-self-end lg:row-span-2"
         style={{ '--i': 3 }}
       >
         <Image
@@ -72,8 +72,11 @@ function ContactPage() {
         <p className="mt-3 text-[14px] font-semibold">{site.contact.note}</p>
       </aside>
 
-      {/* row 2: the form in the middle column */}
-      <div className="appear mt-16 md:col-span-2 lg:col-span-1 lg:col-start-2" style={{ '--i': 4 }}>
+      {/* row 2: the form in the middle column, roughly 340px below the nav whatever the portrait's height */}
+      <div
+        className="appear mt-16 md:col-span-2 lg:col-span-1 lg:col-start-2 lg:row-start-2 lg:mt-24"
+        style={{ '--i': 4 }}
+      >
         <ContactForm to={site.email} />
       </div>
 
