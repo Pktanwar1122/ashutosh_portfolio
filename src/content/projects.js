@@ -14,7 +14,7 @@
  * - `details`  label/value rows at the top; leave a row out rather than leaving it empty.
  *
  * @typedef {import('next/image').StaticImageData} Img
- * @typedef {{ image: Img, alt: string } | { video: string, alt: string, width: number, height: number }} GalleryItem
+ * @typedef {{ image: Img, alt: string } | { video: string, alt: string, width: number, height: number, audio: boolean }} GalleryItem
  * @typedef {{ value: string, label: string, highlight?: boolean }} Stat
  * @typedef {{
  *   slug: string, title: string, discipline: string, seoTitle: string, description: string,
@@ -148,7 +148,7 @@ function photo(image, alt) {
 function film(path, alt) {
   const size = videos[path];
   if (!size) throw new Error(`no encoded video for ${path}: run scripts/encode.py`);
-  return { video: path, alt, width: size.width, height: size.height };
+  return { video: path, alt, width: size.width, height: size.height, audio: size.audio };
 }
 
 // instagram growth figures share the same labels on every project
