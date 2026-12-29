@@ -51,13 +51,13 @@ const site = {
   // big page headlines, one string per line. wrap a word in *stars* to highlight it
   headlines: {
     home: ['Directing', 'Brands,', 'Campaigns', '& *Culture*.'],
-    profile: ['From Behind', 'the Camera to', 'Leading the', '*Creative* Process.'],
+    profile: ['At the', 'Intersection of', '*Creativity*,', 'Marketing &', 'Business.'],
     contact: ['Open to Roles,', 'Projects &', '*Partnerships.*'],
   },
 
   // smaller line under the home headline
   intro:
-    'A Creative Director based in New Delhi, working at the intersection of brand strategy, advertising, marketing and emerging AI technologies.',
+    'A Marketing and Creative Director based in New Delhi, working across brand strategy, advertising, consumer behaviour, digital experiences and emerging technologies.',
 
   footerNote:
     'Ashutosh Kumar is a Creative Director and Art Director based in New Delhi, working across branding, marketing, advertising and emerging creative technologies.',
@@ -69,10 +69,10 @@ const site = {
   },
 
   bio: [
-    'I’m a Creative Director based in New Delhi, working across branding, advertising, marketing and creative technology.',
-    'My journey began with photography in 2019 and evolved into design, art direction and marketing. Since then, I’ve led teams of up to 20 people, worked with businesses across India, the United States and Australia, and founded Shift M, an independent creative and marketing agency.',
-    'My approach draws from visual culture, consumer psychology, business and the way people interact with brands.',
-    'Today, I combine that experience with generative AI, automation and emerging development tools to experiment, prototype and independently bring ideas to life. Creative judgement, research and a personal sense of aesthetics remain central to how I approach the work.',
+    'I’m a Marketing and Creative Director based in New Delhi, working across branding, advertising, marketing and emerging technologies.',
+    'My career began with photography in 2019 and evolved into design, art direction, marketing and creative leadership. Since then, I’ve led multidisciplinary teams of up to 20 people, worked with businesses across India, the United States and Australia, and founded Shift M, an independent creative and marketing agency.',
+    'My approach is shaped by visual culture, consumer psychology and an understanding of business. I’m interested in how people think, what influences their decisions and how brands build relevance through ideas, communication and experiences.',
+    'Today, I combine that experience with generative AI, automation and emerging development tools to explore, prototype and independently bring ideas to life. Creative judgment, research and a personal sense of aesthetics remain central to my work.',
   ],
 
   capabilities: [
