@@ -60,7 +60,7 @@ const site = {
     'A Marketing and Creative Director based in New Delhi, working across brand strategy, advertising, consumer behaviour, digital experiences and emerging technologies.',
 
   footerNote:
-    'Ashutosh Kumar is a Creative Director and Art Director based in New Delhi, working across branding, marketing, advertising and emerging creative technologies.',
+    'Ashutosh Kumar is a Marketing and Creative Director based in New Delhi, working across brand strategy, advertising, consumer behaviour, digital experiences and emerging technologies.',
 
   contact: {
     note: 'I’m open to creative leadership opportunities, brand development, marketing and collaborative projects with businesses and creative teams across India and internationally.',
